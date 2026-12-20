@@ -1,0 +1,10 @@
+.legal-notice-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #365362; border-radius: 6px; background: #132532; color: #edf7fa; font: inherit; cursor: pointer; }
+.legal-notice-trigger.app-overlay-shortcut { min-height: 32px; padding: 0 12px; gap: 7px; border-radius: 8px; font-size: 0.78rem; font-weight: 900; line-height: normal; border-color: rgba(65,218,255,0.32); background: rgba(65,218,255,0.08); color: var(--text); }
+dialog.legal-notice-dialog { box-sizing: border-box; width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 24px; overflow: auto; border: 1px solid #527181; border-radius: 8px; background: #0c1822; color: #edf7fa; font: 14px/1.6 system-ui, sans-serif; }
+.legal-notice-dialog::backdrop { background: #000a; }
+.legal-notice-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.legal-notice-dialog h2 { font-size: 20px; margin: 0; }
+.legal-notice-dialog h3 { font-size: 15px; margin: 20px 0 6px; }
+.legal-notice-dialog p { margin: 8px 0; }
+.legal-notice-dialog a { color: #69d8ef; overflow-wrap: anywhere; }
+.legal-notice-dialog > header button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; background: #132532; color: #edf7fa; border: 1px solid #365362; border-radius: 4px; cursor: pointer; flex: 0 0 auto; }

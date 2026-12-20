@@ -1,0 +1,72 @@
+@property --fx-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.visual-effects-root { display: contents; }
+.visual-effects-root.is-preview { display: block; position: relative; isolation: isolate; overflow: hidden; min-height: 250px; border: 1px solid var(--line, #444); border-radius: 8px; background: var(--preset-bg, var(--bg)); }
+.fx-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.is-preview > .fx-canvas { position: absolute; z-index: 0; }
+.visual-effects-root:not([data-fx-enabled]) > .fx-canvas { display: none; }
+.fx-panel { position: relative; }
+.fx-panel-light[hidden] { display: none !important; }
+.fx-ripple-layer { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.fx-panel-light { display: block !important; position: absolute !important; inset: 1px; margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; border: 0 !important; border-radius: inherit; pointer-events: none; clip-path: var(--frame-cut, inset(0)); z-index: 1; overflow: hidden; }
+.fx-panel-light::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle var(--fx-radius) at var(--fx-x, 50%) var(--fx-y, 50%), color-mix(in srgb, var(--fx-color) 18%, transparent), transparent 75%); opacity: 0; transition: opacity .24s ease; }
+.fx-hover > .fx-panel-light::before { opacity: var(--fx-glow); }
+.fx-panel-light::after { content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: color-mix(in srgb, var(--fx-color) 20%, transparent); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; opacity: .4; transition: opacity .24s ease; }
+.fx-hover > .fx-panel-light::after { opacity: .8; }
+.fx-panel-light::before, .fx-panel-light::after { transition-duration: var(--fx-transition,.24s); }
+.fx-panel-light::after { opacity: calc(.4 * var(--fx-intensity,1)); }
+.fx-hover > .fx-panel-light::after { opacity: calc(.8 * var(--fx-intensity,1)); }
+[data-fx-border='off'] .fx-panel-light::after, [data-fx-border='particles'] .fx-panel-light::after { display: none; }
+[data-fx-border='cursor'] .fx-panel-light::after { background: radial-gradient(circle var(--fx-radius) at var(--fx-x, 50%) var(--fx-y, 50%), var(--fx-color), transparent 70%); opacity: 0; }
+[data-fx-border='cursor'] .fx-hover > .fx-panel-light::after { opacity: calc(.55 * var(--fx-intensity,1)); }
+[data-fx-border='flow'] .fx-panel-light::after { background: conic-gradient(from var(--fx-angle), transparent 75%, var(--fx-color) 90%, transparent); animation: fx-border-flow var(--fx-duration) linear infinite; }
+[data-fx-border='gradient'] .fx-panel-light::after { background: linear-gradient(120deg, var(--fx-color), var(--preset-secondary, var(--fx-color)), var(--fx-color)); background-size: 200% 100%; animation: fx-border-gradient var(--fx-duration) ease-in-out infinite alternate; }
+[data-fx-motion='off'] .fx-panel-light::after { animation: none; }
+[data-fx-enabled] :is(button, .page-tabs a):focus-visible { outline-style: solid; outline-width: 2px; outline-offset: 3px; transition: outline-offset .15s ease; }
+.fx-control { position: relative; }
+.fx-navigation { position: relative; }
+.fx-nav-indicator { position: absolute; pointer-events: none; border-radius: 4px; box-shadow: inset 0 -2px var(--fx-color); transform-origin: 0 0; }
+[data-fx-enabled] :is(.page-tabs a,.panel-tabs button,.fx-preview-nav button) { transition: background-color .18s ease, box-shadow .18s ease; }
+[data-fx-enabled] :is(.page-tabs a,.panel-tabs button,.fx-preview-nav button):hover { box-shadow: inset 0 0 14px color-mix(in srgb,var(--fx-color) 10%,transparent); }
+[data-fx-enabled] :is(.page-tabs,.panel-tabs,.fx-preview-nav) :is(.is-active,[aria-pressed=true]) svg { filter: drop-shadow(0 0 3px color-mix(in srgb,var(--fx-color) 30%,transparent)); }
+[data-fx-enabled] .fx-control:hover { box-shadow: 0 0 10px color-mix(in srgb,var(--fx-color) 12%,transparent); }
+[data-fx-enabled] :is(button,a):focus-visible { animation: fx-focus .24s ease-out; }
+@keyframes fx-focus { from { outline-offset: 1px; } to { outline-offset: 3px; } }
+[data-fx-motion='off'] :is(button,a) { animation: none !important; }
+.fx-ripple { position: absolute; border-radius: 50%; pointer-events: none; background: var(--fx-color); z-index: 1; clip-path: inset(0); }
+.effects-settings { grid-column: 1 / -1; min-width: 0; padding: 12px 0; }
+.effects-settings header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.effects-settings header .fx-check { display: flex !important; flex-direction: row; align-items: center; gap: 8px; margin: 0; }
+.effects-settings header .fx-check input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; }
+.app-settings-category:has(> .effects-settings) > summary { display: none; }
+.app-settings-category > .effects-settings { padding: 12px; }
+.effects-settings h4 { margin: 0; font-size: 14px; }
+.effects-settings fieldset { border: 0; border-top: 1px solid var(--line, #444); padding: 14px 0; margin: 14px 0 0; min-width: 0; }
+.effects-settings legend { font-size: 12px; font-weight: 600; padding: 0 8px 0 0; color: var(--text); }
+.effects-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.effects-fields label { display: grid; gap: 6px; min-width: 0; font-size: 12px; color: var(--muted); }
+.effects-fields label.fx-check { display: flex !important; gap: 8px; align-items: center; }
+.effects-fields input[type='checkbox'] { width: 16px; height: 16px; flex: 0 0 16px; accent-color: var(--preset-accent, var(--teal)); }
+.effects-fields :is(select, input:not([type='checkbox'])) { width: 100%; min-width: 0; }
+.effects-fields input[type='range'] { accent-color: var(--preset-accent, var(--teal)); }
+.effects-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.effects-label output { font-variant-numeric: tabular-nums; }
+.effects-color { display: flex; gap: 8px; align-items: center; }
+.effects-color input[type='color'] { max-width: 44px; height: 30px; padding: 2px; }
+.effects-color button, .effects-library button { min-width: 32px; min-height: 32px; display: inline-grid; place-items: center; padding: 5px !important; }
+.effects-library { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto auto auto; gap: 8px; margin: 12px 0; }
+.effects-library :is(input, select) { min-width: 0; width: 100%; }
+.fx-preview-layout { position: relative; z-index: 1; display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; padding: 14px; min-height: 250px; }
+.fx-preview-nav { display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--line, #444); padding-right: 10px; }
+.fx-preview-nav button { min-height: 32px; font-size: 11px; padding: 5px !important; }
+.fx-preview-main { min-width: 0; display: grid; align-content: center; gap: 10px; }
+.fx-preview-panel { position: relative; min-width: 0; border: 1px solid var(--frame-edge, var(--line, #444)); border-radius: var(--frame-radius, 8px); padding: 14px; background: var(--frame-fill, var(--preset-panel, var(--panel))); }
+.fx-preview-panel h4 { color: var(--text); margin: 0 0 10px; font-size: 13px; }
+.fx-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fx-preview-actions button { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; }
+.fx-preview-stat { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+.fx-preview-stat strong { color: var(--text); font-size: 22px; }
+@keyframes fx-border-flow { to { --fx-angle: 360deg; } }
+@keyframes fx-border-gradient { to { background-position: 100% 0; } }
+@media(max-width: 640px) { .effects-fields { grid-template-columns: minmax(0, 1fr); } .effects-library { grid-template-columns: repeat(4, minmax(0, 1fr)); } .effects-library :is(input,select) { grid-column: span 2; } }
+@media(max-width: 420px) { .fx-preview-layout { grid-template-columns: 44px minmax(0,1fr); gap: 8px; padding: 10px; } .fx-preview-nav { padding-right: 6px; } .fx-preview-panel { padding: 10px; } .effects-settings header { flex-wrap: wrap; } }
+@media(prefers-reduced-motion: reduce) { [data-fx-motion='off'] .fx-panel-light::before { transition: none; } }

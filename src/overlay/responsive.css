@@ -1,0 +1,1201 @@
+/*
+ * Tracker HUD responsive layout.
+ *
+ * This file intentionally loads after the legacy overlay theme. It gives the
+ * selected Alpha / Altering Cave / Roamers dashboard one predictable layout
+ * owner, while leaving the supply HUD and manager untouched. Remove this
+ * import to return to the previous tracker layout during evaluation.
+ */
+
+.supply-shell {
+  container-name: tracker-hud;
+  container-type: size;
+}
+
+.supply-shell .overlay-swarm-tier {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-top: 3px;
+  padding: 1px 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--preset-text);
+  border: 1px solid color-mix(in srgb,var(--preset-accent) 40%,transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb,var(--preset-panel) 70%,transparent);
+}
+
+/* One root grid and one scroll owner for every selected tracker combination. */
+.supply-shell.is-hud-dashboard-view.is-hud-dashboard-view:not(.is-manager-window) {
+  --tracker-content-scale: 1;
+  --tracker-art-alpha: clamp(78px, calc(108px * var(--tracker-content-scale)), 146px);
+  --tracker-art-cave: clamp(46px, calc(58px * var(--tracker-content-scale)), 78px);
+  --tracker-art-roamer: clamp(42px, calc(54px * var(--tracker-content-scale)), 73px);
+  --tracker-font-xs: clamp(10px, calc(10px * var(--tracker-content-scale)), 14px);
+  --tracker-font-sm: clamp(10px, calc(11px * var(--tracker-content-scale)), 15px);
+  --tracker-font-body: clamp(12px, calc(12px * var(--tracker-content-scale)), 16px);
+  --tracker-font-name: clamp(16px, calc(19px * var(--tracker-content-scale)), 27px);
+  width: 100% !important;
+  height: 100vh !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  align-items: stretch;
+  gap: 0;
+  transform: none !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) > .supply-titlebar {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) > .overlay-hud-dashboard {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 1;
+  grid-row: 2;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  gap: 6px;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 6px;
+  scrollbar-width: thin;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-hud-dashboard > :is(
+  .overlay-events-panel,
+  .overlay-roamers-panel,
+  .overlay-cave-panel
+) {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  align-self: start;
+  gap: 6px;
+  margin: 0;
+  overflow: clip;
+  border: 1px solid rgba(57, 214, 255, 0.25);
+  border-radius: 9px;
+  background: rgba(3, 8, 17, 0.7);
+  box-shadow: inset 0 0 18px rgba(57, 214, 255, 0.035);
+  padding: 7px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel {
+  order: 1;
+  display: grid;
+  grid-template-rows: auto auto;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-panel {
+  order: 2;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  container-name: cave-panel;
+  container-type: inline-size;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamers-panel {
+  order: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto auto auto;
+}
+
+/* Panel headings stay useful and legible before secondary chrome is shown. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-events-heading,
+  .overlay-roamers-heading,
+  .overlay-cave-heading
+) {
+  display: flex !important;
+  min-width: 0;
+  min-height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--accent-2);
+  font-size: var(--tracker-font-sm);
+  font-weight: 950;
+  letter-spacing: 0.055em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-events-heading,
+  .overlay-roamers-heading,
+  .overlay-cave-heading
+) > span {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-events-heading button,
+  .overlay-cave-heading button,
+  .overlay-cave-heading a
+) {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-checker-line,
+  .overlay-local-time,
+  .overlay-events-links
+) {
+  display: none;
+}
+
+/* Alpha card: a bounded art column and readable text at every size. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-event-body {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: 5px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row {
+  display: grid;
+  min-width: 0;
+  min-height: calc(var(--tracker-art-alpha) + 10px);
+  grid-template-columns: minmax(68px, var(--tracker-art-alpha)) minmax(0, 1fr) !important;
+  grid-template-rows: auto !important;
+  align-items: center;
+  justify-items: stretch !important;
+  gap: 10px;
+  overflow: clip;
+  border: 0;
+  border-left: 3px solid rgba(255, 84, 132, 0.6);
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(255, 84, 132, 0.1), transparent 88%);
+  box-shadow: none;
+  padding: 5px 7px;
+  text-align: left !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-alpha-sprite,
+  .overlay-alpha-sprite .sprite-image-frame,
+  .overlay-alpha-sprite .sprite-fallback
+) {
+  position: relative;
+  display: grid;
+  width: var(--tracker-art-alpha);
+  height: var(--tracker-art-alpha);
+  max-width: 100%;
+  max-height: 100%;
+  place-items: center;
+  contain: paint;
+  overflow: hidden;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-sprite .pokemon-sprite {
+  display: block;
+  width: calc(var(--tracker-art-alpha) - 8px) !important;
+  height: calc(var(--tracker-art-alpha) - 8px) !important;
+  max-width: calc(var(--tracker-art-alpha) - 8px) !important;
+  max-height: calc(var(--tracker-art-alpha) - 8px) !important;
+  object-fit: contain;
+  object-position: center;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-row > span:last-child {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-row > span:last-child > small:first-child {
+  color: var(--accent-2);
+  font-size: var(--tracker-font-sm);
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-row strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: var(--tracker-font-name) !important;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-row em,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-next-spawn {
+  display: block !important;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--tracker-font-xs) !important;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-alpha-status,
+  .overlay-alpha-tier
+) {
+  font-size: var(--tracker-font-xs) !important;
+  line-height: 1.2;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-swarm-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 4px;
+}
+
+/* Altering Cave: natural-height groups, predictable art boxes, no nested scroll. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-current {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border: 0;
+  border-left: 3px solid rgba(177, 140, 255, 0.72);
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(177, 140, 255, 0.13), transparent 82%);
+  padding: 5px 7px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-current > span {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-current small,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-current em {
+  flex: 0 0 auto;
+  font-size: var(--tracker-font-xs);
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-current strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--tracker-font-name);
+  line-height: 1.05;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-groups {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 7px;
+  overflow: visible;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: auto auto;
+  gap: 4px;
+  overflow: visible;
+  border: 0;
+  border-top: 1px solid rgba(57, 214, 255, 0.16);
+  border-radius: 0;
+  background: transparent;
+  padding: 5px 0 0;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group > header {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group > header strong {
+  flex: 0 0 auto;
+  font-size: var(--tracker-font-sm);
+  letter-spacing: 0.035em;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group > header small {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--tracker-font-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon-grid,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group:first-child .overlay-cave-pokemon-grid {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  align-items: stretch;
+  gap: 4px;
+  overflow: visible;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group:not(:first-child) .overlay-cave-pokemon-grid {
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon {
+  display: grid;
+  min-width: 0;
+  min-height: calc(var(--tracker-art-cave) + 38px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--tracker-art-cave) auto;
+  align-items: center;
+  justify-items: center;
+  gap: 2px;
+  overflow: hidden;
+  border: 0;
+  border-left: 2px solid var(--tier-border);
+  border-radius: 3px;
+  background: radial-gradient(circle at 50% 35%, var(--tier-background), transparent 66%);
+  padding: 3px;
+  text-align: center;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-cave-sprite,
+  .overlay-cave-sprite .sprite-image-frame,
+  .overlay-cave-sprite .sprite-fallback
+) {
+  position: relative;
+  display: grid;
+  width: var(--tracker-art-cave);
+  height: var(--tracker-art-cave);
+  max-width: 100%;
+  max-height: 100%;
+  place-items: center;
+  contain: paint;
+  overflow: hidden;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-sprite .pokemon-sprite {
+  position: static;
+  display: block;
+  width: calc(var(--tracker-art-cave) - 6px) !important;
+  height: calc(var(--tracker-art-cave) - 6px) !important;
+  max-width: calc(var(--tracker-art-cave) - 6px) !important;
+  max-height: calc(var(--tracker-art-cave) - 6px) !important;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon > span:last-child {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  justify-items: center;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: #fff;
+  font-size: var(--tracker-font-sm);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon small {
+  color: var(--tier-color);
+  font-size: var(--tracker-font-xs);
+  font-weight: 950;
+}
+
+/* Roamers stay compact without losing either active name or the reset time. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamer-pair {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamer-card {
+  display: grid;
+  min-width: 0;
+  min-height: calc(var(--tracker-art-roamer) + 6px);
+  grid-template-columns: var(--tracker-art-roamer) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  border: 0;
+  border-left: 2px solid rgba(255, 216, 79, 0.34);
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 216, 79, 0.06), transparent 86%);
+  padding: 3px 5px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-roamer-sprite,
+  .overlay-roamer-sprite .sprite-image-frame,
+  .overlay-roamer-sprite .sprite-fallback
+) {
+  position: relative;
+  display: grid;
+  width: var(--tracker-art-roamer);
+  height: var(--tracker-art-roamer);
+  max-width: 100%;
+  max-height: 100%;
+  place-items: center;
+  contain: paint;
+  overflow: hidden;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamer-sprite .pokemon-sprite {
+  display: block;
+  width: calc(var(--tracker-art-roamer) - 6px) !important;
+  height: calc(var(--tracker-art-roamer) - 6px) !important;
+  max-width: calc(var(--tracker-art-roamer) - 6px) !important;
+  max-height: calc(var(--tracker-art-roamer) - 6px) !important;
+  object-fit: contain;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamer-card strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: var(--tracker-font-body);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-roamer-reset,
+  .overlay-roamer-next
+) {
+  display: grid !important;
+  min-width: 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  border: 0;
+  border-top: 1px solid rgba(57, 214, 255, 0.14);
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 2px;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-roamer-reset strong,
+  .overlay-roamer-next strong
+) {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--tracker-font-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+  .overlay-roamer-reset span,
+  .overlay-roamer-next span
+) {
+  display: block !important;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--tracker-font-xs);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Compact changes density only; it does not replace the layout algorithm. */
+.supply-shell.is-hud-dashboard-view.is-compact:not(.is-manager-window) {
+  --tracker-art-alpha: clamp(68px, calc(86px * var(--tracker-content-scale)), 116px);
+  --tracker-art-cave: clamp(42px, calc(50px * var(--tracker-content-scale)), 68px);
+  --tracker-art-roamer: clamp(38px, calc(46px * var(--tracker-content-scale)), 62px);
+}
+
+.supply-shell.is-hud-dashboard-view.is-compact:not(.is-manager-window) > .overlay-hud-dashboard {
+  gap: 4px;
+  padding: 4px;
+}
+
+.supply-shell.is-hud-dashboard-view.is-compact:not(.is-manager-window) .overlay-hud-dashboard > :is(
+  .overlay-events-panel,
+  .overlay-roamers-panel,
+  .overlay-cave-panel
+) {
+  gap: 4px;
+  padding: 5px;
+}
+
+/* Explicit combination pages. Panel placement is determined only by the
+   selected combination; the global scale setting never changes this grid. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content;
+  grid-template-areas: "alpha" "cave" "roamers";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha {
+  grid-template-areas: "alpha";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--cave {
+  grid-template-areas: "cave";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--roamers {
+  grid-template-areas: "roamers";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha-cave {
+  grid-template-areas: "alpha" "cave";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha-roamers {
+  grid-template-areas: "alpha" "roamers";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--cave-roamers {
+  grid-template-areas: "cave" "roamers";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha-cave-roamers {
+  grid-template-areas: "alpha" "cave" "roamers";
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-events-panel {
+  grid-area: alpha !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-cave-panel {
+  grid-area: cave !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-roamers-panel {
+  grid-area: roamers !important;
+}
+
+/* Alpha + Roamers are both compact enough to share a medium window. */
+@container tracker-hud (min-width: 560px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha-roamers {
+    grid-template-columns: minmax(230px, 0.9fr) minmax(280px, 1.1fr) !important;
+    grid-template-areas: "alpha roamers";
+  }
+}
+
+/* The complete page pairs the similarly sized Alpha and Roamers summaries,
+   then gives the much denser Cave roster a full-width row. */
+@container tracker-hud (min-width: 760px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha-cave-roamers {
+    grid-template-columns: minmax(300px, 0.9fr) minmax(350px, 1.1fr) !important;
+    grid-template-areas:
+      "alpha roamers"
+      "cave cave";
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--alpha-cave-roamers > :is(
+    .overlay-events-panel,
+    .overlay-roamers-panel
+  ) {
+    align-self: stretch;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout--roamers > .overlay-roamers-panel {
+    grid-template-columns: auto minmax(0, 1fr) minmax(140px, auto) minmax(140px, auto) !important;
+    grid-template-rows: auto;
+    align-items: center;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) :is(
+    .tracker-hud-layout--roamers
+  ) :is(.overlay-roamer-reset, .overlay-roamer-next) {
+    border-top: 0;
+    border-left: 1px solid rgba(57, 214, 255, 0.14);
+    padding: 4px 7px;
+  }
+}
+
+@container tracker-hud (min-width: 900px) and (min-height: 600px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout {
+    --tracker-art-alpha: clamp(96px, calc(132px * var(--tracker-content-scale)), 178px);
+    --tracker-art-cave: clamp(54px, calc(68px * var(--tracker-content-scale)), 92px);
+    --tracker-art-roamer: clamp(50px, calc(64px * var(--tracker-content-scale)), 86px);
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon-grid,
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group:first-child .overlay-cave-pokemon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group:not(:first-child) .overlay-cave-pokemon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+/* Mini windows retain the same explicit page and scroll vertically. */
+@container tracker-hud (max-width: 410px) {
+  .supply-shell:not(.is-manager-window) .titlebar-sprite-toggle,
+  .supply-shell:not(.is-manager-window) .titlebar-density-button,
+  .supply-shell:not(.is-manager-window) .titlebar-screenshot-button {
+    display: none;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout {
+    --tracker-art-alpha: clamp(66px, calc(78px * var(--tracker-content-scale)), 98px);
+    --tracker-art-cave: clamp(42px, calc(50px * var(--tracker-content-scale)), 64px);
+    --tracker-art-roamer: clamp(38px, calc(44px * var(--tracker-content-scale)), 58px);
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-alpha-row {
+    grid-template-columns: minmax(60px, var(--tracker-art-alpha)) minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-current > span {
+    display: grid;
+    gap: 1px;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-pokemon-grid,
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group:first-child .overlay-cave-pokemon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+}
+
+@container tracker-hud (max-width: 300px) {
+  .supply-shell:not(.is-manager-window) .supply-titlebar {
+    gap: 3px;
+    min-height: 31px;
+    padding: 3px 4px;
+  }
+
+  .supply-shell:not(.is-manager-window) .drag-handle {
+    gap: 4px;
+  }
+
+  .supply-shell:not(.is-manager-window) .drag-handle span {
+    display: none;
+  }
+
+  .supply-shell:not(.is-manager-window) .drag-handle strong {
+    max-width: 66px;
+    font-size: 11px;
+  }
+
+  .supply-shell:not(.is-manager-window) .titlebar-actions {
+    gap: 2px;
+  }
+
+  .supply-shell:not(.is-manager-window) .titlebar-hud-button {
+    display: none;
+  }
+
+  .supply-shell:not(.is-manager-window) .titlebar-actions button {
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    border-radius: 6px;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamer-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-group > header small,
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamer-next {
+    display: none !important;
+  }
+}
+
+@container tracker-hud (max-width: 260px) {
+  .supply-shell:not(.is-manager-window) .drag-handle strong {
+    display: none;
+  }
+
+  .supply-shell:not(.is-manager-window) .drag-handle {
+    flex: 0 0 auto;
+  }
+
+  .supply-shell:not(.is-manager-window) .titlebar-actions {
+    margin-left: auto;
+  }
+}
+
+@container tracker-hud (max-height: 259px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout {
+    --tracker-art-alpha: clamp(58px, calc(66px * var(--tracker-content-scale)), 84px);
+    --tracker-art-cave: clamp(40px, calc(46px * var(--tracker-content-scale)), 58px);
+    --tracker-art-roamer: clamp(36px, calc(42px * var(--tracker-content-scale)), 54px);
+    grid-auto-rows: max-content;
+  }
+}
+
+/* The PokeMMO clock remains visible in every Tracker HUD combination, even
+   when compact mode hides the old session timer. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .drag-handle .titlebar-game-clock {
+  display: block !important;
+  max-width: min(230px, 34vw);
+  overflow: hidden;
+  color: var(--accent-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .drag-handle .titlebar-game-clock.is-morning {
+  color: #ffca68;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .drag-handle .titlebar-game-clock.is-night {
+  color: #b18cff;
+}
+
+@container tracker-hud (max-width: 340px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .drag-handle .titlebar-game-clock {
+    max-width: 86px;
+    font-size: 9px;
+  }
+}
+
+/* Swarms are a first-class HUD panel. Three-panel combinations containing
+   Swarms use equal columns, and all four trackers use a stable 2x2 canvas. */
+.supply-shell.is-hud-dashboard-view.has-swarms-view:not(.is-manager-window) .tracker-hud-layout {
+  grid-template-areas: none !important;
+}
+
+.supply-shell.is-hud-dashboard-view.has-swarms-view:not(.is-manager-window)
+  .tracker-hud-layout > :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel) {
+  grid-area: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view.has-swarms-view.has-2-hud-panels:not(.is-manager-window) .tracker-hud-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+.supply-shell.is-hud-dashboard-view.has-swarms-view.has-3-hud-panels:not(.is-manager-window) .tracker-hud-layout {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+}
+
+.supply-shell.is-hud-dashboard-view.has-4-hud-panels:not(.is-manager-window) .tracker-hud-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, max-content) !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+}
+
+/* User-selected layouts override the automatic combination templates while
+   preserving DOM order and safe scrolling at every window size. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-stack {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  grid-template-areas: none !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  grid-template-areas: none !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout:is(.is-layout-grid, .is-layout-stack)
+  > :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel) {
+  grid-area: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+@container tracker-hud (max-width: 620px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+.supply-shell.is-hud-dashboard-view:is(.has-swarms-view.has-3-hud-panels, .has-4-hud-panels):not(.is-manager-window)
+  .tracker-hud-layout > :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel) {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+@container tracker-hud (max-width: 700px) {
+  .supply-shell.is-hud-dashboard-view.has-swarms-view:not(.is-manager-window) .tracker-hud-layout {
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+  }
+
+  .supply-shell.is-hud-dashboard-view.has-swarms-view.has-3-hud-panels:not(.is-manager-window) .tracker-hud-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(3, max-content) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view.has-4-hud-panels:not(.is-manager-window) .tracker-hud-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(4, max-content) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view.has-swarms-view.has-2-hud-panels:not(.is-manager-window) .tracker-hud-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: repeat(2, max-content) !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .overlay-cave-manual-grid,
+  .alphapedia-ntfy-fields,
+  .alphapedia-ntfy-topic-list,
+  .pokemmo-clock-format {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Preserve Alpha state styling after the dashboard's compact card reset. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active {
+  border-left-color: rgba(255, 84, 132, 0.92);
+  background: linear-gradient(90deg, rgba(255, 84, 132, 0.2), rgba(255, 84, 132, 0.035) 88%);
+  box-shadow:
+    0 0 16px rgba(255, 84, 132, 0.34),
+    inset 0 0 15px rgba(255, 84, 132, 0.1);
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-inactive {
+  border-left-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), transparent 88%);
+  box-shadow: none;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.has-tier-effects {
+  border-left-color: var(--tier-fx-color);
+  background:
+    radial-gradient(circle at 18% 50%, var(--tier-fx-soft), transparent 42%),
+    linear-gradient(90deg, color-mix(in srgb, var(--tier-fx-color) 17%, transparent), transparent 88%);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--tier-fx-color) 42%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--tier-fx-color) 15%, transparent);
+}
+
+/* Alpha border color is intentionally independent from its tier particle color. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active.has-tier-effects {
+  border-left-color: var(--overlay-alpha-box-color, #ff5484);
+  background:
+    radial-gradient(circle at 18% 50%, color-mix(in srgb, var(--overlay-alpha-box-color, #ff5484) 22%, transparent), transparent 44%),
+    linear-gradient(90deg, color-mix(in srgb, var(--overlay-alpha-box-color, #ff5484) 18%, transparent), transparent 88%);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--overlay-alpha-box-color, #ff5484) 38%, transparent),
+    inset 0 0 16px color-mix(in srgb, var(--overlay-alpha-box-color, #ff5484) 13%, transparent);
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active.is-shalpha-surprise {
+  --overlay-alpha-box-color: #ffd84f;
+}
+
+/* Tracker HUD layout v6. This final layer deliberately owns both panel order
+   and placement so older semantic Alpha/Cave/Roamer rules cannot put a panel
+   back into a hard-coded slot after the user moves it. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout {
+  grid-template-areas: none !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > :is(
+  .overlay-events-panel,
+  .overlay-cave-panel,
+  .overlay-roamers-panel
+) {
+  min-width: 0;
+  grid-area: auto !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  align-self: start;
+  height: max-content;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-events-panel.is-alpha-only {
+  order: var(--hud-order-alpha) !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-events-panel.is-swarm-only {
+  order: var(--hud-order-swarms) !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-cave-panel {
+  order: var(--hud-order-cave) !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout > .overlay-roamers-panel {
+  order: var(--hud-order-roamers) !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-auto {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  align-content: start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-stack {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  align-content: start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  align-content: start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-spotlight {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  align-content: start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: none !important;
+  grid-auto-rows: max-content !important;
+  align-content: start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-ribbon {
+  grid-template-columns: repeat(var(--hud-panel-count), minmax(210px, 1fr)) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  grid-auto-rows: minmax(0, 1fr) !important;
+  align-content: stretch;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x proximity;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-ribbon > :is(
+  .overlay-events-panel,
+  .overlay-cave-panel,
+  .overlay-roamers-panel
+) {
+  height: max-content;
+  max-height: 100%;
+  overflow-y: auto;
+  scroll-snap-align: start;
+}
+
+@container tracker-hud (min-width: 460px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@container tracker-hud (min-width: 620px) {
+  .supply-shell.is-hud-dashboard-view.has-2-hud-panels:not(.is-manager-window) .tracker-hud-layout.is-layout-auto {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view.has-3-hud-panels:not(.is-manager-window) .tracker-hud-layout.is-layout-auto {
+    grid-template-columns: minmax(260px, 1.12fr) minmax(220px, 0.88fr) !important;
+    grid-template-rows: repeat(2, max-content) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view.has-3-hud-panels:not(.is-manager-window) .tracker-hud-layout.is-layout-auto > :first-child {
+    grid-row: 1 / span 2 !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view.has-4-hud-panels:not(.is-manager-window) .tracker-hud-layout.is-layout-auto {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, max-content) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-spotlight {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-spotlight > :first-child {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@container tracker-hud (min-width: 680px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar {
+    grid-template-columns: minmax(280px, 1.15fr) minmax(230px, 0.85fr) !important;
+    grid-template-rows: none !important;
+    grid-auto-rows: max-content !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar > :first-child {
+    grid-column: 1 !important;
+    grid-row: 1 / span 4 !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar > :not(:first-child) {
+    grid-column: 2 !important;
+  }
+}
+
+/* Tracker HUD layout v7. Stack is the calm baseline; alternate layouts only
+   spread out when each panel has enough usable width for its real content. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout {
+  gap: clamp(7px, 1.1vmin, 12px);
+  padding: clamp(7px, 1.25vmin, 13px);
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
+}
+
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-ribbon {
+  grid-template-columns: repeat(var(--hud-panel-count), minmax(280px, 1fr)) !important;
+}
+
+@container tracker-hud (min-width: 720px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-spotlight {
+    grid-template-columns: repeat(2, minmax(280px, 1fr)) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-spotlight > :first-child,
+  .supply-shell.is-hud-dashboard-view.has-4-hud-panels:not(.is-manager-window) .tracker-hud-layout.is-layout-spotlight > :last-child {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@container tracker-hud (min-width: 820px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar {
+    grid-template-columns: minmax(360px, 1.2fr) minmax(300px, 0.8fr) !important;
+  }
+}
+
+@container tracker-hud (max-width: 819px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window) .tracker-hud-layout.is-layout-sidebar > :is(
+    .overlay-events-panel,
+    .overlay-cave-panel,
+    .overlay-roamers-panel
+  ) {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}
+
+/* A Shalpha replaces the normal red Alpha signal with gold everywhere. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-shalpha-surprise,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active.is-shalpha-surprise,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.has-tier-effects.is-shalpha-surprise {
+  border-left-color: #ffd84f !important;
+  border-color: rgba(255, 216, 79, 0.82);
+  background:
+    radial-gradient(circle at 18% 50%, rgba(255, 216, 79, 0.24), transparent 43%),
+    linear-gradient(90deg, rgba(255, 198, 47, 0.18), rgba(255, 225, 130, 0.025) 88%);
+  box-shadow: 0 0 20px rgba(255, 205, 55, 0.38), inset 0 0 18px rgba(255, 220, 96, 0.12);
+}
+
+/* Final visual-customization ownership. This file loads after styles.css. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel.is-alpha-only .overlay-events-heading {
+  color: var(--alpha-heading-color) !important;
+}
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel.is-swarm-only .overlay-events-heading {
+  color: var(--swarm-heading-color) !important;
+}
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-cave-panel .overlay-cave-heading {
+  color: var(--cave-heading-color) !important;
+}
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-roamers-panel .overlay-roamers-heading {
+  color: var(--roamer-heading-color) !important;
+}
+
+.supply-shell.is-hud-dashboard-view.style-celestial-arc:not(.is-manager-window) .overlay-hud-dashboard > :is(.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel) {
+  border-color: rgba(215,187,103,.3) !important;
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(28,39,87,.55), rgba(4,8,27,.72)) !important;
+  box-shadow: inset 0 1px rgba(255,247,195,.11), 0 8px 24px rgba(0,0,20,.3);
+}
+.supply-shell.is-hud-dashboard-view.style-neon-circuit:not(.is-manager-window) .overlay-hud-dashboard > :is(.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel) {
+  border-color: rgba(23,244,255,.34) !important;
+  border-radius: 2px;
+  background: linear-gradient(115deg, rgba(0,48,58,.46), rgba(8,7,29,.75) 62%, rgba(65,5,61,.27)) !important;
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  box-shadow: inset 3px 0 rgba(23,244,255,.35), inset -1px 0 rgba(255,51,209,.25);
+}
+.supply-shell.is-hud-dashboard-view.style-ember-sanctum:not(.is-manager-window) .overlay-hud-dashboard > :is(.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel) {
+  border-color: rgba(211,136,66,.4) !important;
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(75,28,16,.58), rgba(13,9,10,.79)) !important;
+  box-shadow: inset 0 1px rgba(255,193,117,.12), inset 0 -2px rgba(77,20,12,.5), 0 7px 20px rgba(13,2,0,.32);
+}
+.supply-shell.is-hud-dashboard-view.has-custom-panel-color:not(.is-manager-window) .overlay-hud-dashboard > :is(.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel) {
+  background: color-mix(in srgb, var(--overlay-panel-custom) 88%, transparent) !important;
+}
+
+/* Alpha + Roamers are compact enough to remain side by side at medium widths.
+   Cave combinations intentionally keep their stacked layout here. */
+@container tracker-hud (min-width: 560px) {
+  .supply-shell.is-hud-dashboard-view:not(.is-manager-window)
+    .tracker-hud-layout.tracker-hud-layout--alpha-roamers {
+    grid-template-columns: minmax(230px, 0.9fr) minmax(280px, 1.1fr) !important;
+    grid-template-areas: "alpha roamers" !important;
+  }
+}
+
+/* Keep the user's Alpha-card glow choice above every responsive and Shalpha effect layer. */
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active.is-alpha-box-glow-disabled,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active.is-alpha-box-glow-disabled.has-tier-effects,
+.supply-shell.is-hud-dashboard-view:not(.is-manager-window) .overlay-events-panel .overlay-alpha-row.is-active.is-alpha-box-glow-disabled.is-shalpha-surprise {
+  box-shadow: none !important;
+}

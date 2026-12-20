@@ -1,0 +1,20 @@
+{
+  "Normal": "#f5d56b",
+  "Fire": "#ff4b1f",
+  "Water": "#00bfff",
+  "Electric": "#fff200",
+  "Grass": "#35ff71",
+  "Ice": "#6aeaff",
+  "Fighting": "#ff364f",
+  "Poison": "#c63cff",
+  "Ground": "#ffb04e",
+  "Flying": "#70c9ff",
+  "Psychic": "#ff39bd",
+  "Bug": "#b8ff21",
+  "Rock": "#f1c767",
+  "Ghost": "#b33dff",
+  "Dragon": "#884bff",
+  "Dark": "#da376b",
+  "Steel": "#a2e0ff",
+  "Fairy": "#ff67da"
+}

@@ -1,0 +1,304 @@
+@layer vision-fit {
+  @media (min-width:600px) {
+    [data-optic] .tracker-hud-layout.is-layout-stack .overlay-swarm-grid:has(.is-premium-vfx) {
+      box-sizing:border-box!important;
+      padding-inline:clamp(6px,1vw,12px)!important;
+    }
+  }
+ [data-optic] .tracker-hud-layout {
+   container-type:size;
+   min-height:0!important;min-width:0!important;
+   & :is(strong,small,em,.overlay-event-body,.overlay-roamer-card,.overlay-swarm-grid a,.overlay-swarm-grid a>span:last-child) {min-width:0!important;max-width:100%!important}
+   & :is(.overlay-swarm-grid,.overlay-alpha-row,.overlay-roamer-card) strong {height:auto!important;max-height:none!important;line-height:1.18!important}
+   & :is(.overlay-alpha-row em,.overlay-swarm-grid small,.overlay-swarm-grid strong) {white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important}
+   & :is(.overlay-swarm-sprite,.overlay-roamer-sprite,.overlay-alpha-sprite) img {object-fit:contain!important;max-height:100%!important;max-width:100%!important}
+ }
+ [data-optic]:is(.has-2-hud-panels,.has-3-hud-panels,[data-optic=swarms]) .tracker-hud-layout:is(.is-layout-stack,.is-layout-auto) {
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:var(--stack-rows)!important;
+   gap:1px!important;
+   &>section {zoom:clamp(.8,var(--overlay-scale),1)!important;flex-direction:row!important}
+   &>.is-swarm-only {flex-direction:column!important}
+   & .overlay-swarm-grid {
+     grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1px clamp(4px,2cqw,12px)!important;
+   }
+   & .overlay-swarm-grid a>span:last-child {grid-template-columns:minmax(0,1fr) max-content!important;column-gap:4px!important;width:100%!important}
+   & .overlay-swarm-grid a {width:100%!important;max-width:100%!important}
+   & .overlay-swarm-grid a :is(strong,em,small) {font-family:"Segoe UI",sans-serif!important;letter-spacing:0!important;font-weight:650!important}
+   & .overlay-swarm-grid a strong {justify-self:stretch!important}
+   & .overlay-swarm-grid a small {justify-self:stretch!important}
+   & .overlay-swarm-grid a em {justify-self:end!important}
+   @container (max-width:400px) {
+     & .overlay-swarm-grid a em {font-size:8px!important}
+     & .overlay-swarm-grid a strong {font-size:clamp(9px,3.3cqw,12px)!important}
+   }
+   & .overlay-alpha-row>span:last-child {grid-template-columns:minmax(0,max-content) max-content!important;column-gap:4px!important}
+   & .overlay-alpha-badges {grid-area:1/2!important}
+   & .overlay-alpha-row em {grid-area:2/1/3/3!important}
+   & .overlay-swarm-grid a:only-child {grid-column:1/-1!important;justify-self:center!important}
+   @container (max-width:355px) {
+     & .vision-region,& .overlay-alpha-tier,& .is-alpha-only .overlay-events-heading {display:none!important}
+     & .overlay-swarm-grid a {gap:2px!important}
+     & .overlay-swarm-grid a>span:last-child {column-gap:2px!important}
+     & .overlay-roamer-pair {gap:4px!important}
+   }
+   @container (max-height:240px) or (max-width:355px) {
+     &>section {
+       zoom:1!important;gap:3px!important;
+       --picture:clamp(16px,min(16cqh,9cqw),34px);
+       --name:clamp(9px,min(7.6cqh,3.7cqw),13px);
+       --label:clamp(8px,min(6.6cqh,3.2cqw),11px);
+     }
+     & .is-swarm-only:has(a:nth-child(3)) {--picture:clamp(16px,min(15cqh,8cqw),32px)}
+     & :is(.overlay-swarm-grid,.overlay-roamer-card,.overlay-alpha-row) strong {font-size:var(--name)!important}
+     & :is(.overlay-swarm-grid small,.overlay-alpha-row em,.overlay-swarm-grid em) {font-size:var(--label)!important}
+   }
+   @container (max-height:155px) {
+     & .is-swarm-only .overlay-events-heading {display:none!important}
+     & .overlay-swarm-grid a>span:last-child {row-gap:0!important}
+     & .is-swarm-only {gap:0!important}
+     & .overlay-alpha-row {gap:3px!important}
+     & .overlay-alpha-badges {padding:0!important}
+   }
+ }
+}
+@layer vision-fit {
+ [data-optic=swarms] .tracker-hud-layout.is-layout-stack {
+   &>.is-swarm-only {grid-area:1/1!important;height:100%!important}
+   & .overlay-swarm-grid a {height:auto!important;max-height:none!important}
+   & .overlay-swarm-grid a>span:last-child {grid-template-rows:auto auto!important}
+ }
+ [data-optic=alpha] .tracker-hud-layout .overlay-alpha-row em {white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.2!important}
+ [data-optic] .tracker-hud-layout {
+   @container (max-width:500px) {
+     & .overlay-swarm-grid a small {font-size:clamp(8px,2.55cqw,12px)!important}
+   }
+ }
+}
+@layer vision-fit {
+ [data-optic] .tracker-hud-layout.is-layout-stack {
+   &>section {zoom:clamp(.8,var(--overlay-scale),1)!important}
+   & .overlay-alpha-row strong {white-space:nowrap!important;overflow-wrap:normal!important}
+   &:not(.tracker-hud-layout--alpha) .overlay-alpha-row>span:last-child {grid-template-columns:max-content minmax(0,1fr)!important}
+   & .overlay-alpha-row em {max-width:100%!important}
+   @container (min-width:356px) and (min-height:241px) {
+     &>section {
+       --overlay-text-scale:clamp(.8,calc(var(--vision-requested-text) * var(--overlay-scale)),1.18);
+     }
+     & .overlay-swarm-grid a small {font-size:clamp(9px,min(2.52cqw,calc(var(--label) * var(--overlay-text-scale))),20px)!important}
+     & .overlay-alpha-row em {font-size:clamp(9px,min(2.55cqw,calc(var(--label) * var(--overlay-text-scale))),20px)!important}
+     & .overlay-alpha-row strong {font-size:clamp(10px,min(3.25cqw,calc(var(--name) * var(--overlay-text-scale))),24px)!important}
+   }
+ }
+ [data-optic=alpha] .tracker-hud-layout.is-layout-stack {
+   & .overlay-alpha-row {display:flex!important;align-items:center!important;justify-content:center!important;gap:3cqw!important;height:auto!important;min-height:0!important}
+   & .overlay-alpha-row>span:last-child {display:flex!important;flex-direction:column!important;align-items:start!important;gap:3px!important;min-width:0!important}
+   & .overlay-alpha-sprite {flex:none!important;width:min(26cqw,48cqh)!important;height:min(26cqw,48cqh)!important}
+   & .overlay-alpha-badges {display:flex!important;flex-wrap:wrap!important}
+   @container (max-height:210px) {
+     & .overlay-alpha-next-spawn {display:none!important}
+     & .overlay-alpha-row>span:last-child {gap:1px!important}
+   }
+ }
+ [data-optic]:is([data-optic=alpha],[data-optic=roamers]) .tracker-hud-layout.is-layout-stack {
+   &>section {zoom:clamp(.8,var(--overlay-scale),1)!important}
+   & :is(.overlay-roamer-card,.overlay-alpha-row) strong {font-size:clamp(11px,min(6cqw,calc(18px * var(--overlay-text-scale))),27px)!important}
+   & .overlay-alpha-row em {font-size:clamp(9px,min(4.25cqw,calc(13px * var(--overlay-text-scale))),19px)!important}
+ }
+}
+
+@layer vision-fit {
+  [data-optic] .tracker-hud-layout .overlay-alpha-row strong {
+    display:flex!important;align-items:center!important;gap:.28em!important;
+  }
+  [data-optic] .tracker-hud-layout .overlay-alpha-row strong .vision-alpha-badge {
+    flex:none!important;width:1.13em!important;height:1.13em!important;object-fit:contain!important;
+    filter:drop-shadow(0 0 2px #ff1e3866);
+  }
+  [data-optic] .tracker-hud-layout .overlay-swarm-grid {
+    & a:only-child {
+      justify-content:center!important;
+      grid-column:1/-1!important;justify-self:center!important;width:fit-content!important;
+      min-width:0!important;max-width:100%!important;
+      grid-template-columns:auto minmax(0,max-content)!important;
+      gap:clamp(4px,1.8cqw,12px)!important;
+    }
+    & a:only-child>span:last-child {column-gap:clamp(6px,2cqw,16px)!important}
+  }
+  [data-optic] .tracker-hud-layout.is-layout-stack .overlay-swarm-grid {
+    & a:last-child:nth-child(odd):not(:only-child) {
+      grid-column:1/-1!important;justify-self:center!important;
+      width:fit-content!important;max-width:100%!important;min-width:0!important;
+      justify-content:center!important;grid-template-columns:auto minmax(0,max-content)!important;
+    }
+    & a:last-child:nth-child(odd)>span:last-child {
+      column-gap:clamp(6px,2cqw,16px)!important;
+    }
+  }
+  [data-optic] .tracker-hud-layout .overlay-swarm-grid a:only-child {justify-self:center!important}
+  [data-optic] .tracker-hud-layout .is-swarm-only:has(.overlay-swarm-grid a:only-child) .overlay-event-body {
+    display:grid!important;align-items:center!important;grid-template-columns:minmax(0,1fr)!important;
+  }
+  [data-optic] .optic-switch .lid-label .vision-control-icon {display:grid!important;place-items:center}
+  [data-optic] .optic-switch .vision-glyph-alpha-art {display:block;width:100%!important;height:100%!important;object-fit:contain}
+  [data-optic] .optic-switch button[aria-pressed=false] .lid-label {filter:saturate(.55) brightness(.95)!important}
+  [data-optic] .optic-switch button[aria-pressed=true] .lid-label {filter:brightness(1.15) drop-shadow(0 0 2px var(--key-color))!important}
+  [data-optic] .optic-switch button .lid-label {scale:clamp(.8,var(--vision-ui-size),1.08)!important}
+  [data-shape=eye] .optic-switch {
+    inset:84.6% 50% auto auto!important;translate:50% 0;
+    width:clamp(116px,23vw,310px)!important;height:10.5%!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  }
+  [data-shape=eye] .optic-switch button .lid-label {top:16%!important}
+  [data-shape=eye] .optic-switch button:is(:first-child,:last-child) .lid-label {top:0!important}
+  [data-shape=eye] .optic-switch button .lid-label .vision-control-icon {
+    width:clamp(11px,5vh,38px)!important;height:clamp(11px,5vh,38px)!important;
+  }
+  [data-shape=eye] .optic-switch button .lid-label [data-vision-icon=alpha] {
+    width:clamp(12px,5.5vh,42px)!important;height:clamp(12px,5.5vh,42px)!important;
+  }
+  [data-shape=eye] .optic-switch button .lid-key {transition:filter .18s,stroke .18s,fill .18s}
+  [data-optic]:not([data-shape=eye]) .optic-switch button .lid-label .vision-control-icon {
+    width:clamp(15px,5vh,24px)!important;height:clamp(15px,5vh,24px)!important;
+  }
+}
+
+@layer vision-fit {
+  /* Keep the live Eye readout inside its aperture. Tools retain their own scrolling. */
+  [data-shape=eye] .tracker-hud-layout,
+  [data-shape=eye] .tracker-hud-layout :is(section,.overlay-event-body,.overlay-roamer-pair,.overlay-swarm-grid) {
+    scrollbar-width:none!important;
+  }
+  [data-optic] .tracker-hud-layout .is-alpha-only .overlay-alpha-row {
+    align-items:center!important;gap:clamp(5px,2cqw,16px)!important;
+    max-width:100%!important;overflow:visible!important;
+  }
+  [data-optic] .tracker-hud-layout .overlay-alpha-sprite::before {content:none!important}
+  [data-optic] .tracker-hud-layout .overlay-alpha-row.is-active:not(.is-alpha-box-glow-disabled) .overlay-alpha-sprite {
+    --alpha-trim:var(--overlay-alpha-box-color,#ff2749);
+    filter:drop-shadow(0 0 .7px white) drop-shadow(0 0 1px var(--alpha-trim))
+      drop-shadow(0 0 clamp(2px,1.25cqh,8px) color-mix(in srgb,var(--alpha-trim) 86%,transparent))!important;
+  }
+  [data-optic] .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite img {filter:none!important}
+  [data-optic] .tracker-hud-layout .overlay-alpha-row.is-inactive .overlay-alpha-sprite {
+    filter:grayscale(1) brightness(.65)!important;opacity:.6!important;
+  }
+  [data-optic] .tracker-hud-layout .vision-alpha-details {
+    display:grid;min-width:0;gap:clamp(1px,.75cqh,5px);text-align:left;
+    font:600 clamp(9px,calc(var(--label,13px)*var(--overlay-text-scale)),18px)/1.15 "Segoe UI",sans-serif;
+    font-variant-numeric:tabular-nums;letter-spacing:0;
+    & .vision-alpha-line, & .vision-alpha-place {display:flex;align-items:center;min-width:0;flex-wrap:wrap;gap:1px .7em}
+    & .vision-alpha-line strong {gap:.28em!important;letter-spacing:0!important}
+    & .vision-alpha-line b {
+      font:650 1em/1.1 "Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums!important;
+      background:none!important;border:0!important;box-shadow:none!important;padding:0!important;white-space:nowrap!important;letter-spacing:0!important;
+    }
+    & .vision-alpha-line b.is-active {color:#8cebd7!important}
+    & .vision-alpha-place {color:var(--vision-muted,#bdcce0);gap:1px 0}
+    & .vision-alpha-place span {font:inherit!important;letter-spacing:0!important;overflow-wrap:anywhere}
+    & .vision-alpha-place span:first-child {color:var(--vision-text,#eff5ff)!important}
+    & .vision-alpha-place span+span {border-left:1px solid #afc9e65c;padding-left:.6em;margin-left:.6em}
+    & .vision-alpha-tier {color:var(--optic)!important}
+  }
+  [data-optic=alpha] .vision-alpha-details {font-size:clamp(10px,3.4cqw,17px)!important}
+  [data-optic] .tracker-hud-layout {
+    @container (max-width:360px) or (max-height:180px) {
+      & .vision-alpha-details .vision-alpha-tier {display:none!important}
+      & .vision-alpha-details {font-size:clamp(8px,min(3.6cqw,7.5cqh),12px)!important;gap:1px}
+    }
+  }
+  [data-shape=eye].has-3-hud-panels .tracker-hud-layout.is-layout-stack {
+    @container (max-height:155px) {
+      &>.is-alpha-only {padding:0!important;--picture:clamp(19px,18cqh,26px)}
+      &>.overlay-roamers-panel {--picture:clamp(16px,14cqh,22px)}
+      &>.is-swarm-only:has(a:nth-child(5)) {--picture:clamp(15px,14cqh,20px)}
+      & .overlay-swarm-grid a {row-gap:0!important}
+    }
+  }
+}
+@layer vision-fit {
+  /* All effect canvases share the space behind the readout, outside card overflow. */
+  [data-optic] .optic-atmosphere { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:3 }
+  [data-optic] .optic-aura {
+    position:absolute; inset:0 auto auto 0; pointer-events:none;
+    mask-image:radial-gradient(ellipse 45% 39% at center,#000 61%,#000b 78%,transparent 100%);
+  }
+  [data-optic] .optic-aura .game-vfx-particles {filter:brightness(1.58) saturate(1.22)}
+  [data-optic] .optic-aura [data-vfx-kind=dark] {filter:brightness(2.25) saturate(1.32)}
+  [data-optic] .tracker-hud-layout {z-index:4!important}
+  [data-optic] .optic-lens {background:none!important;box-shadow:none!important}
+  [data-optic] .optic-lens i {display:none!important}
+  [data-optic] .tracker-hud-layout :is(.overlay-swarm-sprite,.overlay-roamer-sprite,.overlay-alpha-sprite) {
+    max-width:none!important;
+  }
+  [data-optic] .tracker-hud-layout .event-tier-particles.is-premium-vfx {
+    inset:0!important;pointer-events:none!important;
+  }
+  [data-optic] .tracker-hud-layout.is-layout-stack {
+    @container (min-height:285px) and (min-width:440px) {
+      & .overlay-swarm-grid a {column-gap:clamp(6px,1.6cqw,17px)!important}
+      & .overlay-swarm-grid {column-gap:clamp(12px,3.2cqw,32px)!important}
+      & .overlay-roamer-card {gap:clamp(5px,1.3cqw,14px)!important}
+      & .overlay-roamer-pair {gap:clamp(12px,3cqw,26px)!important}
+      &>.is-alpha-only {--picture:clamp(66px,min(23cqh,16cqw),170px)!important}
+      &>.overlay-roamers-panel {--picture:clamp(49px,min(18cqh,13cqw),128px)!important}
+      &>.is-swarm-only {--picture:clamp(44px,min(18cqh,12cqw),136px)!important}
+      &>.is-swarm-only:not(:has(a:nth-child(5))) {--picture:clamp(52px,min(25cqh,14cqw),162px)!important}
+      &>.is-swarm-only:has(.overlay-swarm-grid a:only-child) {--picture:clamp(72px,min(36cqh,23cqw),210px)!important}
+    }
+  }
+  [data-optic][data-transparent] :is(.optic-metal,.optic-lens,.optic-iris) {background:none!important;box-shadow:none!important;border:0!important}
+  [data-optic][data-transparent] .optic-metal::before,[data-optic][data-transparent] .optic-metal::after {content:none!important}
+  [data-optic][data-transparent] .tracker-hud-layout :is(strong,small,em,span:not(:has(img,canvas)),h2) {text-shadow:0 1px 2px #000,0 0 4px #000!important}
+  [data-shape=eye]:not(.is-locked) :is(.tracker-hud-layout,.tracker-hud-layout section,.overlay-event-body,.overlay-swarm-grid,.overlay-roamer-pair,.overlay-events-heading,.overlay-roamers-heading,.optic-iris) {
+    -webkit-app-region:drag!important;cursor:grab;
+  }
+  [data-optic] :is(button,a[href],input,select,textarea,[role=button],.optic-grip,.optic-catch,.overlay-hazard-popover,.optic-tools) {
+    -webkit-app-region:no-drag!important;
+  }
+}
+@layer vision-fit {
+  .supply-shell[data-optic][data-transparent] {background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+}
+@layer vision-fit {
+  [data-optic] .vision-clock-slot {
+    position:absolute;z-index:17;pointer-events:none;white-space:nowrap;text-align:center;
+    font:700 clamp(9px,1.65vw,16px)/1.1 "Segoe UI",sans-serif;
+    color:#f4faff;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px black,0 0 3px black;
+  }
+  [data-optic] .vision-game-time span {color:var(--optic)}
+  [data-shape=eye] .vision-clock-slot {left:24%;top:25.5%;transform:translate(-50%,-50%)}
+  [data-optic]:not([data-shape=eye]) .vision-clock-slot {left:15%;top:calc(var(--lid) * .78);transform:translate(-50%,-50%);font-size:clamp(9px,1.35vw,12px)}
+  [data-optic]:not([data-shape=eye]) button.optic-name {top:calc(var(--lid) * .29)!important;font-size:clamp(8px,1.35vw,11px)!important}
+  [data-optic] .tracker-hud-layout .vision-alpha-place span:first-child,
+  [data-optic] .tracker-hud-layout .overlay-swarm-grid a small {color:var(--vision-muted)!important}
+  [data-optic] .tracker-hud-layout .vision-alpha-line b.is-active,
+  [data-optic] .tracker-hud-layout .optic-countdown {color:var(--alpha-heading-color,#8cebd7)!important}
+  [data-optic] .tracker-hud-layout .is-swarm-only .overlay-events-heading span {color:var(--vs-swarms)!important}
+  [data-optic] .tracker-hud-layout .overlay-roamers-heading span {color:var(--vs-roamers)!important}
+  [data-console] .vision-typography h3 {grid-column:1/-1;margin:10px 0 0;font-size:13px;color:var(--vs-lit)}
+  [data-console] .vision-text-sample {display:grid;grid-template-columns:1fr auto;gap:4px 12px;background:#090e16;border:1px solid #ffffff20;border-radius:10px;padding:12px 16px}
+  [data-console] .vision-text-sample b {grid-column:1/-1;letter-spacing:.12em;font-size:10px}
+  [data-console] .vision-text-sample em {font-style:normal;font-variant-numeric:tabular-nums}
+}
+@layer vision-fit {
+  [data-shape=eye] .optic-catch header {padding-left:5%}
+  [data-optic] .catch-plan {font:500 clamp(10px,1.75vw,15px)/1.25 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+  [data-optic] .catch-plan :is(details div,.catch-turn) {display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 1px;border-bottom:1px solid #ffffff18}
+  [data-optic] .catch-plan summary {display:grid;grid-template-columns:minmax(0,1fr) auto;cursor:pointer;gap:2px 4px;padding:clamp(3px,1.6vh,10px) 2px;border-bottom:1px solid #ffffff24}
+  [data-optic] .catch-plan summary:is(:hover,:focus-visible),[data-optic] .catch-plan details[open] summary {background:var(--light)}
+  [data-optic] .catch-plan summary span {font-weight:650}
+  [data-optic] .catch-plan summary :is(b,small:last-child) {text-align:right}
+  [data-optic] .catch-plan details div {padding:2px 6px;color:#c7d7e6}
+  [data-optic] .catch-plan b {color:#83ecc7}
+  [data-optic] .catch-turn {flex-wrap:wrap}
+  [data-optic] .catch-turn label {display:flex;align-items:center;gap:3px;white-space:nowrap}
+  [data-optic] .catch-turn input {accent-color:var(--optic);margin:0}
+  [data-optic] .catch-turn input[type=range] {width:clamp(44px,13vw,175px)}
+  [data-optic] .catch-plan small,[data-optic] .catch-method {display:block;color:#becddd;font-weight:500;font-size:.9em}
+  [data-optic] .catch-method {font-size:.8em}
+  @media(max-height:240px) {
+    [data-optic] .catch-plan summary {padding:2px 0;gap:1px 3px;line-height:1.14}
+    [data-optic] .catch-turn {padding:1px 0}
+  }
+}

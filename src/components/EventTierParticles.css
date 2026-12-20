@@ -1,0 +1,33 @@
+.event-tier-particles {
+  --event-tier-color: #ffd166;
+  --event-tier-soft: rgba(255, 209, 102, 0.34);
+  --event-tier-speed: 2.7s;
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+  display: block !important;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+/* Keep the entire effect subtree below opaque sprite pixels, including SVG glows. */
+:has(> .event-tier-particles) { isolation: isolate; }
+:has(> .event-tier-particles) > :not(.event-tier-particles):has(.sprite-image-frame, .sprite-fallback, .pokemon-sprite) { z-index: 2 !important; }
+.sprite-image-frame,.sprite-fallback { position: relative; z-index: 2 !important; }
+.sprite-image-frame .pokemon-sprite { z-index: 2 !important; }
+.event-tier-particles[data-tier-visible="false"] { visibility: hidden; }
+.event-tier-particles[data-tier-visible="false"]::before,
+.event-tier-particles[data-tier-visible="false"]::after { animation: none !important; }
+
+.event-tier-particles.is-tier-0, .has-tier-effects.is-tier-0 { --event-tier-color: #ffd166; --event-tier-soft: rgba(255, 209, 102, 0.32); }
+.event-tier-particles.is-tier-1, .has-tier-effects.is-tier-1 { --event-tier-color: #ff88c2; --event-tier-soft: rgba(255, 136, 194, 0.34); }
+.event-tier-particles.is-tier-2, .has-tier-effects.is-tier-2 { --event-tier-color: #b18cff; --event-tier-soft: rgba(177, 140, 255, 0.36); }
+.event-tier-particles.is-tier-3, .has-tier-effects.is-tier-3 { --event-tier-color: #41daff; --event-tier-soft: rgba(65, 218, 255, 0.38); }
+.event-tier-particles.is-tier-4, .has-tier-effects.is-tier-4 { --event-tier-color: #70a7ff; --event-tier-soft: rgba(112, 167, 255, 0.42); }
+.event-tier-particles.is-tier-5, .has-tier-effects.is-tier-5 { --event-tier-color: #67ffb0; --event-tier-soft: rgba(103, 255, 176, 0.46); }
+.event-tier-particles.is-tier-6, .has-tier-effects.is-tier-6 { --event-tier-color: #ffae57; --event-tier-soft: rgba(255, 174, 87, 0.5); }
+.event-tier-particles.is-tier-7, .has-tier-effects.is-tier-7 { --event-tier-color: #ff536f; --event-tier-soft: rgba(255, 83, 111, 0.58); }
+
+@media (prefers-reduced-motion: reduce) {
+  .event-tier-particles { display: none !important; }
+}

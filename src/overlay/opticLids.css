@@ -1,0 +1,147 @@
+@layer vision-optic {
+  [data-optic] .optic-metal::after {background:radial-gradient(ellipse 34% 45% at 50% 49%,#070811 30%,#07080d9c 70%,transparent)}
+  .optic-iris {
+    position:absolute;inset:8% 21%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,#07090f 83%,transparent 84% 94%,#16161d 95%,#858392 96%,#101119 97%,transparent 99%),
+      repeating-conic-gradient(from 9deg,var(--optic) 0deg .42deg,transparent .52deg 3deg);
+    box-shadow:inset 0 0 0 1px #000,0 0 6px #000;
+  }
+  [data-optic] .supply-titlebar {top:9%!important;left:29%!important;width:42%!important;overflow:visible!important}
+  [data-optic] .supply-titlebar .titlebar-actions {overflow:visible!important;gap:clamp(4px,.95vw,10px)!important}
+  [data-optic] .supply-titlebar .titlebar-actions button {border-radius:50%!important;background:#11141e!important;box-shadow:0 0 0 2px #05070a,inset 0 1px #fff4!important}
+  [data-optic] .supply-titlebar .titlebar-actions .titlebar-sprite-toggle button {font-size:10px!important}
+  [data-optic] .titlebar-sprite-toggle {transform:translateY(1.35vh)}
+  [data-optic] .titlebar-close-button {transform:translateY(2vh)}
+  [data-optic] .titlebar-lock-button {transform:translateY(.6vh)}
+  [data-optic] button.optic-name {
+    pointer-events:auto!important;position:absolute;top:2.8%!important;left:39%;width:22%!important;
+    font:700 clamp(9px,1.38vw,13px)/1.35 Bahnschrift,sans-serif!important;letter-spacing:.25em!important;
+    background:transparent!important;color:white!important;border:none!important;padding:0!important;
+    box-shadow:none!important;min-height:0!important;height:auto!important;-webkit-app-region:no-drag;
+  }
+  [data-optic] .optic-size {
+    display:grid!important;place-items:center!important;position:absolute;top:50%;transform:translate(-50%,-50%);
+    color:var(--optic)!important;border:1px solid var(--optic)!important;width:clamp(26px,4vw,36px)!important;
+    padding:0!important;height:clamp(26px,4vw,36px)!important;border-radius:50%!important;
+    background:radial-gradient(circle,#262733,#06070d)!important;
+    box-shadow:0 0 0 3px #090a10,0 0 0 4px #686773,0 3px 14px black!important;-webkit-app-region:no-drag;
+  }
+  [data-optic] .optic-size.smaller {left:13%}
+  [data-optic] .optic-size.larger {left:87%}
+  [data-optic] .optic-size:hover,[data-optic] .optic-name:hover {filter:brightness(1.5);cursor:pointer}
+  [data-optic] .optic-switch {inset:80% 29% auto;gap:1vw}
+  [data-optic] .optic-switch button {position:relative;min-height:0!important;height:auto!important;padding:3px 0 4px!important;
+    border-radius:12px 12px 35% 35%!important;letter-spacing:.045em!important;font-size:clamp(9px,1.22vw,12px)!important;
+    background:linear-gradient(165deg,#292c39,#090b10 70%,#343642)!important}
+  [data-optic] .optic-switch button:first-child {transform:translateY(-2.2vh) rotate(8deg)}
+  [data-optic] .optic-switch button:last-child {transform:translateY(-2.2vh) rotate(-8deg)}
+  [data-optic] .optic-switch button[aria-pressed=true] {border-color:var(--optic)!important;background:radial-gradient(ellipse at 50% 110%,color-mix(in srgb,var(--optic) 48%,#0b0e16),#0e1018 90%)!important}
+  [data-optic] .optic-switch button[aria-pressed=false]:not(:hover) {filter:saturate(.22);color:#a8adba!important}
+  [data-optic] .optic-switch .vision-control-icon {height:clamp(15px,2.6vw,24px)!important;width:clamp(15px,2.6vw,24px)!important}
+  [data-optic] .tracker-hud-layout,[data-optic] .overlay-hazard-popover {
+    inset:20% 20% 24%!important;gap:4px!important;padding:4px!important;border-radius:6% / 14%!important;
+    background:radial-gradient(ellipse,#151822,#06070c)!important;
+    box-shadow:0 0 0 2px #08080d,0 0 0 3px #787785,0 0 0 5px #070810,0 4px 18px #000!important;
+  }
+  .optic-idle {position:absolute;inset:37% 26%;display:grid;place-items:center;font:600 13px Bahnschrift;letter-spacing:.06em;color:#f9faff}
+  [data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;
+    grid-auto-rows:auto!important;align-items:stretch!important;align-content:stretch!important;
+  }
+  [data-optic].has-3-hud-panels .tracker-hud-layout {grid-template-rows:repeat(2,minmax(0,1fr))!important}
+  [data-optic].has-3-hud-panels .tracker-hud-layout>.is-swarm-only {grid-column:2!important;grid-row:1/3!important}
+  [data-optic].has-3-hud-panels .tracker-hud-layout>.is-alpha-only {grid-column:1!important;grid-row:1!important}
+  [data-optic].has-3-hud-panels .tracker-hud-layout>.overlay-roamers-panel {grid-column:1!important;grid-row:2!important}
+  [data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>:is(.overlay-events-panel,.overlay-roamers-panel) {
+    min-height:0!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;
+    justify-content:safe center!important;align-content:safe center!important;scrollbar-width:thin;scrollbar-color:var(--optic) transparent;
+    box-sizing:border-box!important;gap:2px!important;padding:3px!important;
+  }
+  [data-optic]:not(.has-1-hud-panels) :is(.overlay-alpha-row,.overlay-events-heading,.overlay-roamers-heading,.overlay-event-body,.overlay-roamer-card,.overlay-roamer-next,.overlay-roamer-reset) {
+    min-height:0!important;flex:none!important;height:auto!important;max-height:none!important;gap:2px!important;padding:1px 2px!important;
+  }
+  [data-optic]:not(.has-1-hud-panels) .overlay-events-heading-actions button {width:19px!important;height:18px!important;min-height:0!important;padding:1px!important}
+  [data-optic]:not(.has-1-hud-panels) :is(.overlay-events-heading,.overlay-roamers-heading,.overlay-events-heading span,.overlay-roamers-heading span) {font-size:10px!important;line-height:1.2!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row {display:grid!important;grid-template-columns:22% minmax(0,1fr)!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row>span:last-child {gap:1px!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row>span:last-child>small:first-child {display:none!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row strong {font-size:clamp(12px,1.8vw,16px)!important;line-height:1.16!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row :is(em,small,b),[data-optic]:not(.has-1-hud-panels) :is(.overlay-roamer-card,.overlay-roamer-reset,.overlay-roamer-next) :is(span,strong) {
+    font-size:clamp(9px,1.33vw,11px)!important;line-height:1.2!important;white-space:normal!important;min-height:0!important;
+  }
+  [data-optic]:not(.has-1-hud-panels) :is(.overlay-alpha-sprite,.overlay-roamer-sprite,.overlay-roamer-sprite img,.overlay-alpha-sprite img,.sprite-image-frame) {max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-sprite {width:100%!important;height:6vw!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-roamer-sprite {width:3.4vw!important;height:3.4vw!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid {grid-template-columns:1fr!important;grid-auto-rows:max-content!important;gap:2px!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid>a {min-height:0!important;padding:1px 2px!important;--sprite-space:clamp(26px,4.45vw,38px)}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid>a>span:last-child {display:grid!important;grid-template-columns:1fr auto!important;gap:0 3px!important;align-items:center}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid :is(em,small) {grid-column:1/-1;font-size:clamp(9px,1.31vw,11px)!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid strong {font-size:clamp(10px,1.54vw,13px)!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-tier {padding:0 3px!important;min-height:0!important;font-size:9px!important;line-height:1.2!important}
+}
+@layer vision-optic {
+  .optic-short,[data-optic]:not(.has-1-hud-panels) .optic-long {display:none!important}
+  [data-optic]:not(.has-1-hud-panels) .optic-short {display:inline!important}
+  [data-optic]:not(.has-1-hud-panels) :is(.overlay-alpha-sprite,.overlay-roamer-sprite,.overlay-swarm-sprite) {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;
+    min-height:0!important;min-width:0!important;place-items:center!important;align-self:center!important;
+  }
+  [data-optic]:not(.has-1-hud-panels) :is(.overlay-alpha-sprite,.overlay-roamer-sprite,.overlay-swarm-sprite) :is(img,.sprite-image-frame) {
+    width:100%!important;height:100%!important;min-height:0!important;min-width:0!important;position:static!important;transform:none!important;margin:0!important;
+  }
+  [data-optic]:not(.has-1-hud-panels) .overlay-roamer-pair {gap:2px!important}
+  [data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-roamers-panel {grid-auto-rows:max-content!important;grid-template-rows:none!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row {overflow:visible!important;grid-template-rows:max-content!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-row>span:last-child {display:grid!important;grid-template-rows:none!important;grid-auto-rows:max-content!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-badges {min-height:0!important;line-height:1!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-alpha-badges b {padding:0 4px!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid {overflow:visible!important;height:auto!important;max-height:none!important}
+  [data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-events-panel.is-swarm-only {grid-template-rows:none!important;grid-auto-rows:max-content!important}
+  [data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-event-body {overflow:visible!important;display:block!important}
+  [data-optic] .supply-titlebar .titlebar-actions .titlebar-sprite-toggle button[aria-pressed=true] {color:var(--optic)!important}
+  @media(max-width:680px) {
+    [data-optic].has-3-hud-panels .overlay-events-heading-actions button {height:15px!important}
+    [data-optic].has-3-hud-panels .tracker-hud-layout>:is(.overlay-events-panel,.overlay-roamers-panel) {padding:2px!important;gap:1px!important}
+    [data-optic].has-3-hud-panels .overlay-roamer-reset span {font-size:8px!important}
+    [data-optic].has-3-hud-panels .overlay-roamers-heading small {padding:0 3px!important}
+  }
+}
+
+@layer vision-optic {
+  [data-optic] .optic-lens {
+    position:absolute;inset:20% 20% 24%;pointer-events:none;z-index:12;
+    border-radius:6% / 14%;overflow:hidden;
+    background:linear-gradient(165deg,#def1ff14,transparent 30% 84%,#bfd6ff08),
+      repeating-linear-gradient(transparent 0 3px,#0001 3px 4px);
+    box-shadow:inset 0 1px 2px #d0eaff44,inset 0 -3px 9px #0008,0 0 0 2px #080911,0 1px 0 3px #525666;
+  }
+  [data-optic] .tracker-hud-layout>:is(.overlay-events-panel,.overlay-roamers-panel) {
+    background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--optic) 10%,#090c14),#05070c)!important;
+    border:0!important;border-radius:0!important;
+  }
+  [data-optic] .tracker-hud-layout {
+    overflow:hidden auto!important;gap:1px!important;padding:2px!important;
+    background:#080910!important;
+  }
+  [data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout {
+    background:color-mix(in srgb,var(--optic) 33%,#10101a)!important;
+  }
+  [data-optic] .tracker-hud-layout .overlay-swarm-grid a {border-color:#ffffff14!important;background:#ffffff06!important}
+  [data-optic] .tracker-hud-layout .overlay-swarm-grid a:hover {border-color:var(--optic)!important;background:color-mix(in srgb,var(--optic) 15%,transparent)!important}
+  [data-optic] .optic-size:active {transform:translate(-50%,-50%) scale(.9)}
+  [data-optic] .optic-switch button:active {scale:.94}
+  [data-optic] .optic-switch button:hover {filter:brightness(1.45)}
+  @media(prefers-reduced-motion:no-preference) {
+    .optic-lens i {position:absolute;inset:0;background:linear-gradient(transparent 75%,var(--optic));opacity:0;animation:optic-read .36s ease-out}
+    @keyframes optic-read {from{transform:translateY(-100%);opacity:.28}to{transform:translateY(10%);opacity:0}}
+  }
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid>a {
+    grid-template-rows:max-content!important;padding:0 2px!important;grid-template-columns:clamp(24px,4.4vw,38px) minmax(0,1fr)!important;
+  }
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid a .overlay-swarm-sprite {height:clamp(24px,4.4vw,38px)!important;width:100%!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid a>span:last-child {grid-template-rows:repeat(3,max-content)!important;align-content:center!important;min-height:0!important;padding:0!important}
+  [data-optic]:not(.has-1-hud-panels) .overlay-swarm-grid a :is(strong,small,em,b){line-height:1.05!important;height:auto!important;min-height:0!important;margin:0!important;padding-block:0!important}
+  @media(max-width:680px) {
+    [data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout>* {zoom:.93}
+  }
+}

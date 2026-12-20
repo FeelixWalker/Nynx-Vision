@@ -1,0 +1,22 @@
+{
+  "lightning": "type-electric",
+  "fire": "type-fire",
+  "rain": "type-water",
+  "wind": "type-flying",
+  "shooting-stars": "heavenly",
+  "aurora": "type-psychic",
+  "embers": "type-fire",
+  "snow": "type-ice",
+  "bubbles": "type-water",
+  "petals": "type-grass",
+  "sparks": "type-electric",
+  "pulse-rings": "type-psychic",
+  "vortex": "type-flying",
+  "confetti": "type-fairy",
+  "comets": "type-rock",
+  "digital-rain": "type-electric",
+  "prism": "type-steel",
+  "shadow-wisps": "type-ghost",
+  "leaves": "type-grass",
+  "plasma": "type-poison"
+}

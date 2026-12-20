@@ -1,0 +1,49 @@
+/* One background compositor for all HUD skins; manager forms stay opaque. */
+@layer nynx-hud-surfaces {
+  .supply-shell:not(.is-manager-window) :is(.overlay-alpha-row strong,.overlay-swarm-grid strong,.overlay-swarm-strip strong,.overlay-cave-pokemon strong,.overlay-roamer-card strong,.overlay-roamer-next strong) {
+    color: var(--overlay-value-text,var(--text)) !important;
+  }
+  .supply-shell:not(.is-manager-window) :is(.overlay-events-heading,.overlay-cave-heading,.overlay-roamers-heading) button {
+    color: var(--text) !important;
+    border-color: color-mix(in srgb,var(--preset-accent) 45%,transparent) !important;
+    background: color-mix(in srgb,var(--preset-panel) 70%,transparent) !important;
+  }
+  .supply-shell:not(.is-manager-window) :is(.overlay-alpha-next-spawn,.overlay-roamer-reset strong) { color: var(--preset-accent) !important; }
+  .supply-shell:not(.is-manager-window) :is(.overlay-cave-heading,.overlay-roamers-heading) > small {
+    color: var(--preset-accent) !important;
+    border-color: color-mix(in srgb,var(--preset-accent) 40%,transparent) !important;
+    background: color-mix(in srgb,var(--preset-panel) 75%,transparent) !important;
+  }
+  .supply-shell:is([data-interface-preset="white-gold"],[data-interface-preset="glacier-steel"]) .overlay-events-error { color: #ad234b !important; }
+  .supply-shell:not(.is-manager-window) {
+    --hud-surface: color-mix(in srgb,var(--overlay-panel-custom,var(--preset-panel,#12151b)) var(--overlay-panel-alpha,88%),transparent);
+    background: transparent !important;
+  }
+  .supply-shell:not(.is-manager-window) :is(.supply-titlebar,.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel,.overlay-item-panel,.supply-tile,.supply-summary) {
+    background: var(--hud-surface) !important;
+    -webkit-backdrop-filter: blur(var(--overlay-panel-blur,8px)) !important;
+    backdrop-filter: blur(var(--overlay-panel-blur,8px)) !important;
+  }
+  .supply-shell:not(.is-manager-window) :is(.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel,.overlay-item-panel,.supply-tile,.supply-summary)::after {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .supply-shell:not(.is-manager-window) :is(.overlay-alpha-row,.overlay-swarm-strip a,.overlay-cave-current,.overlay-cave-pokemon,.overlay-roamer-card,.overlay-roamer-reset,.overlay-roamer-next,.supply-summary div,.supply-summary button) {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .supply-shell[data-clear-panels="true"]:not(.is-manager-window),
+  .supply-shell[data-clear-panels="true"]:not(.is-manager-window) :is(.supply-titlebar,.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel,.overlay-item-panel,.supply-tile,.supply-summary,.overlay-alpha-row,.overlay-swarm-strip a,.overlay-cave-current,.overlay-cave-pokemon,.overlay-roamer-card,.overlay-roamer-reset,.overlay-roamer-next) {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .supply-shell[data-clear-panels="true"]:not(.is-manager-window)::before,
+  .supply-shell[data-clear-panels="true"]:not(.is-manager-window) :is(.overlay-events-panel,.overlay-cave-panel,.overlay-roamers-panel,.overlay-item-panel,.supply-tile,.supply-summary,.overlay-alpha-row,.overlay-swarm-strip a,.overlay-cave-current,.overlay-cave-pokemon,.overlay-roamer-card,.overlay-roamer-reset,.overlay-roamer-next)::after,
+  .supply-shell[data-clear-panels="true"]:not(.is-manager-window) :is(.overlay-alpha-row,.overlay-swarm-strip a,.overlay-cave-current,.overlay-cave-pokemon,.overlay-roamer-card,.overlay-roamer-reset,.overlay-roamer-next)::before {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

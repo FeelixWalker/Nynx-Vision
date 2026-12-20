@@ -1,0 +1,110 @@
+{
+  "Normal": [
+    "#ffffff",
+    "#e2e7ed",
+    "#ffffff",
+    "#bfc9d6"
+  ],
+  "Fire": [
+    "#ff632a",
+    "#d83320",
+    "#fff0d2",
+    "#ffad45"
+  ],
+  "Water": [
+    "#168bff",
+    "#1757d6",
+    "#dff4ff",
+    "#4abaff"
+  ],
+  "Electric": [
+    "#ffe229",
+    "#edb51b",
+    "#fffbd7",
+    "#ffcf45"
+  ],
+  "Grass": [
+    "#4cc86b",
+    "#258d50",
+    "#dcffd6",
+    "#81dd74"
+  ],
+  "Ice": [
+    "#8ae5ff",
+    "#5cbce8",
+    "#f1fcff",
+    "#b6edff"
+  ],
+  "Fighting": [
+    "#b64d39",
+    "#7e283e",
+    "#f4b184",
+    "#cf7042"
+  ],
+  "Poison": [
+    "#ae55d9",
+    "#77399b",
+    "#eccbff",
+    "#ca78e8"
+  ],
+  "Ground": [
+    "#c99b58",
+    "#a37543",
+    "#f4dfba",
+    "#e2b976"
+  ],
+  "Flying": [
+    "#a2c9f2",
+    "#779ad4",
+    "#eef7ff",
+    "#c5ddff"
+  ],
+  "Psychic": [
+    "#ed70ac",
+    "#b8489a",
+    "#ffe3f1",
+    "#d39cdb"
+  ],
+  "Bug": [
+    "#a8c84a",
+    "#648c35",
+    "#eafaaf",
+    "#c4dc71"
+  ],
+  "Rock": [
+    "#b8a36a",
+    "#86764b",
+    "#efe3b7",
+    "#cabb8a"
+  ],
+  "Ghost": [
+    "#9670c9",
+    "#60478b",
+    "#e7d8ff",
+    "#b79adf"
+  ],
+  "Dragon": [
+    "#8264e5",
+    "#5540b5",
+    "#e1d9ff",
+    "#ad96f3"
+  ],
+  "Dark": [
+    "#76667f",
+    "#4e405c",
+    "#b8a8c4",
+    "#96586f"
+  ],
+  "Steel": [
+    "#b6c6d3",
+    "#8298ac",
+    "#f1f7fc",
+    "#d0dde6"
+  ],
+  "Fairy": [
+    "#efa4cc",
+    "#cd73a6",
+    "#fff0f8",
+    "#fac5e4"
+  ]
+}

@@ -1,0 +1,125 @@
+@layer vision-optic {
+  html:has([data-optic]),body:has([data-optic]),#overlay-root:has([data-optic]),#overlay-root :has([data-optic]) {
+    background:transparent!important;
+  }
+  .supply-shell[data-optic] {
+    --optic:var(--preset-accent,#ff4568);
+    display:block!important;position:relative!important;isolation:isolate;
+    width:100vw!important;height:100vh!important;padding:0!important;margin:0!important;
+    transform:none!important;background:transparent!important;box-shadow:none!important;border:0!important;
+    border-radius:0!important;clip-path:none!important;overflow:hidden!important;
+    mask:url("../assets/brand/optic.webp") center/100% 100% no-repeat!important;
+  }
+  [data-optic]::before,[data-optic]::after{content:none!important}
+  [data-optic] .optic-metal {
+    position:absolute;inset:0;background:#080a10 url("../assets/brand/orbit-lids.webp") 0 0/400% 400% no-repeat;
+    -webkit-app-region:drag;
+  }
+  [data-optic].is-locked .optic-metal { -webkit-app-region:no-drag }
+  .optic-metal::before,.optic-metal::after {position:absolute;inset:0;content:"";pointer-events:none}
+  .optic-metal::before {
+    background:radial-gradient(ellipse, transparent 62%,var(--light) 100%);
+    filter:brightness(1.3);
+  }
+  .optic-metal::after {
+    background:radial-gradient(ellipse 30% 44% at center,#06080efa 0%,#07090ef8 58%,#080911b0 82%,transparent 100%);
+  }
+  [data-optic] .optic-name {
+    pointer-events:none;position:absolute;top:9.7%;width:100%;color:#ebedf6;font:700 clamp(10px,1.35vw,18px)/1.2 "Bahnschrift",sans-serif;
+    text-align:center;letter-spacing:.44em;text-shadow:0 1px 4px #000;
+  }
+  [data-optic] .optic-name b {color:var(--optic)}
+  [data-optic] .supply-titlebar {
+    display:flex!important;position:absolute!important;top:14%!important;left:32%!important;width:36%!important;
+    height:9%!important;min-height:0!important;justify-content:center!important;
+    border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;
+  }
+  [data-optic] .supply-titlebar .titlebar-actions {margin:0!important;gap:5px!important;justify-content:center!important;overflow:visible!important}
+  [data-optic] .supply-titlebar :is(.drag-handle,.titlebar-hud-button,.titlebar-hazards-button,[data-hud-view]) {display:none!important}
+  [data-optic] .supply-titlebar .titlebar-actions {--vision-key-size:clamp(22px,3vw,32px)!important}
+  [data-optic] .tracker-hud-layout,[data-optic] .overlay-hazard-popover {
+    position:absolute!important;inset:23.5% 23% 32% 23%!important;
+    width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;
+    border:1px solid color-mix(in srgb,var(--optic) 58%,#404457)!important;
+    border-radius:16px!important;background:linear-gradient(160deg,#161921,#07090d)!important;
+    box-shadow:0 0 0 3px #08090c,0 0 0 4px #ffffff26,0 6px 18px #0009,inset 0 2px 12px #0008!important;
+    padding:4px!important;margin:0!important;overflow:auto!important;scrollbar-width:thin;
+    -webkit-app-region:no-drag;animation:optic-in .22s ease-out;
+  }
+  [data-optic] .tracker-hud-layout {grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(min-content,1fr)!important}
+  [data-optic] .tracker-hud-layout>* {align-self:stretch!important;grid-area:auto!important;overflow:visible!important;min-height:min-content!important}
+  [data-optic] .optic-switch {
+    position:absolute;inset:71% 27% auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+    -webkit-app-region:no-drag;
+  }
+  [data-optic] .optic-switch button {
+    color:#cbd2de!important;text-transform:uppercase;letter-spacing:.08em;font:600 clamp(9px,1.15vw,13px)/1.15 "Bahnschrift",sans-serif;
+    min-width:0!important;padding:4px 0!important;display:grid!important;justify-items:center;gap:2px;
+    background:linear-gradient(#1d212b,#090a0e)!important;border:1px solid #464859!important;border-radius:7px!important;
+    box-shadow:inset 0 1px #ffffff21,0 2px 4px black!important;
+  }
+  [data-optic] .optic-switch .vision-control-icon {width:clamp(16px,2.55vw,26px)!important;height:clamp(16px,2.55vw,26px)!important}
+  [data-optic] .optic-switch button:is(:hover,:focus-visible,[aria-pressed=true]) {
+    color:white!important;border-color:var(--optic)!important;
+    box-shadow:inset 0 0 18px color-mix(in srgb,var(--optic) 27%,transparent),0 0 8px color-mix(in srgb,var(--optic) 36%,transparent)!important;
+  }
+  [data-optic] .overlay-hazard-popover {display:block!important;font-size:12px;--dex-accent:var(--optic);--dex-panel:var(--preset-panel);--dex-text:var(--preset-text);--dex-raised:var(--preset-raised);--dex-line:var(--cut);--dex-muted:var(--preset-muted)}
+  [data-optic] .hazard-dex-body {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px!important;overflow:visible!important;padding:3px!important}
+  [data-optic] .hazard-dex-body>* {min-width:0!important;margin:0!important}
+  [data-optic] .hazard-dex-body :is(.hazard-dex-hinge,.hazard-dex-speaker,.hazard-dex-screen-caption),[data-optic] .hazard-dex>header {display:none!important}
+  [data-optic] .hazard-dex-readout {grid-column:1/-1}
+  [data-optic] .hazard-dex-body .hazard-level-mode {display:flex;flex-wrap:wrap}
+  [data-optic] .hazard-dex-body .hazard-level-mode button {flex:1;min-width:0;white-space:normal}
+  @keyframes optic-in {from {opacity:.45;transform:scale(.98)}}
+  @media(prefers-reduced-motion:reduce){[data-optic] .tracker-hud-layout,[data-optic] .overlay-hazard-popover {animation:none!important}}
+}
+@layer vision-optic {
+  [data-optic] .optic-switch .vision-control-icon {display:block!important;overflow:hidden!important}
+  [data-optic] .optic-switch .vision-control-icon :is(img,svg){display:block!important;position:static!important;width:100%!important;height:100%!important;object-fit:contain!important}
+  [data-optic] .optic-switch button {font-size:clamp(9px,1.16vw,13px)!important;line-height:1.2!important;letter-spacing:.095em!important}
+  [data-optic] .optic-switch button:hover .vision-control-icon {filter:drop-shadow(0 0 3px var(--optic))}
+  [data-optic] .tracker-hud-layout,[data-optic] .overlay-hazard-popover {bottom:31%!important}
+  [data-optic] .tracker-hud-layout {grid-auto-rows:max-content!important;align-content:center!important;align-content:safe center!important}
+  [data-optic] .tracker-hud-layout>* {gap:3px!important;padding:4px!important;align-content:start!important}
+  [data-optic] .overlay-roamer-card {min-height:50px!important}
+  [data-optic] .overlay-roamer-pair {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  [data-optic] .overlay-roamer-sprite,[data-optic] .overlay-roamer-sprite :is(.sprite-image-frame,img) {max-height:44px!important;max-width:44px!important;object-fit:contain}
+  [data-optic] .overlay-roamer-reset,[data-optic] .overlay-roamer-next {min-height:24px!important;padding:4px!important}
+  [data-optic] .overlay-swarm-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(66px,auto)!important}
+  [data-optic] .overlay-swarm-grid>a {--sprite-space:clamp(30px,5vw,47px);gap:3px!important;min-height:66px!important;padding:3px!important}
+  [data-optic] .overlay-swarm-grid :is(em,small) {font-size:clamp(9px,1.1vw,11px)!important}
+  [data-optic] .overlay-hazard-popover {overflow:hidden!important}
+  [data-optic] .hazard-dex-body {height:100%!important;box-sizing:border-box;grid-template-columns:43% minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr);overflow:hidden!important}
+  [data-optic] .optic-hazard-controls,[data-optic] .hazard-dex-readout {min-height:0;overflow:auto!important;scrollbar-width:thin;scrollbar-color:var(--optic) transparent;align-content:start}
+  [data-optic] .hazard-dex-readout {grid-column:2;gap:5px!important;padding:5px!important}
+  [data-optic] .hazard-dex-display,[data-optic] .hazard-dex-bezel,[data-optic] .hazard-level-range {padding:3px!important;gap:3px!important;margin:0!important;min-width:0!important}
+  [data-optic] .hazard-dex-body :is(.overlay-hazard-summary,.hazard-dex-standby) {min-height:0!important;height:auto!important;gap:4px!important;grid-template-columns:36px minmax(0,1fr)!important}
+  [data-optic] .overlay-hazard-summary :is(.overlay-hazard-sprite,img,.sprite-image-frame) {width:34px!important;height:34px!important;object-fit:contain}
+  [data-optic] .hazard-dex-body :is(.hazard-dex-number,.hazard-dex-readout-title>span,.overlay-hazard-search>span:first-child,.hazard-level-range legend) {display:none!important}
+  [data-optic] .hazard-dex-body .overlay-hazard-summary strong {font-size:13px!important}
+  [data-optic] .hazard-level-mode button,[data-optic] .hazard-level-range input {padding:3px!important;font-size:11px!important;min-height:26px!important;height:auto!important}
+  [data-optic] .hazard-level-range label {flex-wrap:wrap;gap:2px!important;min-width:0!important}
+  [data-optic] .hazard-level-range input {width:48px!important}
+  [data-optic] .overlay-hazard-results {position:static!important}
+  [data-optic] .overlay-hazard-search input {width:100%!important;min-width:0!important}
+  [data-optic] .iris-atmosphere {opacity:.55}
+}
+@layer vision-optic {
+  [data-optic] .tracker-hud-layout .overlay-roamers-panel {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;
+    grid-template-rows:auto!important;grid-auto-rows:max-content!important;align-items:center!important;
+  }
+  [data-optic] .overlay-roamers-panel>* {grid-area:auto!important;width:100%!important;min-width:0!important}
+  [data-optic] .overlay-roamer-pair {display:grid!important;gap:5px!important}
+  [data-optic] .overlay-roamer-card {display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+  [data-optic] .hazard-dex-footer {display:none!important}
+  [data-optic] .tracker-hud-layout .overlay-events-panel:not(.is-swarm-only) {min-height:39vh!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+  [data-optic] .overlay-alpha-row {min-height:28vh!important}
+  [data-optic] .overlay-alpha-sprite {max-height:26vh!important}
+  [data-optic] .tracker-hud-layout .overlay-events-panel.is-swarm-only {display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  [data-optic] .tracker-hud-layout .overlay-events-panel.is-swarm-only>* {grid-area:auto!important}
+  [data-optic] .overlay-swarm-grid {align-content:start!important}
+  [data-optic] .tracker-hud-layout {scrollbar-width:thin!important;scrollbar-color:var(--optic) #11151a!important}
+  [data-optic] .optic-switch button,.supply-shell[data-optic] .titlebar-actions button {-webkit-app-region:no-drag!important}
+  [data-optic] .iris-atmosphere {mask:radial-gradient(ellipse at center,transparent 40%,black 68%,transparent 74%);opacity:.65}
+}

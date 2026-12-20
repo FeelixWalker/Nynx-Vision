@@ -1,0 +1,140 @@
+/* Nynx's material system: geometry comes from the emblem, not decorative circuitry. */
+[data-interface-frame="alloy"][data-interface-frame][data-interface-frame], .interface-preset-option[data-frame="alloy"][data-frame][data-frame] {
+  --frame-cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  --frame-button-cut: inset(0 round 3px);
+  --frame-radius: 5px;
+  --frame-button-radius: 3px;
+  --frame-pad: 16px;
+  --frame-edge: linear-gradient(125deg, var(--preset-accent) 0%, var(--preset-secondary) 12%, #30353d 32%, #59616f 66%, var(--preset-accent) 83%, #383e48 100%);
+  --frame-trim: linear-gradient(118deg, transparent 18%, #ffffff04 30%, transparent 43%);
+  --frame-fill: linear-gradient(165deg, color-mix(in srgb, var(--preset-raised) var(--app-panel-alpha, 92%), transparent), color-mix(in srgb, var(--preset-panel) var(--app-panel-alpha, 92%), transparent) 46%);
+  --frame-shadow: inset 0 1px #ffffff0b, inset 0 -1px #00000066;
+  --frame-button-fill: linear-gradient(175deg, color-mix(in srgb, var(--preset-raised) 85%, var(--preset-secondary)), var(--preset-raised) 32%, var(--preset-panel));
+  --frame-button-border: linear-gradient(155deg, #9da7b4, #414853 46%, #626c7c);
+  --frame-button-shadow: inset 0 1px #ffffff14, inset 0 -2px #00000070;
+}
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] {
+  --nx-line: color-mix(in srgb, var(--preset-secondary) 48%, transparent);
+  --nx-fill: color-mix(in srgb, var(--preset-panel) var(--app-panel-alpha, 92%), transparent);
+  --nx-raised: color-mix(in srgb, var(--preset-raised) var(--app-panel-alpha, 92%), transparent);
+  --line: var(--nx-line);
+  --line-strong: color-mix(in srgb, var(--preset-secondary) 72%, transparent);
+  --chrome-fill: var(--nx-fill);
+  --chrome-line: var(--nx-line);
+  --map-ui-panel: var(--nx-fill);
+  --map-ui-raised: var(--nx-raised);
+  color-scheme: dark;
+  letter-spacing: 0;
+  font-family: var(--app-font-family, "Segoe UI", sans-serif);
+}
+body[data-interface-preset="nynx"] .workspace-shell {
+  --chrome-fill: var(--nx-fill);
+  --chrome-line: var(--nx-line);
+}
+body[data-interface-preset="nynx"] .workspace-sidebar { padding-top: 16px; border-right-color: #414853; box-shadow: inset -1px 0 #000; }
+body[data-interface-preset="nynx"] .workspace-live-feed { border-left-color: #414853; box-shadow: inset 1px 0 #000; }
+body[data-interface-preset="nynx"] .workspace-brand { padding-bottom: 24px; }
+body[data-interface-preset="nynx"] .workspace-brand .brand-logo-image { filter: drop-shadow(0 2px 2px #000); }
+body[data-interface-preset="nynx"] .workspace-brand > span:not(.workspace-logo-frame) { font-size: 15px; font-weight: 650; color: var(--preset-text); }
+body[data-interface-preset="nynx"] .workspace-navigation :is(a, button):not(.nynx-navigation-button) { border-radius: 3px; border-color: transparent; font-size: 12px; font-weight: 550; color: var(--preset-muted); transition: border-color 140ms ease, background-color 140ms ease; }
+body[data-interface-preset="nynx"] .workspace-navigation :is(a, button):not(.nynx-navigation-button):hover { border-color: var(--nx-line); background: var(--nx-raised); color: var(--preset-text); }
+body[data-interface-preset="nynx"] .workspace-navigation :not(.nynx-navigation-button):is([aria-current="page"], [aria-expanded="true"]) { color: var(--preset-text); border-color: #8792a2; background: linear-gradient(155deg, #343b45, #20252b 56%, #16191d); box-shadow: inset 3px 0 var(--preset-accent), inset 0 1px #ffffff15, inset 0 -2px #00000070; }
+body[data-interface-preset="nynx"] .workspace-navigation .pokemon-item-nav-icon { width: 30px; height: 30px; padding: 2px; border: 1px solid var(--nx-line); border-radius: 3px; background: #0a0c0f; }
+body[data-interface-preset="nynx"] .workspace-navigation .pokemon-item-nav-icon img { width: 25px; height: 25px; }
+body[data-interface-preset="nynx"] .workspace-navigation .navigation-original-icon { display: none; }
+body[data-interface-preset="nynx"] .workspace-navigation .nynx-nav-icon {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  width: 30px; height: 30px; flex: 0 0 30px; color: var(--preset-accent);
+}
+body[data-interface-preset="nynx"] .nynx-nav-icon::before,
+body[data-interface-preset="nynx"] .nynx-nav-icon::after {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  background: linear-gradient(135deg, var(--preset-accent), var(--preset-secondary) 42%, color-mix(in srgb, var(--preset-secondary) 40%, black));
+}
+body[data-interface-preset="nynx"] .nynx-nav-icon::after { inset: 1px; z-index: -1; background: linear-gradient(155deg, var(--preset-raised), var(--preset-panel) 70%); }
+body[data-interface-preset="nynx"] .workspace-navigation :is(a, button):not(.nynx-navigation-button):is(:hover, [aria-current="page"]) .nynx-nav-icon { color: var(--preset-text); }
+body[data-interface-preset="nynx"] .workspace-navigation :is(a, button):not(.nynx-navigation-button)[aria-current="page"] .nynx-nav-icon::before { background: var(--preset-accent); }
+body[data-interface-preset="nynx"] .nynx-nav-icon svg { display: block; width: 17px; height: 17px; flex: 0 0 auto; }
+body[data-interface-preset="nynx"] .workspace-heading h1 { font-weight: 600; font-size: 23px; }
+body[data-interface-preset="nynx"] :is(.workspace-heading, .detail-heading, .info-hub-heading) { color: var(--preset-text); }
+body[data-interface-preset="nynx"] :is(.section-kicker, .detail-dex, .live-feed-panel > header h3) { color: var(--preset-muted); text-shadow: none; }
+
+/* Controls use shallow bevels and explicit pressed states. Small icon controls stay square. */
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] :is(button, select, input, textarea):not(.rom-gba-area) {
+  letter-spacing: 0;
+  border-radius: 3px;
+  border-color: var(--nx-line);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--app-font-family, "Segoe UI", sans-serif);
+}
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] button:not(.pokemon-row):not(.type-badge):not(.interface-preset-option):not(.rom-gba-area) {
+  --safe-button-fill: var(--frame-button-fill);
+  color: var(--preset-text);
+  background: var(--frame-button-fill);
+  box-shadow: var(--frame-button-shadow);
+  font-weight: 600;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] button:not(.pokemon-row):not(.type-badge):not(.interface-preset-option):not(.rom-gba-area):is([aria-pressed="true"], [aria-selected="true"], [aria-current="page"], .is-active) {
+  --safe-button-fill: linear-gradient(155deg, color-mix(in srgb, var(--preset-accent) 85%, white), var(--preset-accent) 56%, color-mix(in srgb, var(--preset-accent) 75%, black));
+  color: var(--preset-on-accent);
+  background: var(--safe-button-fill);
+  border-color: var(--preset-accent);
+  box-shadow: inset 0 1px #ffffff80, inset 0 -2px #46505e;
+}
+:is(body, .supply-shell)[data-interface-preset="nynx"] :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--preset-accent); outline-offset: 3px; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] button:disabled { opacity: .45; box-shadow: none; cursor: not-allowed; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] :is(input[type="range"], input[type="checkbox"]) { accent-color: var(--preset-accent); }
+:is(body, .supply-shell)[data-interface-preset="nynx"] :is(input:not([type="checkbox"]):not([type="range"]):not([type="color"]), select, textarea) { background: #0b0e12; color: var(--preset-text); box-shadow: inset 0 1px 3px #00000080; }
+
+/* Sprite bays keep artwork untouched: the surround carries the brand. */
+body[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset] .workspace-grid { --frame-fill: linear-gradient(160deg, var(--nx-raised), var(--nx-fill) 40%); }
+body[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] .pokemon-row { border-radius: 3px; }
+body[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] .pokemon-row .mini-sprite { border: 1px solid var(--nx-line); border-radius: 3px; background: #0a0c0f; box-shadow: inset 0 -3px #00000060; }
+body[data-interface-preset="nynx"] .pokemon-row-title > span { font-weight: 600; }
+body[data-interface-preset="nynx"] .pokemon-row-title small { font-family: "Cascadia Mono", Consolas, monospace; color: var(--preset-muted); font-size: 10px; }
+body[data-interface-preset="nynx"] .sprite-card > strong { font-size: 12px; font-weight: 600; }
+body[data-interface-preset="nynx"] .detail-quick-facts { border-color: var(--nx-line); background: var(--nx-fill); }
+body[data-interface-preset="nynx"] .detail-quick-facts :is(.region-pills, .egg-pills, .gender-pills, .ev-pills) > span { border-radius: 3px; font-weight: 550; }
+body[data-interface-preset="nynx"] .pokemon-detail-tabs { border-bottom-color: var(--nx-line); }
+body[data-interface-preset="nynx"] .evolution-link { min-height: 64px; }
+body[data-interface-preset="nynx"] .live-feed-panel > header { border-bottom-color: var(--nx-line); }
+body[data-interface-preset="nynx"] .live-event-card { border: 1px solid var(--nx-line); background: var(--nx-fill); border-radius: 3px; box-shadow: inset 0 1px #ffffff08; }
+/* Cut the center out of metal border layers so wallpapers remain visible through fills. */
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] :is(.detail-panel, .filter-shell, .main-settings-dialog, .info-hub-resource, .tool-card, .team-card, .pokemon-row, .sprite-card, .evolution-link, .info-card, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel)::before {
+  padding: 1px; box-sizing: border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* Utility workspaces, dialogs and maps use the same machined material. */
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] :is(.app-settings-category, .main-settings-dialog-toolbar, .settings-section, .overlay-settings-section, .manager-settings-nav, .manager-settings-content, .rom-map-tool-drawer, .rom-map-planner-panel, .rom-map-walkthrough-panel, .poke-map-tools-panel, .team-search-panel, .shiny-profile-summary, .info-hub-resource) { border-color: var(--nx-line); background: var(--nx-fill); color: var(--preset-text); border-radius: 5px; box-shadow: inset 0 1px #ffffff08; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] :is(.settings-section h3, .app-settings-category > summary, .overlay-settings-section h3) { font-size: 13px; font-weight: 650; text-shadow: none; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] :is(.supply-titlebar, .overlay-events-heading, .overlay-cave-heading, .overlay-roamers-heading) { border-bottom-color: var(--nx-line); }
+.supply-shell[data-interface-preset="nynx"] .supply-titlebar .drag-handle > div > strong { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.nynx-hud-emblem { display: block; width: 26px; height: 26px; flex: 0 0 26px; object-fit: contain; }
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] :is(.overlay-cave-current, .overlay-cave-pokemon, .overlay-roamer-card, .altering-tier-chip, .live-roamer-card) { background: var(--nx-fill) !important; border-color: var(--nx-line); box-shadow: inset 0 1px #ffffff0b; border-radius: 3px; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] :is(.overlay-cave-pokemon, .overlay-roamer-card) :is(strong, small) { font-family: inherit; font-weight: 600; }
+/* The brand skin reinterprets tier art as small metallic facets; tier labels keep their colors. */
+:is(body, .supply-shell)[data-interface-preset="nynx"] { scrollbar-color: var(--preset-secondary) #080a0d; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] *::-webkit-scrollbar-thumb { background: var(--preset-secondary); border: 2px solid #080a0d; border-radius: 3px; }
+
+/* Reflections follow one hovered surface; no permanent animation across the page. */
+:is(body, .supply-shell)[data-interface-preset="nynx"] .nynx-lit::after { background-position: var(--nx-light-x, 50%) 0, 0 0; background-image: linear-gradient(112deg, transparent 30%, #ffffff0a 46%, #ffffff16 50%, transparent 60%), var(--frame-fill); background-size: 220% 100%, 100% 100%; }
+:is(body, .supply-shell)[data-interface-preset="nynx"] .nynx-lit::before { filter: brightness(1.25); }
+:is(body, .supply-shell)[data-interface-preset="nynx"][data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] .nynx-lit:is(.poke-map-tools-panel, .rom-map-planner-panel, .rom-map-walkthrough-panel, .app-settings-category) {
+  background-image: linear-gradient(112deg, transparent 30%, #ffffff05 46%, #ffffff0b 50%, transparent 60%), var(--frame-fill);
+  background-size: 220% 100%, 100% 100%; background-position: var(--nx-light-x, 50%) 0, 0 0;
+}
+.theme-atmosphere[data-effect="nynx"] { opacity: .45; }
+.theme-atmosphere[data-effect="nynx"] i { top: var(--particle-y); bottom: auto; width: 3px; height: 5px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: #e0e6ef; box-shadow: none; animation: nynx-facet 11s ease-in-out var(--particle-delay) infinite; }
+.theme-atmosphere[data-effect="nynx"] i::before, .theme-atmosphere[data-effect="nynx"] i::after { display: none; }
+@keyframes nynx-facet { 0%, 75%, 100% { opacity: 0; transform: translateY(0); } 85% { opacity: .65; transform: translateY(-4px); } 92% { opacity: .15; transform: translateY(-7px); } }
+[data-interface-effects="off"] .nynx-lit::after { background-image: var(--frame-fill); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-atmosphere[data-effect="nynx"] { display: none; }
+  [data-interface-preset="nynx"] .nynx-lit::after { background-image: var(--frame-fill); }
+}
+@media (max-width: 760px) { body[data-interface-preset="nynx"] .workspace-brand { padding-bottom: 0; } body[data-interface-preset="nynx"] .workspace-navigation :is(a, button):not(.nynx-navigation-button) { padding: 8px; } }

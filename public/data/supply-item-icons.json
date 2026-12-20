@@ -1,0 +1,2142 @@
+{
+  "generatedAt": "2026-07-05T00:43:24.343Z",
+  "source": "/map-items/items",
+  "count": 305,
+  "items": [
+    {
+      "id": "acro-bike",
+      "name": "Acro Bike",
+      "category": "Key Items",
+      "icon": "AB",
+      "image": "/map-items/items/acro-bike.png"
+    },
+    {
+      "id": "aguav-berry",
+      "name": "Aguav Berry",
+      "category": "Berries",
+      "icon": "AB",
+      "image": "/map-items/items/aguav-berry.png"
+    },
+    {
+      "id": "amulet-coin",
+      "name": "Amulet Coin",
+      "category": "Held Items",
+      "icon": "AC",
+      "image": "/map-items/items/amulet-coin.png"
+    },
+    {
+      "id": "antidote",
+      "name": "Antidote",
+      "category": "Medicine",
+      "icon": "A",
+      "image": "/map-items/items/antidote.png"
+    },
+    {
+      "id": "apicot-berry",
+      "name": "Apicot Berry",
+      "category": "Berries",
+      "icon": "AB",
+      "image": "/map-items/items/apicot-berry.png"
+    },
+    {
+      "id": "aspear-berry",
+      "name": "Aspear Berry",
+      "category": "Berries",
+      "icon": "AB",
+      "image": "/map-items/items/aspear-berry.png"
+    },
+    {
+      "id": "auroraticket",
+      "name": "Aurora Ticket",
+      "category": "Key Items",
+      "icon": "AT",
+      "image": "/map-items/items/auroraticket.png"
+    },
+    {
+      "id": "awakening",
+      "name": "Awakening",
+      "category": "Medicine",
+      "icon": "A",
+      "image": "/map-items/items/awakening.png"
+    },
+    {
+      "id": "basement-key",
+      "name": "Basement Key",
+      "category": "Key Items",
+      "icon": "BK",
+      "image": "/map-items/items/basement-key.png"
+    },
+    {
+      "id": "bead-mail",
+      "name": "Bead Mail",
+      "category": "Mail",
+      "icon": "BM",
+      "image": "/map-items/items/bead-mail.png"
+    },
+    {
+      "id": "belue-berry",
+      "name": "Belue Berry",
+      "category": "Berries",
+      "icon": "BB",
+      "image": "/map-items/items/belue-berry.png"
+    },
+    {
+      "id": "berry-juice",
+      "name": "Berry Juice",
+      "category": "Medicine",
+      "icon": "BJ",
+      "image": "/map-items/items/berry-juice.png"
+    },
+    {
+      "id": "berry-pouch",
+      "name": "Berry Pouch",
+      "category": "Key Items",
+      "icon": "BP",
+      "image": "/map-items/items/berry-pouch.png"
+    },
+    {
+      "id": "bicycle",
+      "name": "Bicycle",
+      "category": "Held Items",
+      "icon": "B",
+      "image": "/map-items/items/bicycle.png"
+    },
+    {
+      "id": "big-mushroom",
+      "name": "Big Mushroom",
+      "category": "Held Items",
+      "icon": "BM",
+      "image": "/map-items/items/big-mushroom.png"
+    },
+    {
+      "id": "big-pearl",
+      "name": "Big Pearl",
+      "category": "Held Items",
+      "icon": "BP",
+      "image": "/map-items/items/big-pearl.png"
+    },
+    {
+      "id": "bike-voucher",
+      "name": "Bike Voucher",
+      "category": "Key Items",
+      "icon": "BV",
+      "image": "/map-items/items/bike-voucher.png"
+    },
+    {
+      "id": "black-belt",
+      "name": "Black Belt",
+      "category": "Held Items",
+      "icon": "BB",
+      "image": "/map-items/items/black-belt.png"
+    },
+    {
+      "id": "black-flute",
+      "name": "Black Flute",
+      "category": "Collectibles",
+      "icon": "BF",
+      "image": "/map-items/items/black-flute.png"
+    },
+    {
+      "id": "blackglasses",
+      "name": "Black Glasses",
+      "category": "Held Items",
+      "icon": "BG",
+      "image": "/map-items/items/blackglasses.png"
+    },
+    {
+      "id": "blue-flute",
+      "name": "Blue Flute",
+      "category": "Collectibles",
+      "icon": "BF",
+      "image": "/map-items/items/blue-flute.png"
+    },
+    {
+      "id": "blue-orb",
+      "name": "Blue Orb",
+      "category": "Collectibles",
+      "icon": "BO",
+      "image": "/map-items/items/blue-orb.png"
+    },
+    {
+      "id": "blue-scarf",
+      "name": "Blue Scarf",
+      "category": "Collectibles",
+      "icon": "BS",
+      "image": "/map-items/items/blue-scarf.png"
+    },
+    {
+      "id": "blue-shard",
+      "name": "Blue Shard",
+      "category": "Collectibles",
+      "icon": "BS",
+      "image": "/map-items/items/blue-shard.png"
+    },
+    {
+      "id": "bluk-berry",
+      "name": "Bluk Berry",
+      "category": "Berries",
+      "icon": "BB",
+      "image": "/map-items/items/bluk-berry.png"
+    },
+    {
+      "id": "brightpowder",
+      "name": "Bright Powder",
+      "category": "Held Items",
+      "icon": "BP",
+      "image": "/map-items/items/brightpowder.png"
+    },
+    {
+      "id": "burn-heal",
+      "name": "Burn Heal",
+      "category": "Medicine",
+      "icon": "BH",
+      "image": "/map-items/items/burn-heal.png"
+    },
+    {
+      "id": "calcium",
+      "name": "Calcium",
+      "category": "Held Items",
+      "icon": "C",
+      "image": "/map-items/items/calcium.png"
+    },
+    {
+      "id": "carbos",
+      "name": "Carbos",
+      "category": "Held Items",
+      "icon": "C",
+      "image": "/map-items/items/carbos.png"
+    },
+    {
+      "id": "card-key",
+      "name": "Card Key",
+      "category": "Key Items",
+      "icon": "CK",
+      "image": "/map-items/items/card-key.png"
+    },
+    {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "category": "Held Items",
+      "icon": "C",
+      "image": "/map-items/items/charcoal.png"
+    },
+    {
+      "id": "cheri-berry",
+      "name": "Cheri Berry",
+      "category": "Berries",
+      "icon": "CB",
+      "image": "/map-items/items/cheri-berry.png"
+    },
+    {
+      "id": "chesto-berry",
+      "name": "Chesto Berry",
+      "category": "Berries",
+      "icon": "CB",
+      "image": "/map-items/items/chesto-berry.png"
+    },
+    {
+      "id": "choice-band",
+      "name": "Choice Band",
+      "category": "Held Items",
+      "icon": "CB",
+      "image": "/map-items/items/choice-band.png"
+    },
+    {
+      "id": "claw-fossil",
+      "name": "Claw Fossil",
+      "category": "Evolution",
+      "icon": "CF",
+      "image": "/map-items/items/claw-fossil.png"
+    },
+    {
+      "id": "cleanse-tag",
+      "name": "Cleanse Tag",
+      "category": "Held Items",
+      "icon": "CT",
+      "image": "/map-items/items/cleanse-tag.png"
+    },
+    {
+      "id": "coin-case",
+      "name": "Coin Case",
+      "category": "Key Items",
+      "icon": "CC",
+      "image": "/map-items/items/coin-case.png"
+    },
+    {
+      "id": "contest-pass",
+      "name": "Contest Pass",
+      "category": "Key Items",
+      "icon": "CP",
+      "image": "/map-items/items/contest-pass.png"
+    },
+    {
+      "id": "cornn-berry",
+      "name": "Cornn Berry",
+      "category": "Berries",
+      "icon": "CB",
+      "image": "/map-items/items/cornn-berry.png"
+    },
+    {
+      "id": "deepseascale",
+      "name": "Deep Sea Scale",
+      "category": "Evolution",
+      "icon": "DSS",
+      "image": "/map-items/items/deepseascale.png"
+    },
+    {
+      "id": "deepseatooth",
+      "name": "Deep Sea Tooth",
+      "category": "Evolution",
+      "icon": "DST",
+      "image": "/map-items/items/deepseatooth.png"
+    },
+    {
+      "id": "devon-goods",
+      "name": "Devon Goods",
+      "category": "Held Items",
+      "icon": "DG",
+      "image": "/map-items/items/devon-goods.png"
+    },
+    {
+      "id": "devon-scope",
+      "name": "Devon Scope",
+      "category": "Key Items",
+      "icon": "DS",
+      "image": "/map-items/items/devon-scope.png"
+    },
+    {
+      "id": "dire-hit",
+      "name": "Dire Hit",
+      "category": "Battle Items",
+      "icon": "DH",
+      "image": "/map-items/items/dire-hit.png"
+    },
+    {
+      "id": "dive-ball",
+      "name": "Dive Ball",
+      "category": "Balls",
+      "icon": "DB",
+      "image": "/map-items/items/dive-ball.png"
+    },
+    {
+      "id": "dome-fossil",
+      "name": "Dome Fossil",
+      "category": "Evolution",
+      "icon": "DF",
+      "image": "/map-items/items/dome-fossil.png"
+    },
+    {
+      "id": "dragon-fang",
+      "name": "Dragon Fang",
+      "category": "Held Items",
+      "icon": "DF",
+      "image": "/map-items/items/dragon-fang.png"
+    },
+    {
+      "id": "dragon-scale",
+      "name": "Dragon Scale",
+      "category": "Evolution",
+      "icon": "DS",
+      "image": "/map-items/items/dragon-scale.png"
+    },
+    {
+      "id": "dream-mail",
+      "name": "Dream Mail",
+      "category": "Mail",
+      "icon": "DM",
+      "image": "/map-items/items/dream-mail.png"
+    },
+    {
+      "id": "durin-berry",
+      "name": "Durin Berry",
+      "category": "Berries",
+      "icon": "DB",
+      "image": "/map-items/items/durin-berry.png"
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "category": "Medicine",
+      "icon": "E",
+      "image": "/map-items/items/elixir.png"
+    },
+    {
+      "id": "energypowder",
+      "name": "Energy Powder",
+      "category": "Medicine",
+      "icon": "EP",
+      "image": "/map-items/items/energypowder.png"
+    },
+    {
+      "id": "energy-root",
+      "name": "Energy Root",
+      "category": "Medicine",
+      "icon": "ER",
+      "image": "/map-items/items/energy-root.png"
+    },
+    {
+      "id": "enigma-berry",
+      "name": "Enigma Berry",
+      "category": "Berries",
+      "icon": "EB",
+      "image": "/map-items/items/enigma-berry.png"
+    },
+    {
+      "id": "eon-ticket",
+      "name": "Eon Ticket",
+      "category": "Key Items",
+      "icon": "ET",
+      "image": "/map-items/items/eon-ticket.png"
+    },
+    {
+      "id": "escape-rope",
+      "name": "Escape Rope",
+      "category": "Held Items",
+      "icon": "ER",
+      "image": "/map-items/items/escape-rope.png"
+    },
+    {
+      "id": "ether",
+      "name": "Ether",
+      "category": "Medicine",
+      "icon": "E",
+      "image": "/map-items/items/ether.png"
+    },
+    {
+      "id": "everstone",
+      "name": "Everstone",
+      "category": "Evolution",
+      "icon": "E",
+      "image": "/map-items/items/everstone.png"
+    },
+    {
+      "id": "exp-share",
+      "name": "Exp Share",
+      "category": "Held Items",
+      "icon": "ES",
+      "image": "/map-items/items/exp-share.png"
+    },
+    {
+      "id": "fab-mail",
+      "name": "Fab Mail",
+      "category": "Mail",
+      "icon": "FM",
+      "image": "/map-items/items/fab-mail.png"
+    },
+    {
+      "id": "fame-checker",
+      "name": "Fame Checker",
+      "category": "Held Items",
+      "icon": "FC",
+      "image": "/map-items/items/fame-checker.png"
+    },
+    {
+      "id": "figy-berry",
+      "name": "Figy Berry",
+      "category": "Berries",
+      "icon": "FB",
+      "image": "/map-items/items/figy-berry.png"
+    },
+    {
+      "id": "fire-stone",
+      "name": "Fire Stone",
+      "category": "Evolution",
+      "icon": "FS",
+      "image": "/map-items/items/fire-stone.png"
+    },
+    {
+      "id": "fluffy-tail",
+      "name": "Fluffy Tail",
+      "category": "Held Items",
+      "icon": "FT",
+      "image": "/map-items/items/fluffy-tail.png"
+    },
+    {
+      "id": "focus-band",
+      "name": "Focus Band",
+      "category": "Held Items",
+      "icon": "FB",
+      "image": "/map-items/items/focus-band.png"
+    },
+    {
+      "id": "fresh-water",
+      "name": "Fresh Water",
+      "category": "Medicine",
+      "icon": "FW",
+      "image": "/map-items/items/fresh-water.png"
+    },
+    {
+      "id": "full-heal",
+      "name": "Full Heal",
+      "category": "Medicine",
+      "icon": "FH",
+      "image": "/map-items/items/full-heal.png"
+    },
+    {
+      "id": "full-restore",
+      "name": "Full Restore",
+      "category": "Medicine",
+      "icon": "FR",
+      "image": "/map-items/items/full-restore.png"
+    },
+    {
+      "id": "ganlon-berry",
+      "name": "Ganlon Berry",
+      "category": "Berries",
+      "icon": "GB",
+      "image": "/map-items/items/ganlon-berry.png"
+    },
+    {
+      "id": "glitter-mail",
+      "name": "Glitter Mail",
+      "category": "Mail",
+      "icon": "GM",
+      "image": "/map-items/items/glitter-mail.png"
+    },
+    {
+      "id": "go-goggles",
+      "name": "Go Goggles",
+      "category": "Held Items",
+      "icon": "GG",
+      "image": "/map-items/items/go-goggles.png"
+    },
+    {
+      "id": "gold-teeth",
+      "name": "Gold Teeth",
+      "category": "Key Items",
+      "icon": "GT",
+      "image": "/map-items/items/gold-teeth.png"
+    },
+    {
+      "id": "good-rod",
+      "name": "Good Rod",
+      "category": "Key Items",
+      "icon": "GR",
+      "image": "/map-items/items/good-rod.png"
+    },
+    {
+      "id": "great-ball",
+      "name": "Great Ball",
+      "category": "Balls",
+      "icon": "GB",
+      "image": "/map-items/items/great-ball.png"
+    },
+    {
+      "id": "green-scarf",
+      "name": "Green Scarf",
+      "category": "Collectibles",
+      "icon": "GS",
+      "image": "/map-items/items/green-scarf.png"
+    },
+    {
+      "id": "green-shard",
+      "name": "Green Shard",
+      "category": "Collectibles",
+      "icon": "GS",
+      "image": "/map-items/items/green-shard.png"
+    },
+    {
+      "id": "grepa-berry",
+      "name": "Grepa Berry",
+      "category": "Berries",
+      "icon": "GB",
+      "image": "/map-items/items/grepa-berry.png"
+    },
+    {
+      "id": "guard-spec",
+      "name": "Guard Spec",
+      "category": "Battle Items",
+      "icon": "GS",
+      "image": "/map-items/items/guard-spec.png"
+    },
+    {
+      "id": "harbor-mail",
+      "name": "Harbor Mail",
+      "category": "Mail",
+      "icon": "HM",
+      "image": "/map-items/items/harbor-mail.png"
+    },
+    {
+      "id": "hard-stone",
+      "name": "Hard Stone",
+      "category": "Evolution",
+      "icon": "HS",
+      "image": "/map-items/items/hard-stone.png"
+    },
+    {
+      "id": "heal-powder",
+      "name": "Heal Powder",
+      "category": "Medicine",
+      "icon": "HP",
+      "image": "/map-items/items/heal-powder.png"
+    },
+    {
+      "id": "heart-scale",
+      "name": "Heart Scale",
+      "category": "Evolution",
+      "icon": "HS",
+      "image": "/map-items/items/heart-scale.png"
+    },
+    {
+      "id": "helix-fossil",
+      "name": "Helix Fossil",
+      "category": "Evolution",
+      "icon": "HF",
+      "image": "/map-items/items/helix-fossil.png"
+    },
+    {
+      "id": "hm01",
+      "name": "HM01",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm01.png"
+    },
+    {
+      "id": "hm02",
+      "name": "HM02",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm02.png"
+    },
+    {
+      "id": "hm03",
+      "name": "HM03",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm03.png"
+    },
+    {
+      "id": "hm04",
+      "name": "HM04",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm04.png"
+    },
+    {
+      "id": "hm05",
+      "name": "HM05",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm05.png"
+    },
+    {
+      "id": "hm06",
+      "name": "HM06",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm06.png"
+    },
+    {
+      "id": "hm07",
+      "name": "HM07",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm07.png"
+    },
+    {
+      "id": "hm08",
+      "name": "HM08",
+      "category": "Held Items",
+      "icon": "H",
+      "image": "/map-items/items/hm08.png"
+    },
+    {
+      "id": "hondew-berry",
+      "name": "Hondew Berry",
+      "category": "Berries",
+      "icon": "HB",
+      "image": "/map-items/items/hondew-berry.png"
+    },
+    {
+      "id": "hp-up",
+      "name": "HP Up",
+      "category": "Held Items",
+      "icon": "HU",
+      "image": "/map-items/items/hp-up.png"
+    },
+    {
+      "id": "hyper-potion",
+      "name": "Hyper Potion",
+      "category": "Medicine",
+      "icon": "HP",
+      "image": "/map-items/items/hyper-potion.png"
+    },
+    {
+      "id": "iapapa-berry",
+      "name": "Iapapa Berry",
+      "category": "Berries",
+      "icon": "IB",
+      "image": "/map-items/items/iapapa-berry.png"
+    },
+    {
+      "id": "ice-heal",
+      "name": "Ice Heal",
+      "category": "Medicine",
+      "icon": "IH",
+      "image": "/map-items/items/ice-heal.png"
+    },
+    {
+      "id": "iron",
+      "name": "Iron",
+      "category": "Held Items",
+      "icon": "I",
+      "image": "/map-items/items/iron.png"
+    },
+    {
+      "id": "itemfinder",
+      "name": "Itemfinder",
+      "category": "Held Items",
+      "icon": "I",
+      "image": "/map-items/items/itemfinder.png"
+    },
+    {
+      "id": "kelpsy-berry",
+      "name": "Kelpsy Berry",
+      "category": "Berries",
+      "icon": "KB",
+      "image": "/map-items/items/kelpsy-berry.png"
+    },
+    {
+      "id": "kings-rock",
+      "name": "Kings Rock",
+      "category": "Evolution",
+      "icon": "KR",
+      "image": "/map-items/items/kings-rock.png"
+    },
+    {
+      "id": "lansat-berry",
+      "name": "Lansat Berry",
+      "category": "Berries",
+      "icon": "LB",
+      "image": "/map-items/items/lansat-berry.png"
+    },
+    {
+      "id": "lava-cookie",
+      "name": "Lava Cookie",
+      "category": "Medicine",
+      "icon": "LC",
+      "image": "/map-items/items/lava-cookie.png"
+    },
+    {
+      "id": "lax-incense",
+      "name": "Lax Incense",
+      "category": "Evolution",
+      "icon": "LI",
+      "image": "/map-items/items/lax-incense.png"
+    },
+    {
+      "id": "leaf-stone",
+      "name": "Leaf Stone",
+      "category": "Evolution",
+      "icon": "LS",
+      "image": "/map-items/items/leaf-stone.png"
+    },
+    {
+      "id": "leftovers",
+      "name": "Leftovers",
+      "category": "Held Items",
+      "icon": "L",
+      "image": "/map-items/items/leftovers.png"
+    },
+    {
+      "id": "lemonade",
+      "name": "Lemonade",
+      "category": "Medicine",
+      "icon": "L",
+      "image": "/map-items/items/lemonade.png"
+    },
+    {
+      "id": "leppa-berry",
+      "name": "Leppa Berry",
+      "category": "Berries",
+      "icon": "LB",
+      "image": "/map-items/items/leppa-berry.png"
+    },
+    {
+      "id": "letter",
+      "name": "Letter",
+      "category": "Held Items",
+      "icon": "L",
+      "image": "/map-items/items/letter.png"
+    },
+    {
+      "id": "liechi-berry",
+      "name": "Liechi Berry",
+      "category": "Berries",
+      "icon": "LB",
+      "image": "/map-items/items/liechi-berry.png"
+    },
+    {
+      "id": "lift-key",
+      "name": "Lift Key",
+      "category": "Key Items",
+      "icon": "LK",
+      "image": "/map-items/items/lift-key.png"
+    },
+    {
+      "id": "light-ball",
+      "name": "Light Ball",
+      "category": "Balls",
+      "icon": "LB",
+      "image": "/map-items/items/light-ball.png"
+    },
+    {
+      "id": "lucky-egg",
+      "name": "Lucky Egg",
+      "category": "Held Items",
+      "icon": "LE",
+      "image": "/map-items/items/lucky-egg.png"
+    },
+    {
+      "id": "lucky-punch",
+      "name": "Lucky Punch",
+      "category": "Held Items",
+      "icon": "LP",
+      "image": "/map-items/items/lucky-punch.png"
+    },
+    {
+      "id": "lum-berry",
+      "name": "Lum Berry",
+      "category": "Berries",
+      "icon": "LB",
+      "image": "/map-items/items/lum-berry.png"
+    },
+    {
+      "id": "luxury-ball",
+      "name": "Luxury Ball",
+      "category": "Balls",
+      "icon": "LB",
+      "image": "/map-items/items/luxury-ball.png"
+    },
+    {
+      "id": "mach-bike",
+      "name": "Mach Bike",
+      "category": "Key Items",
+      "icon": "MB",
+      "image": "/map-items/items/mach-bike.png"
+    },
+    {
+      "id": "macho-brace",
+      "name": "Macho Brace",
+      "category": "Held Items",
+      "icon": "MB",
+      "image": "/map-items/items/macho-brace.png"
+    },
+    {
+      "id": "magma-emblem",
+      "name": "Magma Emblem",
+      "category": "Held Items",
+      "icon": "ME",
+      "image": "/map-items/items/magma-emblem.png"
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "category": "Held Items",
+      "icon": "M",
+      "image": "/map-items/items/magnet.png"
+    },
+    {
+      "id": "mago-berry",
+      "name": "Mago Berry",
+      "category": "Berries",
+      "icon": "MB",
+      "image": "/map-items/items/mago-berry.png"
+    },
+    {
+      "id": "magost-berry",
+      "name": "Magost Berry",
+      "category": "Berries",
+      "icon": "MB",
+      "image": "/map-items/items/magost-berry.png"
+    },
+    {
+      "id": "master-ball",
+      "name": "Master Ball",
+      "category": "Balls",
+      "icon": "MB",
+      "image": "/map-items/items/master-ball.png"
+    },
+    {
+      "id": "max-elixir",
+      "name": "Max Elixir",
+      "category": "Medicine",
+      "icon": "ME",
+      "image": "/map-items/items/max-elixir.png"
+    },
+    {
+      "id": "max-ether",
+      "name": "Max Ether",
+      "category": "Medicine",
+      "icon": "ME",
+      "image": "/map-items/items/max-ether.png"
+    },
+    {
+      "id": "max-potion",
+      "name": "Max Potion",
+      "category": "Medicine",
+      "icon": "MP",
+      "image": "/map-items/items/max-potion.png"
+    },
+    {
+      "id": "max-repel",
+      "name": "Max Repel",
+      "category": "Held Items",
+      "icon": "MR",
+      "image": "/map-items/items/max-repel.png"
+    },
+    {
+      "id": "max-revive",
+      "name": "Max Revive",
+      "category": "Medicine",
+      "icon": "MR",
+      "image": "/map-items/items/max-revive.png"
+    },
+    {
+      "id": "mech-mail",
+      "name": "Mech Mail",
+      "category": "Mail",
+      "icon": "MM",
+      "image": "/map-items/items/mech-mail.png"
+    },
+    {
+      "id": "mental-herb",
+      "name": "Mental Herb",
+      "category": "Held Items",
+      "icon": "MH",
+      "image": "/map-items/items/mental-herb.png"
+    },
+    {
+      "id": "metal-coat",
+      "name": "Metal Coat",
+      "category": "Evolution",
+      "icon": "MC",
+      "image": "/map-items/items/metal-coat.png"
+    },
+    {
+      "id": "metal-powder",
+      "name": "Metal Powder",
+      "category": "Held Items",
+      "icon": "MP",
+      "image": "/map-items/items/metal-powder.png"
+    },
+    {
+      "id": "meteorite",
+      "name": "Meteorite",
+      "category": "Held Items",
+      "icon": "M",
+      "image": "/map-items/items/meteorite.png"
+    },
+    {
+      "id": "miracle-seed",
+      "name": "Miracle Seed",
+      "category": "Held Items",
+      "icon": "MS",
+      "image": "/map-items/items/miracle-seed.png"
+    },
+    {
+      "id": "moomoo-milk",
+      "name": "Moomoo Milk",
+      "category": "Held Items",
+      "icon": "MM",
+      "image": "/map-items/items/moomoo-milk.png"
+    },
+    {
+      "id": "moon-stone",
+      "name": "Moon Stone",
+      "category": "Evolution",
+      "icon": "MS",
+      "image": "/map-items/items/moon-stone.png"
+    },
+    {
+      "id": "mysticticket",
+      "name": "Mystic Ticket",
+      "category": "Key Items",
+      "icon": "MT",
+      "image": "/map-items/items/mysticticket.png"
+    },
+    {
+      "id": "mystic-water",
+      "name": "Mystic Water",
+      "category": "Held Items",
+      "icon": "MW",
+      "image": "/map-items/items/mystic-water.png"
+    },
+    {
+      "id": "nanab-berry",
+      "name": "Nanab Berry",
+      "category": "Berries",
+      "icon": "NB",
+      "image": "/map-items/items/nanab-berry.png"
+    },
+    {
+      "id": "nest-ball",
+      "name": "Nest Ball",
+      "category": "Balls",
+      "icon": "NB",
+      "image": "/map-items/items/nest-ball.png"
+    },
+    {
+      "id": "net-ball",
+      "name": "Net Ball",
+      "category": "Balls",
+      "icon": "NB",
+      "image": "/map-items/items/net-ball.png"
+    },
+    {
+      "id": "nevermeltice",
+      "name": "Never-Melt Ice",
+      "category": "Held Items",
+      "icon": "NI",
+      "image": "/map-items/items/nevermeltice.png"
+    },
+    {
+      "id": "nomel-berry",
+      "name": "Nomel Berry",
+      "category": "Berries",
+      "icon": "NB",
+      "image": "/map-items/items/nomel-berry.png"
+    },
+    {
+      "id": "nugget",
+      "name": "Nugget",
+      "category": "Held Items",
+      "icon": "N",
+      "image": "/map-items/items/nugget.png"
+    },
+    {
+      "id": "oaks-parcel",
+      "name": "Oaks Parcel",
+      "category": "Held Items",
+      "icon": "OP",
+      "image": "/map-items/items/oaks-parcel.png"
+    },
+    {
+      "id": "old-amber",
+      "name": "Old Amber",
+      "category": "Held Items",
+      "icon": "OA",
+      "image": "/map-items/items/old-amber.png"
+    },
+    {
+      "id": "old-rod",
+      "name": "Old Rod",
+      "category": "Key Items",
+      "icon": "OR",
+      "image": "/map-items/items/old-rod.png"
+    },
+    {
+      "id": "old-sea-map",
+      "name": "Old Sea Map",
+      "category": "Key Items",
+      "icon": "OSM",
+      "image": "/map-items/items/old-sea-map.png"
+    },
+    {
+      "id": "oran-berry",
+      "name": "Oran Berry",
+      "category": "Berries",
+      "icon": "OB",
+      "image": "/map-items/items/oran-berry.png"
+    },
+    {
+      "id": "orange-mail",
+      "name": "Orange Mail",
+      "category": "Mail",
+      "icon": "OM",
+      "image": "/map-items/items/orange-mail.png"
+    },
+    {
+      "id": "pamtre-berry",
+      "name": "Pamtre Berry",
+      "category": "Berries",
+      "icon": "PB",
+      "image": "/map-items/items/pamtre-berry.png"
+    },
+    {
+      "id": "parlyz-heal",
+      "name": "Parlyz Heal",
+      "category": "Medicine",
+      "icon": "PH",
+      "image": "/map-items/items/parlyz-heal.png"
+    },
+    {
+      "id": "pearl",
+      "name": "Pearl",
+      "category": "Held Items",
+      "icon": "P",
+      "image": "/map-items/items/pearl.png"
+    },
+    {
+      "id": "pecha-berry",
+      "name": "Pecha Berry",
+      "category": "Berries",
+      "icon": "PB",
+      "image": "/map-items/items/pecha-berry.png"
+    },
+    {
+      "id": "persim-berry",
+      "name": "Persim Berry",
+      "category": "Berries",
+      "icon": "PB",
+      "image": "/map-items/items/persim-berry.png"
+    },
+    {
+      "id": "petaya-berry",
+      "name": "Petaya Berry",
+      "category": "Berries",
+      "icon": "PB",
+      "image": "/map-items/items/petaya-berry.png"
+    },
+    {
+      "id": "pinap-berry",
+      "name": "Pinap Berry",
+      "category": "Berries",
+      "icon": "PB",
+      "image": "/map-items/items/pinap-berry.png"
+    },
+    {
+      "id": "pink-scarf",
+      "name": "Pink Scarf",
+      "category": "Collectibles",
+      "icon": "PS",
+      "image": "/map-items/items/pink-scarf.png"
+    },
+    {
+      "id": "poison-barb",
+      "name": "Poison Barb",
+      "category": "Held Items",
+      "icon": "PB",
+      "image": "/map-items/items/poison-barb.png"
+    },
+    {
+      "id": "poke-ball",
+      "name": "Poke Ball",
+      "category": "Balls",
+      "icon": "PB",
+      "image": "/map-items/items/poke-ball.png"
+    },
+    {
+      "id": "poke-doll",
+      "name": "Poke Doll",
+      "category": "Held Items",
+      "icon": "PD",
+      "image": "/map-items/items/poke-doll.png"
+    },
+    {
+      "id": "poke-flute",
+      "name": "Poke Flute",
+      "category": "Collectibles",
+      "icon": "PF",
+      "image": "/map-items/items/poke-flute.png"
+    },
+    {
+      "id": "pokeblock-case",
+      "name": "Pokeblock Case",
+      "category": "Key Items",
+      "icon": "PC",
+      "image": "/map-items/items/pokeblock-case.png"
+    },
+    {
+      "id": "pomeg-berry",
+      "name": "Pomeg Berry",
+      "category": "Berries",
+      "icon": "PB",
+      "image": "/map-items/items/pomeg-berry.png"
+    },
+    {
+      "id": "potion",
+      "name": "Potion",
+      "category": "Medicine",
+      "icon": "P",
+      "image": "/map-items/items/potion.png"
+    },
+    {
+      "id": "powder-jar",
+      "name": "Powder Jar",
+      "category": "Held Items",
+      "icon": "PJ",
+      "image": "/map-items/items/powder-jar.png"
+    },
+    {
+      "id": "pp-max",
+      "name": "PP Max",
+      "category": "Medicine",
+      "icon": "PM",
+      "image": "/map-items/items/pp-max.png"
+    },
+    {
+      "id": "pp-up",
+      "name": "PP Up",
+      "category": "Medicine",
+      "icon": "PU",
+      "image": "/map-items/items/pp-up.png"
+    },
+    {
+      "id": "premier-ball",
+      "name": "Premier Ball",
+      "category": "Balls",
+      "icon": "PB",
+      "image": "/map-items/items/premier-ball.png"
+    },
+    {
+      "id": "protein",
+      "name": "Protein",
+      "category": "Held Items",
+      "icon": "P",
+      "image": "/map-items/items/protein.png"
+    },
+    {
+      "id": "qualot-berry",
+      "name": "Qualot Berry",
+      "category": "Berries",
+      "icon": "QB",
+      "image": "/map-items/items/qualot-berry.png"
+    },
+    {
+      "id": "quick-claw",
+      "name": "Quick Claw",
+      "category": "Held Items",
+      "icon": "QC",
+      "image": "/map-items/items/quick-claw.png"
+    },
+    {
+      "id": "rabuta-berry",
+      "name": "Rabuta Berry",
+      "category": "Berries",
+      "icon": "RB",
+      "image": "/map-items/items/rabuta-berry.png"
+    },
+    {
+      "id": "rainbow-pass",
+      "name": "Rainbow Pass",
+      "category": "Key Items",
+      "icon": "RP",
+      "image": "/map-items/items/rainbow-pass.png"
+    },
+    {
+      "id": "rare-candy",
+      "name": "Rare Candy",
+      "category": "Held Items",
+      "icon": "RC",
+      "image": "/map-items/items/rare-candy.png"
+    },
+    {
+      "id": "rawst-berry",
+      "name": "Rawst Berry",
+      "category": "Berries",
+      "icon": "RB",
+      "image": "/map-items/items/rawst-berry.png"
+    },
+    {
+      "id": "razz-berry",
+      "name": "Razz Berry",
+      "category": "Berries",
+      "icon": "RB",
+      "image": "/map-items/items/razz-berry.png"
+    },
+    {
+      "id": "red-flute",
+      "name": "Red Flute",
+      "category": "Collectibles",
+      "icon": "RF",
+      "image": "/map-items/items/red-flute.png"
+    },
+    {
+      "id": "red-orb",
+      "name": "Red Orb",
+      "category": "Collectibles",
+      "icon": "RO",
+      "image": "/map-items/items/red-orb.png"
+    },
+    {
+      "id": "red-scarf",
+      "name": "Red Scarf",
+      "category": "Collectibles",
+      "icon": "RS",
+      "image": "/map-items/items/red-scarf.png"
+    },
+    {
+      "id": "red-shard",
+      "name": "Red Shard",
+      "category": "Collectibles",
+      "icon": "RS",
+      "image": "/map-items/items/red-shard.png"
+    },
+    {
+      "id": "repeat-ball",
+      "name": "Repeat Ball",
+      "category": "Balls",
+      "icon": "RB",
+      "image": "/map-items/items/repeat-ball.png"
+    },
+    {
+      "id": "repel",
+      "name": "Repel",
+      "category": "Held Items",
+      "icon": "R",
+      "image": "/map-items/items/repel.png"
+    },
+    {
+      "id": "retro-mail",
+      "name": "Retro Mail",
+      "category": "Mail",
+      "icon": "RM",
+      "image": "/map-items/items/retro-mail.png"
+    },
+    {
+      "id": "revival-herb",
+      "name": "Revival Herb",
+      "category": "Medicine",
+      "icon": "RH",
+      "image": "/map-items/items/revival-herb.png"
+    },
+    {
+      "id": "revive",
+      "name": "Revive",
+      "category": "Medicine",
+      "icon": "R",
+      "image": "/map-items/items/revive.png"
+    },
+    {
+      "id": "root-fossil",
+      "name": "Root Fossil",
+      "category": "Evolution",
+      "icon": "RF",
+      "image": "/map-items/items/root-fossil.png"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "Held Items",
+      "icon": "R",
+      "image": "/map-items/items/ruby.png"
+    },
+    {
+      "id": "sacred-ash",
+      "name": "Sacred Ash",
+      "category": "Medicine",
+      "icon": "SA",
+      "image": "/map-items/items/sacred-ash.png"
+    },
+    {
+      "id": "safari-ball",
+      "name": "Safari Ball",
+      "category": "Balls",
+      "icon": "SB",
+      "image": "/map-items/items/safari-ball.png"
+    },
+    {
+      "id": "salac-berry",
+      "name": "Salac Berry",
+      "category": "Berries",
+      "icon": "SB",
+      "image": "/map-items/items/salac-berry.png"
+    },
+    {
+      "id": "sapphire",
+      "name": "Sapphire",
+      "category": "Held Items",
+      "icon": "S",
+      "image": "/map-items/items/sapphire.png"
+    },
+    {
+      "id": "scanner",
+      "name": "Scanner",
+      "category": "Held Items",
+      "icon": "S",
+      "image": "/map-items/items/scanner.png"
+    },
+    {
+      "id": "scope-lens",
+      "name": "Scope Lens",
+      "category": "Key Items",
+      "icon": "SL",
+      "image": "/map-items/items/scope-lens.png"
+    },
+    {
+      "id": "sea-incense",
+      "name": "Sea Incense",
+      "category": "Evolution",
+      "icon": "SI",
+      "image": "/map-items/items/sea-incense.png"
+    },
+    {
+      "id": "secret-key",
+      "name": "Secret Key",
+      "category": "Key Items",
+      "icon": "SK",
+      "image": "/map-items/items/secret-key.png"
+    },
+    {
+      "id": "shadow-mail",
+      "name": "Shadow Mail",
+      "category": "Mail",
+      "icon": "SM",
+      "image": "/map-items/items/shadow-mail.png"
+    },
+    {
+      "id": "sharp-beak",
+      "name": "Sharp Beak",
+      "category": "Held Items",
+      "icon": "SB",
+      "image": "/map-items/items/sharp-beak.png"
+    },
+    {
+      "id": "shell-bell",
+      "name": "Shell Bell",
+      "category": "Held Items",
+      "icon": "SB",
+      "image": "/map-items/items/shell-bell.png"
+    },
+    {
+      "id": "shoal-salt",
+      "name": "Shoal Salt",
+      "category": "Held Items",
+      "icon": "SS",
+      "image": "/map-items/items/shoal-salt.png"
+    },
+    {
+      "id": "shoal-shell",
+      "name": "Shoal Shell",
+      "category": "Held Items",
+      "icon": "SS",
+      "image": "/map-items/items/shoal-shell.png"
+    },
+    {
+      "id": "silk-scarf",
+      "name": "Silk Scarf",
+      "category": "Collectibles",
+      "icon": "SS",
+      "image": "/map-items/items/silk-scarf.png"
+    },
+    {
+      "id": "silph-scope",
+      "name": "Silph Scope",
+      "category": "Key Items",
+      "icon": "SS",
+      "image": "/map-items/items/silph-scope.png"
+    },
+    {
+      "id": "silverpowder",
+      "name": "Silver Powder",
+      "category": "Held Items",
+      "icon": "SP",
+      "image": "/map-items/items/silverpowder.png"
+    },
+    {
+      "id": "sitrus-berry",
+      "name": "Sitrus Berry",
+      "category": "Berries",
+      "icon": "SB",
+      "image": "/map-items/items/sitrus-berry.png"
+    },
+    {
+      "id": "smoke-ball",
+      "name": "Smoke Ball",
+      "category": "Balls",
+      "icon": "SB",
+      "image": "/map-items/items/smoke-ball.png"
+    },
+    {
+      "id": "soda-pop",
+      "name": "Soda Pop",
+      "category": "Medicine",
+      "icon": "SP",
+      "image": "/map-items/items/soda-pop.png"
+    },
+    {
+      "id": "soft-sand",
+      "name": "Soft Sand",
+      "category": "Held Items",
+      "icon": "SS",
+      "image": "/map-items/items/soft-sand.png"
+    },
+    {
+      "id": "soot-sack",
+      "name": "Soot Sack",
+      "category": "Held Items",
+      "icon": "SS",
+      "image": "/map-items/items/soot-sack.png"
+    },
+    {
+      "id": "soothe-bell",
+      "name": "Soothe Bell",
+      "category": "Held Items",
+      "icon": "SB",
+      "image": "/map-items/items/soothe-bell.png"
+    },
+    {
+      "id": "soul-dew",
+      "name": "Soul Dew",
+      "category": "Held Items",
+      "icon": "SD",
+      "image": "/map-items/items/soul-dew.png"
+    },
+    {
+      "id": "spell-tag",
+      "name": "Spell Tag",
+      "category": "Held Items",
+      "icon": "ST",
+      "image": "/map-items/items/spell-tag.png"
+    },
+    {
+      "id": "spelon-berry",
+      "name": "Spelon Berry",
+      "category": "Berries",
+      "icon": "SB",
+      "image": "/map-items/items/spelon-berry.png"
+    },
+    {
+      "id": "ss-ticket",
+      "name": "Ss Ticket",
+      "category": "Key Items",
+      "icon": "ST",
+      "image": "/map-items/items/ss-ticket.png"
+    },
+    {
+      "id": "star-piece",
+      "name": "Star Piece",
+      "category": "Held Items",
+      "icon": "SP",
+      "image": "/map-items/items/star-piece.png"
+    },
+    {
+      "id": "stardust",
+      "name": "Stardust",
+      "category": "Held Items",
+      "icon": "S",
+      "image": "/map-items/items/stardust.png"
+    },
+    {
+      "id": "starf-berry",
+      "name": "Starf Berry",
+      "category": "Berries",
+      "icon": "SB",
+      "image": "/map-items/items/starf-berry.png"
+    },
+    {
+      "id": "stick",
+      "name": "Stick",
+      "category": "Held Items",
+      "icon": "S",
+      "image": "/map-items/items/stick.png"
+    },
+    {
+      "id": "storage-key",
+      "name": "Storage Key",
+      "category": "Key Items",
+      "icon": "SK",
+      "image": "/map-items/items/storage-key.png"
+    },
+    {
+      "id": "sun-stone",
+      "name": "Sun Stone",
+      "category": "Evolution",
+      "icon": "SS",
+      "image": "/map-items/items/sun-stone.png"
+    },
+    {
+      "id": "super-potion",
+      "name": "Super Potion",
+      "category": "Medicine",
+      "icon": "SP",
+      "image": "/map-items/items/super-potion.png"
+    },
+    {
+      "id": "super-repel",
+      "name": "Super Repel",
+      "category": "Held Items",
+      "icon": "SR",
+      "image": "/map-items/items/super-repel.png"
+    },
+    {
+      "id": "super-rod",
+      "name": "Super Rod",
+      "category": "Key Items",
+      "icon": "SR",
+      "image": "/map-items/items/super-rod.png"
+    },
+    {
+      "id": "tamato-berry",
+      "name": "Tamato Berry",
+      "category": "Berries",
+      "icon": "TB",
+      "image": "/map-items/items/tamato-berry.png"
+    },
+    {
+      "id": "tea",
+      "name": "Tea",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tea.png"
+    },
+    {
+      "id": "teachy-tv",
+      "name": "Teachy Tv",
+      "category": "Held Items",
+      "icon": "TT",
+      "image": "/map-items/items/teachy-tv.png"
+    },
+    {
+      "id": "thick-club",
+      "name": "Thick Club",
+      "category": "Held Items",
+      "icon": "TC",
+      "image": "/map-items/items/thick-club.png"
+    },
+    {
+      "id": "thunder-stone",
+      "name": "Thunder Stone",
+      "category": "Evolution",
+      "icon": "TS",
+      "image": "/map-items/items/thunder-stone.png"
+    },
+    {
+      "id": "timer-ball",
+      "name": "Timer Ball",
+      "category": "Balls",
+      "icon": "TB",
+      "image": "/map-items/items/timer-ball.png"
+    },
+    {
+      "id": "tinymushroom",
+      "name": "Tiny Mushroom",
+      "category": "Held Items",
+      "icon": "TM",
+      "image": "/map-items/items/tinymushroom.png"
+    },
+    {
+      "id": "tm-case",
+      "name": "TM Case",
+      "category": "Key Items",
+      "icon": "TC",
+      "image": "/map-items/items/tm-case.png"
+    },
+    {
+      "id": "tm01",
+      "name": "TM01",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm01.png"
+    },
+    {
+      "id": "tm02",
+      "name": "TM02",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm02.png"
+    },
+    {
+      "id": "tm03",
+      "name": "TM03",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm03.png"
+    },
+    {
+      "id": "tm04",
+      "name": "TM04",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm04.png"
+    },
+    {
+      "id": "tm05",
+      "name": "TM05",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm05.png"
+    },
+    {
+      "id": "tm06",
+      "name": "TM06",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm06.png"
+    },
+    {
+      "id": "tm07",
+      "name": "TM07",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm07.png"
+    },
+    {
+      "id": "tm08",
+      "name": "TM08",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm08.png"
+    },
+    {
+      "id": "tm09",
+      "name": "TM09",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm09.png"
+    },
+    {
+      "id": "tm10",
+      "name": "TM10",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm10.png"
+    },
+    {
+      "id": "tm11",
+      "name": "TM11",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm11.png"
+    },
+    {
+      "id": "tm12",
+      "name": "TM12",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm12.png"
+    },
+    {
+      "id": "tm13",
+      "name": "TM13",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm13.png"
+    },
+    {
+      "id": "tm14",
+      "name": "TM14",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm14.png"
+    },
+    {
+      "id": "tm15",
+      "name": "TM15",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm15.png"
+    },
+    {
+      "id": "tm16",
+      "name": "TM16",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm16.png"
+    },
+    {
+      "id": "tm17",
+      "name": "TM17",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm17.png"
+    },
+    {
+      "id": "tm18",
+      "name": "TM18",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm18.png"
+    },
+    {
+      "id": "tm19",
+      "name": "TM19",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm19.png"
+    },
+    {
+      "id": "tm20",
+      "name": "TM20",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm20.png"
+    },
+    {
+      "id": "tm21",
+      "name": "TM21",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm21.png"
+    },
+    {
+      "id": "tm22",
+      "name": "TM22",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm22.png"
+    },
+    {
+      "id": "tm23",
+      "name": "TM23",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm23.png"
+    },
+    {
+      "id": "tm24",
+      "name": "TM24",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm24.png"
+    },
+    {
+      "id": "tm25",
+      "name": "TM25",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm25.png"
+    },
+    {
+      "id": "tm26",
+      "name": "TM26",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm26.png"
+    },
+    {
+      "id": "tm27",
+      "name": "TM27",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm27.png"
+    },
+    {
+      "id": "tm28",
+      "name": "TM28",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm28.png"
+    },
+    {
+      "id": "tm29",
+      "name": "TM29",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm29.png"
+    },
+    {
+      "id": "tm30",
+      "name": "TM30",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm30.png"
+    },
+    {
+      "id": "tm31",
+      "name": "TM31",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm31.png"
+    },
+    {
+      "id": "tm32",
+      "name": "TM32",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm32.png"
+    },
+    {
+      "id": "tm33",
+      "name": "TM33",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm33.png"
+    },
+    {
+      "id": "tm34",
+      "name": "TM34",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm34.png"
+    },
+    {
+      "id": "tm35",
+      "name": "TM35",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm35.png"
+    },
+    {
+      "id": "tm36",
+      "name": "TM36",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm36.png"
+    },
+    {
+      "id": "tm37",
+      "name": "TM37",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm37.png"
+    },
+    {
+      "id": "tm38",
+      "name": "TM38",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm38.png"
+    },
+    {
+      "id": "tm39",
+      "name": "TM39",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm39.png"
+    },
+    {
+      "id": "tm40",
+      "name": "TM40",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm40.png"
+    },
+    {
+      "id": "tm41",
+      "name": "TM41",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm41.png"
+    },
+    {
+      "id": "tm42",
+      "name": "TM42",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm42.png"
+    },
+    {
+      "id": "tm43",
+      "name": "TM43",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm43.png"
+    },
+    {
+      "id": "tm44",
+      "name": "TM44",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm44.png"
+    },
+    {
+      "id": "tm45",
+      "name": "TM45",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm45.png"
+    },
+    {
+      "id": "tm46",
+      "name": "TM46",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm46.png"
+    },
+    {
+      "id": "tm47",
+      "name": "TM47",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm47.png"
+    },
+    {
+      "id": "tm48",
+      "name": "TM48",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm48.png"
+    },
+    {
+      "id": "tm49",
+      "name": "TM49",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm49.png"
+    },
+    {
+      "id": "tm50",
+      "name": "TM50",
+      "category": "Held Items",
+      "icon": "T",
+      "image": "/map-items/items/tm50.png"
+    },
+    {
+      "id": "town-map",
+      "name": "Town Map",
+      "category": "Key Items",
+      "icon": "TM",
+      "image": "/map-items/items/town-map.png"
+    },
+    {
+      "id": "tri-pass",
+      "name": "Tri Pass",
+      "category": "Key Items",
+      "icon": "TP",
+      "image": "/map-items/items/tri-pass.png"
+    },
+    {
+      "id": "tropic-mail",
+      "name": "Tropic Mail",
+      "category": "Mail",
+      "icon": "TM",
+      "image": "/map-items/items/tropic-mail.png"
+    },
+    {
+      "id": "twistedspoon",
+      "name": "Twisted Spoon",
+      "category": "Held Items",
+      "icon": "TS",
+      "image": "/map-items/items/twistedspoon.png"
+    },
+    {
+      "id": "ultra-ball",
+      "name": "Ultra Ball",
+      "category": "Balls",
+      "icon": "UB",
+      "image": "/map-items/items/ultra-ball.png"
+    },
+    {
+      "id": "up-grade",
+      "name": "Up Grade",
+      "category": "Evolution",
+      "icon": "UG",
+      "image": "/map-items/items/up-grade.png"
+    },
+    {
+      "id": "vs-seeker",
+      "name": "VS Seeker",
+      "category": "Held Items",
+      "icon": "VS",
+      "image": "/map-items/items/vs-seeker.png"
+    },
+    {
+      "id": "wailmer-pail",
+      "name": "Wailmer Pail",
+      "category": "Held Items",
+      "icon": "WP",
+      "image": "/map-items/items/wailmer-pail.png"
+    },
+    {
+      "id": "water-stone",
+      "name": "Water Stone",
+      "category": "Evolution",
+      "icon": "WS",
+      "image": "/map-items/items/water-stone.png"
+    },
+    {
+      "id": "watmel-berry",
+      "name": "Watmel Berry",
+      "category": "Berries",
+      "icon": "WB",
+      "image": "/map-items/items/watmel-berry.png"
+    },
+    {
+      "id": "wave-mail",
+      "name": "Wave Mail",
+      "category": "Mail",
+      "icon": "WM",
+      "image": "/map-items/items/wave-mail.png"
+    },
+    {
+      "id": "wepear-berry",
+      "name": "Wepear Berry",
+      "category": "Berries",
+      "icon": "WB",
+      "image": "/map-items/items/wepear-berry.png"
+    },
+    {
+      "id": "white-flute",
+      "name": "White Flute",
+      "category": "Collectibles",
+      "icon": "WF",
+      "image": "/map-items/items/white-flute.png"
+    },
+    {
+      "id": "white-herb",
+      "name": "White Herb",
+      "category": "Held Items",
+      "icon": "WH",
+      "image": "/map-items/items/white-herb.png"
+    },
+    {
+      "id": "wiki-berry",
+      "name": "Wiki Berry",
+      "category": "Berries",
+      "icon": "WB",
+      "image": "/map-items/items/wiki-berry.png"
+    },
+    {
+      "id": "wood-mail",
+      "name": "Wood Mail",
+      "category": "Mail",
+      "icon": "WM",
+      "image": "/map-items/items/wood-mail.png"
+    },
+    {
+      "id": "x-accuracy",
+      "name": "X Accuracy",
+      "category": "Battle Items",
+      "icon": "XA",
+      "image": "/map-items/items/x-accuracy.png"
+    },
+    {
+      "id": "x-attack",
+      "name": "X Attack",
+      "category": "Battle Items",
+      "icon": "XA",
+      "image": "/map-items/items/x-attack.png"
+    },
+    {
+      "id": "x-defend",
+      "name": "X Defend",
+      "category": "Battle Items",
+      "icon": "XD",
+      "image": "/map-items/items/x-defend.png"
+    },
+    {
+      "id": "x-special",
+      "name": "X Special",
+      "category": "Battle Items",
+      "icon": "XS",
+      "image": "/map-items/items/x-special.png"
+    },
+    {
+      "id": "x-speed",
+      "name": "X Speed",
+      "category": "Battle Items",
+      "icon": "XS",
+      "image": "/map-items/items/x-speed.png"
+    },
+    {
+      "id": "yellow-flute",
+      "name": "Yellow Flute",
+      "category": "Collectibles",
+      "icon": "YF",
+      "image": "/map-items/items/yellow-flute.png"
+    },
+    {
+      "id": "yellow-scarf",
+      "name": "Yellow Scarf",
+      "category": "Collectibles",
+      "icon": "YS",
+      "image": "/map-items/items/yellow-scarf.png"
+    },
+    {
+      "id": "yellow-shard",
+      "name": "Yellow Shard",
+      "category": "Collectibles",
+      "icon": "YS",
+      "image": "/map-items/items/yellow-shard.png"
+    },
+    {
+      "id": "zinc",
+      "name": "Zinc",
+      "category": "Held Items",
+      "icon": "Z",
+      "image": "/map-items/items/zinc.png"
+    }
+  ]
+}

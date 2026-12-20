@@ -1,0 +1,19 @@
+/* Backdrop blur belongs to panel surfaces, never their text or sprites. */
+.supply-shell.supply-shell:not(.is-manager-window) :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel, .supply-tile, .supply-summary) {
+  -webkit-backdrop-filter: blur(var(--overlay-panel-blur, 0px));
+  backdrop-filter: blur(var(--overlay-panel-blur, 0px));
+  clip-path: none !important;
+}
+.supply-shell.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not(.is-manager-window) :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel, .supply-tile)::after {
+  background: var(--frame-trim), color-mix(in srgb, var(--overlay-panel-custom, var(--preset-panel)) 72%, transparent);
+}
+.supply-shell.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not(.is-manager-window) :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel, .supply-tile)::before {
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.supply-shell.supply-shell:not(.is-manager-window) { clip-path: none !important; }
+.supply-shell.supply-shell:not(.is-manager-window) .overlay-roamer-card,
+.supply-shell.supply-shell:not(.is-manager-window) .overlay-alpha-row { clip-path: none; }

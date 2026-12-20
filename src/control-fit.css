@@ -1,0 +1,9 @@
+/* Leave content unmasked; preset silhouettes are decorative pseudo-elements. */
+:is(body, .supply-shell) :is(button, a) > svg { flex-shrink: 0; }
+:is(body, .supply-shell)[data-interface-frame] :is(button, .source-link, .app-overlay-shortcut) { overflow-wrap: anywhere; }
+body .main-settings-dialog .settings-workspace-layout > nav button { height: auto; min-height: 64px; white-space: normal; --safe-button-cut: inset(0 round 5px); }
+.supply-shell.is-manager-window .appearance-subtabs button { height: auto; min-height: 44px; line-height: 1.4; }
+.supply-shell.is-manager-window :is(.manager-sticky-nav .panel-tabs, .appearance-subtabs) button { --safe-button-cut: inset(0 round 5px); }
+.supply-shell.supply-shell :is(.overlay-events-heading, .overlay-cave-heading, .overlay-roamers-heading) { min-width: 0; gap: 6px; }
+.supply-shell.supply-shell .titlebar-alpha-button img { width: 16px; height: 16px; max-width: 100%; max-height: 100%; object-fit: contain; flex-shrink: 0; }
+.supply-shell.supply-shell.supply-shell :is(.overlay-alpha-row strong, .overlay-alpha-row small, .overlay-cave-current strong, .overlay-cave-group > header small) { overflow: visible; white-space: normal; overflow-wrap: anywhere; text-overflow: unset; }

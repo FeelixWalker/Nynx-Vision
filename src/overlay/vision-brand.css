@@ -1,0 +1,141 @@
+.supply-shell .supply-titlebar .drag-handle > div > strong { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: none; font-size: 13px; line-height: 1.3; }
+.supply-shell .drag-handle strong :is(.vision-emblem,.vision-brand-name) { display: block !important; }
+.supply-shell.is-manager-window .drag-handle > div > span { display: none !important; }
+.supply-shell .appearance-settings label.interface-effects-toggle { display: flex !important; align-items: center; justify-content: flex-start; gap: 8px; font-size: 12px; }
+.supply-shell .appearance-settings label.interface-effects-toggle input[type="checkbox"] { width: 16px; min-width: 16px; height: 16px; flex: 0 0 16px; padding: 0; margin: 0; }
+.supply-shell .supply-titlebar .drag-handle > div > strong > span:last-child { overflow-wrap: anywhere; min-width: 0; }
+.vision-emblem { display: block; flex: 0 0 32px; width: 32px; height: 32px; position: relative; }
+.vision-emblem .nynx-hud-emblem { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 2px var(--vision-accent,var(--preset-accent))); }
+.supply-shell .titlebar-actions > button { position: relative; isolation: isolate; background: linear-gradient(145deg,#505761,#15181e 48%,#080a0e) !important; color: var(--preset-accent); border-color: color-mix(in srgb,var(--preset-accent) 45%,#8b939d); border-radius: 5px; box-shadow: inset 0 1px #ffffff24,inset 0 -1px #000a; }
+.supply-shell .titlebar-actions > button:is(:hover,.is-active,[aria-pressed="true"]) { color: var(--preset-accent); border-color: var(--preset-accent); box-shadow: inset 0 -2px var(--preset-accent),0 0 5px color-mix(in srgb,var(--preset-accent) 35%,transparent); }
+.supply-shell .titlebar-actions > button:not(.titlebar-manager-button) svg { width: 17px; height: 17px; color: currentColor; filter: drop-shadow(0 0 2px color-mix(in srgb,var(--preset-accent) 50%,transparent)); }
+.supply-shell .titlebar-manager-button .nynx-nav-icon { display: block; width: 30px; height: 30px; }
+.supply-shell .titlebar-actions .vision-control-icon { display: block; width: 30px; height: 30px; flex: 0 0 30px; }
+.supply-shell .titlebar-actions .vision-control-icon img { display: block; width: 100% !important; height: 100% !important; max-width: none; max-height: none; object-fit: contain; }
+.supply-shell .titlebar-manager-button .nynx-nav-icon img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.supply-shell .titlebar-manager-button .nynx-nav-icon::before,.supply-shell .titlebar-manager-button .nynx-nav-icon::after { display: none; }
+.supply-shell .titlebar-actions .titlebar-close-button { color: var(--preset-text); }
+.supply-shell .titlebar-sprite-toggle button { min-width: 0; }
+.supply-shell .panel-tabs > button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.supply-shell .manager-sticky-nav .panel-tabs > button { justify-content: flex-start; }
+.supply-shell .panel-tabs .nynx-nav-icon,.supply-shell .panel-tabs .vision-control-icon,.vision-symbol { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; }
+.supply-shell .panel-tabs :is(.nynx-nav-icon,.vision-control-icon) img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.supply-shell .panel-tabs .nynx-nav-icon::before,.supply-shell .panel-tabs .nynx-nav-icon::after { display: none; }
+.vision-symbol { color: var(--preset-accent); border: 1px solid #89909a; background: linear-gradient(145deg,#505761,#15181e 48%,#080a0e); clip-path: polygon(24% 0,76% 0,100% 24%,100% 76%,76% 100%,24% 100%,0 76%,0 24%); }
+
+@layer nynx-control-geometry {
+  .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar {
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    align-items: center !important; gap: 6px !important; height: 42px !important;
+    min-height: 42px !important; padding: 4px 6px !important; box-sizing: border-box;
+    flex: 0 0 42px; grid-template-columns: none !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions {
+    --vision-key-size:clamp(19px,calc((100vw - 64px - 4px * (var(--vision-key-count,9) - 1)) / var(--vision-key-count,9)),calc(32px * var(--vision-button-scale,1)));
+    display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important;
+    align-items: center; justify-content: safe flex-end !important; gap: 4px !important;
+    flex: 0 1 auto !important; margin-left: auto !important; min-width: 0; width: auto !important; max-width: 100%;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--preset-accent) transparent;
+    -webkit-app-region: inherit !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions button {
+    width: var(--vision-key-size) !important;
+    min-width: var(--vision-key-size) !important;
+    height: var(--vision-key-size) !important;
+    min-height: 0 !important; font-size: max(10px,calc(11px * var(--vision-button-scale,1))) !important;
+    padding: 0 !important; box-sizing: border-box !important;
+    color: var(--vision-button-accent,var(--preset-accent)) !important;
+    border-color: color-mix(in srgb,var(--vision-button-accent,var(--preset-accent)) 45%,#8b939d) !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions > button { flex: 0 0 var(--vision-key-size); -webkit-app-region: no-drag; }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions button:is(:hover,.is-active,[aria-pressed="true"]) {
+    border-color: var(--vision-button-accent,var(--preset-accent)) !important;
+    box-shadow: inset 0 -2px var(--vision-button-accent,var(--preset-accent)),0 0 5px color-mix(in srgb,var(--vision-button-accent,var(--preset-accent)) 35%,transparent) !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions :is(.vision-control-icon,.nynx-nav-icon) {
+    width: calc(var(--vision-key-size) - 2px) !important;
+    height: calc(var(--vision-key-size) - 2px) !important;
+    flex: 0 0 calc(var(--vision-key-size) - 2px) !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-sprite-toggle {
+    width: calc(2 * var(--vision-key-size) + 2px) !important;
+    min-width: calc(2 * var(--vision-key-size) + 2px) !important;
+    flex: 0 0 calc(2 * var(--vision-key-size) + 2px);
+    clip-path: none !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-sprite-toggle button {
+    clip-path: none !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    overflow: visible !important;
+    color: var(--preset-text) !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-sprite-toggle button[aria-pressed="true"] {
+    color: var(--vision-button-ink,var(--preset-on-accent)) !important;
+    background: var(--vision-button-accent,var(--preset-accent)) !important;
+    --safe-button-fill: var(--vision-button-accent,var(--preset-accent));
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-sprite-toggle button::before,
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-sprite-toggle button::after {
+    display: none !important;
+  }
+  .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle { flex: 0 0 auto !important; }
+  .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle > div > strong { display: flex !important; white-space: nowrap !important; overflow: visible !important; }
+  .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar .vision-brand-name { white-space: nowrap !important; overflow-wrap: normal !important; }
+  .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar .titlebar-game-clock { white-space: nowrap !important; }
+  @media(max-width:900px) {
+    .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle > div > span { display: none !important; }
+  }
+  @media(max-width:680px) {
+    .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar .vision-brand-name { display: none !important; }
+  }
+}
+.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle { flex: 0 0 auto; min-width: 0; gap: 4px; }
+.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle > div { display: flex; align-items: center; gap: 8px; }
+.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle > svg { width: 10px; height: 16px; }
+.supply-shell:not(.is-manager-window) .supply-titlebar .vision-emblem,
+.supply-shell:not(.is-manager-window) .supply-titlebar .nynx-hud-emblem { width: 38px; height: 38px; flex-basis: 38px; }
+.supply-shell:not(.is-manager-window) .titlebar-actions::-webkit-scrollbar { height: 2px; }
+.supply-shell:not(.is-manager-window) .titlebar-actions .titlebar-close-button { position: sticky; right: 0; z-index: 2; }
+.supply-shell:not(.is-manager-window) .quick-add-popover { top: 48px; max-height: calc(100dvh - 56px); overflow: auto; box-sizing: border-box; }
+@media(max-width:680px) {
+  .supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle strong .vision-brand-name,
+  .supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle > div > span { display: none !important; }
+}
+
+.supply-shell .overlay-hazard-popover:popover-open {
+  position: fixed !important; inset: auto !important; top: var(--hazard-top,48px) !important;
+  left: var(--hazard-left,8px) !important; right: auto !important; margin: 0 !important;
+  width: min(390px,calc(100vw - 16px)); max-height: var(--hazard-height,calc(100dvh - 56px));
+  box-sizing: border-box; border-radius: 6px; clip-path: none !important;
+  background: var(--preset-panel,#17191c); color: var(--preset-text,var(--text));
+  font-size: calc(12px * var(--overlay-text-scale,1));
+  animation: vision-hazards-enter 140ms ease-out;
+}
+.overlay-hazard-popover:popover-open > header { position: sticky; top: -10px; z-index: 1; background: var(--preset-panel,#17191c); padding: 6px 0; }
+@keyframes vision-hazards-enter { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .supply-shell .overlay-hazard-popover:popover-open { animation: none; } }
+
+.supply-shell .vision-button-settings { display: grid; gap: 14px; min-width: 0; padding: 8px 0; }
+.supply-shell .vision-button-scale { display: grid !important; grid-template-columns: 1fr !important; gap: 8px; }
+.supply-shell .vision-button-scale > span { display: flex; justify-content: space-between; }
+.supply-shell .appearance-settings .appearance-layout-section { display: flex !important; flex-direction: column; align-items: stretch; gap: 12px; }
+.supply-shell .appearance-layout-section > * { min-width: 0; width: 100%; box-sizing: border-box; }
+.supply-shell .vision-button-color-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); gap: 8px 16px; }
+.supply-shell .vision-button-color-row { display: grid; grid-template-columns: minmax(0,1fr) 192px; align-items: center; gap: 6px; min-width: 0; border-bottom: 1px solid var(--line,#7774); padding: 6px 0; }
+.supply-shell .vision-button-color-row > strong { font-size: 12px; overflow-wrap: anywhere; }
+.supply-shell .vision-button-color { display: grid; grid-template-columns: 30px minmax(0,1fr) 28px 28px; gap: 4px; align-items: center; min-width: 0; position: relative; }
+.supply-shell .vision-button-color input { min-width: 0; width: 100%; height: 28px; box-sizing: border-box; }
+.supply-shell .vision-button-color input[type="color"] { padding: 2px; }
+.supply-shell .vision-button-color .vision-color-hex { padding: 3px 4px; font-family: monospace; font-size: 11px; text-transform: uppercase; }
+.supply-shell .vision-button-color button { display: grid; place-items: center; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; border-radius: 4px; }
+.supply-shell .vision-color-copy-status { position: absolute; right: 0; top: -13px; font-size: 10px; pointer-events: none; }
+.supply-shell:not(.is-manager-window) .titlebar-actions { gap: 8px !important; padding-block: 4px; }
+.supply-shell:not(.is-manager-window) .titlebar-actions button { position: relative; }
+.supply-shell:not(.is-manager-window) .titlebar-actions > button::after { pointer-events: none; }
+.supply-shell:not(.is-manager-window) > .supply-titlebar { position: relative; z-index: 700; isolation: isolate; }
+.supply-shell .vision-emblem-filter { position: absolute; pointer-events: none; }
+.supply-shell .vision-emblem { pointer-events: none; }
+.supply-shell:not(.is-manager-window) .supply-titlebar .drag-handle strong { overflow: visible; }
+.vision-search-results { display: flex; flex-wrap: wrap; gap: 6px; }
+.vision-search-results button { max-width: 100%; overflow-wrap: anywhere; }

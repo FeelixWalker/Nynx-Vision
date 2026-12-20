@@ -1,0 +1,120 @@
+@layer vision-optic {
+  .supply-shell[data-optic][data-sprite-style="gen5"] :is(img.pokemon-sprite,.sprite-image-frame img,.overlay-hazard-sprite img) {
+    image-rendering:auto!important;object-fit:contain!important;max-width:100%!important;max-height:100%!important;
+  }
+  .supply-shell[data-optic] .tracker-hud-layout :is(a,.overlay-roamer-card,.overlay-alpha-row,.overlay-swarm-grid>a,.overlay-alpha-badges b,.overlay-swarm-tier,.overlay-events-heading,.overlay-roamers-heading,.overlay-roamer-next,.overlay-catch-card):is(:hover,:focus,*) {
+    background:transparent!important;box-shadow:none!important;border:0!important;outline:none!important;backdrop-filter:none!important;
+  }
+  .supply-shell[data-optic] .tracker-hud-layout :is(.overlay-alpha-row,.overlay-roamer-card,.overlay-swarm-grid a):is(:hover,:focus-visible) strong {color:#fff!important;text-shadow:0 0 7px var(--optic)!important}
+  .supply-shell[data-optic] .tracker-hud-layout :is(.overlay-alpha-row,.overlay-roamer-card,.overlay-swarm-grid a):hover img {filter:drop-shadow(0 0 4px var(--optic))!important}
+  .supply-shell[data-optic] .tracker-hud-layout :is(.overlay-alpha-row,.overlay-swarm-grid>a,.overlay-roamer-card,.overlay-alpha-badges b,.overlay-swarm-tier):is(:hover,*)::before,
+  .supply-shell[data-optic] .tracker-hud-layout :is(.overlay-alpha-row,.overlay-swarm-grid>a,.overlay-roamer-card,.overlay-alpha-badges b,.overlay-swarm-tier):is(:hover,*)::after {display:none!important}
+  .supply-shell[data-optic] .optic-switch button .lid-label {display:grid!important;place-items:center;pointer-events:none}
+  .supply-shell[data-optic] .optic-switch button .lid-label .vision-control-icon {
+    display:block!important;width:clamp(17px,min(5vw,6vh),26px)!important;height:clamp(17px,min(5vw,6vh),26px)!important;
+  }
+  .supply-shell[data-shape="eye"] .optic-switch button:nth-child(n) .lid-label {top:23.5%!important}
+  .supply-shell[data-shape="eye"] .optic-switch button:is(:first-child,:last-child) .lid-label {top:-3%!important}
+  .supply-shell[data-shape="eye"] .optic-switch button .lid-label .vision-control-icon {width:clamp(15px,3.65vw,32px)!important;height:clamp(15px,3.65vw,32px)!important}
+  .supply-shell[data-optic] .optic-switch button[aria-pressed=false] .lid-label {filter:grayscale(1) brightness(1.5);opacity:.65}
+  .supply-shell[data-optic] .optic-switch button[aria-pressed=true] .lid-label {filter:brightness(2.4) drop-shadow(0 0 3px var(--optic))}
+  .supply-shell[data-shape="eye"] .optic-switch button[aria-pressed=true] .lid-key {fill:url(#litKey);stroke:var(--optic);stroke-width:1.5;filter:drop-shadow(0 0 4px var(--light))}
+  .supply-shell[data-shape="eye"] .optic-switch button[aria-pressed=false] .lid-key {filter:brightness(.72)}
+  .supply-shell[data-shape="eye"] .optic-switch button:is(:hover,:focus-visible) .lid-key {stroke:white;filter:brightness(1.35)}
+  .supply-shell[data-optic]:not([data-shape="eye"]) .optic-switch button[aria-pressed=true] {
+    background:linear-gradient(#111620,var(--light) 90%,var(--optic))!important;border-color:var(--optic)!important;
+    box-shadow:inset 0 0 9px var(--light),0 0 5px var(--light)!important;
+  }
+  .supply-shell[data-optic]:not([data-shape="eye"]) .optic-switch button[aria-pressed=false] {background:#10141b!important;border-color:#353a44!important}
+  .supply-shell[data-optic] .supply-titlebar .titlebar-actions {
+    --vision-key-size:clamp(17px,3.3vw,28px)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(2px,.64vw,7px)!important;
+  }
+  .supply-shell[data-optic] .supply-titlebar .titlebar-sprite-toggle {display:contents!important}
+  .supply-shell[data-optic] .supply-titlebar .titlebar-actions button {
+    flex:none!important;position:relative!important;inset:auto!important;transform:none!important;margin:0!important;
+    width:var(--vision-key-size)!important;height:var(--vision-key-size)!important;min-width:0!important;min-height:0!important;
+    padding:0!important;font:700 clamp(8px,1.45vw,12px)/1 Bahnschrift,sans-serif!important;display:grid!important;place-items:center!important;
+  }
+  .supply-shell[data-optic] .supply-titlebar .titlebar-actions :is(.titlebar-hud-button,.titlebar-hazards-button,[data-hud-view]) {display:none!important}
+  .supply-shell[data-optic] .supply-titlebar .titlebar-actions button.optic-all {font-size:clamp(7px,1.14vw,10px)!important}
+  .supply-shell[data-optic] .titlebar-actions button svg {max-width:86%;max-height:86%}
+  .supply-shell[data-shape="eye"] .supply-titlebar {top:7.4%!important;left:20%!important;width:60%!important}
+  .supply-shell[data-shape="eye"] .titlebar-actions button:is(.optic-form,.titlebar-close-button) {translate:0 4.8vh}
+  .supply-shell[data-shape="eye"] .titlebar-actions button:is(.optic-all,.titlebar-lock-button) {translate:0 2.6vh}
+  .supply-shell[data-shape="eye"] .titlebar-actions button:is(.optic-rates,.titlebar-screenshot-button) {translate:0 1.16vh}
+  .supply-shell[data-shape="eye"] .titlebar-actions :is(.titlebar-manager-button,.titlebar-sprite-toggle button:first-child) {translate:0 .3vh}
+  .supply-shell[data-optic]:not([data-shape="eye"]) .supply-titlebar {top:1px!important;height:calc(var(--lid) - 2px)!important}
+  .supply-shell[data-optic]:not([data-shape="eye"]) .optic-switch {bottom:4px;height:calc(var(--lid) - 7px)}
+  .supply-shell[data-optic]:not([data-shape="eye"]) button.optic-size {width:calc(var(--rail) - 3px)!important;height:calc(var(--rail) - 3px)!important}
+  .supply-shell[data-optic]:not([data-shape="eye"]) .optic-iris {pointer-events:none}
+  .supply-shell[data-optic]:not([data-shape="eye"]) .optic-metal {box-shadow:inset 0 0 0 1px #797d89;background:#161922}
+  @media(max-width:599px), (max-height:299px) {
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout {
+      grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:1px!important;
+    }
+    .supply-shell[data-optic].has-3-hud-panels .tracker-hud-layout {grid-template-rows:minmax(0,1fr) minmax(0,1.38fr) minmax(0,.85fr)!important}
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout>section {
+      grid-column:auto!important;grid-row:auto!important;zoom:1;align-content:safe center!important;gap:0!important;padding:0!important;
+    }
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout .overlay-roamer-pair {grid-template-columns:1fr 1fr!important}
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout .overlay-roamer-card {flex-direction:row!important;gap:3px!important}
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout .overlay-roamer-next {display:none!important}
+  }
+  @media(max-height:449px) and (max-width:599px), (max-height:299px) {
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout>section {display:grid!important;grid-template-columns:clamp(44px,11vw,60px) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:center!important;scrollbar-width:thin}
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout>section>:is(.overlay-events-heading,.overlay-roamers-heading) {grid-area:1/1!important;padding:0!important}
+    .supply-shell[data-optic]:is(.has-2-hud-panels,.has-3-hud-panels) .tracker-hud-layout>section>:is(.overlay-event-body,.overlay-roamer-pair) {grid-area:1/2!important;max-height:100%!important;overflow:auto!important;scrollbar-width:thin;scrollbar-color:var(--optic) transparent}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-events-heading span,.supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-roamers-heading span {font-size:8px!important;letter-spacing:0!important;white-space:normal!important;text-align:center;line-height:1.2!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout :is(.overlay-events-heading svg,.overlay-roamers-heading svg,.overlay-alpha-next-spawn,.overlay-alpha-tier,.overlay-swarm-tier) {display:none!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row {grid-template-columns:20% minmax(0,1fr)!important;padding:0!important;gap:2px!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row>span:last-child {grid-template-columns:auto 1fr!important;gap:1px!important;align-items:center}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row em {grid-area:2/1/3/3!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row .overlay-alpha-badges {grid-area:1/2!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row strong {font-size:11px!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-roamer-card .overlay-roamer-sprite {width:clamp(18px,5vw,32px)!important;height:clamp(17px,5vw,32px)!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite {height:min(15vh,10vw)!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-swarm-grid a {grid-template-columns:20% minmax(0,1fr)!important;min-height:32px!important;scroll-snap-align:start}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .is-swarm-only .overlay-event-body {scroll-snap-type:y proximity}
+    .supply-shell[data-shape="eye"]:not(.has-1-hud-panels) .tracker-hud-layout {inset:24% 18% 24%!important}
+  }
+}
+
+@layer vision-optic {
+  .supply-shell[data-optic] .tracker-hud-layout>section:is(.overlay-events-panel,.overlay-roamers-panel) {backdrop-filter:none!important;filter:none!important}
+  .supply-shell[data-optic] .tracker-hud-layout>section:is(.overlay-events-panel,.overlay-roamers-panel)::before,
+  .supply-shell[data-optic] .tracker-hud-layout>section:is(.overlay-events-panel,.overlay-roamers-panel)::after {content:none!important}
+  @media(max-height:449px) and (max-width:599px), (max-height:299px) {
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>section.overlay-events-panel:is(.is-alpha-only,.is-swarm-only) {grid-template-rows:minmax(0,1fr)!important;min-height:0!important;overflow:hidden!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>section.overlay-events-panel.is-swarm-only .overlay-event-body {container-type:size;height:100%!important;padding:0!important;scroll-snap-type:y mandatory}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>section.overlay-events-panel.is-swarm-only .overlay-swarm-grid {gap:0!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>section.overlay-events-panel.is-swarm-only .overlay-swarm-grid a {min-height:max(32px,100cqh)!important;scroll-snap-align:start;align-content:center!important;grid-template-rows:max-content!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite {height:min(13vh,10vw)!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-alpha-row .overlay-alpha-badges b {font-size:8px!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-events-panel.is-alpha-only .overlay-event-body {padding:0!important}
+  }
+}
+
+@layer vision-optic {
+  .supply-shell[data-optic] .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite {border-radius:50%!important}
+  .supply-shell[data-optic] .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite :is(img,.sprite-image-frame) {min-height:0!important;max-height:100%!important}
+  .supply-shell[data-optic] .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite img {filter:drop-shadow(0 0 2px var(--light))!important}
+  .supply-shell[data-optic] .tracker-hud-layout :is(.overlay-events-panel,.overlay-roamers-panel) {background-image:none!important}
+  @media(max-height:449px) and (max-width:599px), (max-height:299px) {
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-events-panel.is-alpha-only .overlay-alpha-row .overlay-alpha-sprite {height:min(13vh,9vw)!important}
+    .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout .overlay-events-panel.is-alpha-only .overlay-alpha-row {align-content:center!important}
+    @container (min-height: 74px) {
+      .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>section.overlay-events-panel.is-swarm-only .overlay-swarm-grid a {min-height:50cqh!important}
+    }
+    @container (min-height: 114px) {
+      .supply-shell[data-optic]:not(.has-1-hud-panels) .tracker-hud-layout>section.overlay-events-panel.is-swarm-only .overlay-swarm-grid a {min-height:33.33cqh!important}
+    }
+  }
+}
+
+@layer vision-optic {
+  .supply-shell[data-optic] .tracker-hud-layout .overlay-alpha-row .overlay-alpha-sprite {filter:none!important}
+  .supply-shell[data-optic] .tracker-hud-layout .overlay-alpha-sprite::before {content:none!important}
+  .supply-shell[data-optic] .tracker-hud-layout .event-tier-particles:not(.is-premium-vfx) {mask-image:radial-gradient(ellipse closest-side,#000 52%,transparent 100%)}
+  .supply-shell[data-optic] .tracker-hud-layout>section {border-radius:14px!important}
+  .supply-shell[data-optic] .tracker-hud-layout>section::before {background:none!important}
+}

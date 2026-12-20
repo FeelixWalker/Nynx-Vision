@@ -1,0 +1,273 @@
+/* Repeated scope specificity also wins when production extracts shared CSS before legacy styles. */
+/* Shared material tokens keep the desktop and HUD skins in parity. */
+body[data-interface-preset][data-interface-preset], .supply-shell[data-interface-preset][data-interface-preset] {
+  --bg: var(--preset-bg);
+  --panel: var(--preset-panel);
+  --panel-strong: var(--preset-raised);
+  --text: var(--preset-text);
+  --muted: var(--preset-muted);
+  --soft: var(--preset-muted);
+  --teal: var(--preset-accent);
+  --purple: var(--preset-secondary);
+  --purple-dark: var(--preset-raised);
+  --line: color-mix(in srgb, var(--preset-accent) 22%, transparent);
+  --line-strong: color-mix(in srgb, var(--preset-accent) 55%, transparent);
+  --accent: var(--preset-secondary);
+  --accent-2: var(--preset-accent);
+  --accent-soft: color-mix(in srgb, var(--preset-accent) 12%, transparent);
+  --accent-line: var(--line-strong);
+  --theme-bg-from: var(--preset-panel);
+  --theme-bg-to: var(--preset-bg);
+  --theme-panel-tint: color-mix(in srgb, var(--preset-accent) 10%, transparent);
+  --theme-radius: var(--preset-radius);
+  --theme-panel-shadow: var(--preset-shadow);
+  --theme-card-bg: var(--preset-panel);
+  --theme-card-hover-bg: color-mix(in srgb, var(--preset-accent) 12%, var(--preset-panel));
+  --overlay-frame-color: var(--preset-accent);
+  --overlay-frame-border: var(--line-strong);
+  --overlay-heading-text: var(--preset-accent);
+  --overlay-value-text: var(--preset-text);
+  --swarm-heading-color: var(--preset-accent);
+  --alpha-heading-color: var(--preset-secondary);
+  --cave-heading-color: var(--preset-secondary);
+  --roamer-heading-color: var(--preset-accent);
+  --item-heading-color: var(--preset-accent);
+  color: var(--text);
+  letter-spacing: 0;
+}
+body[data-interface-preset][data-interface-preset] { background: var(--preset-bg); }
+body[data-interface-preset][data-interface-preset] .app-header {
+  border-color: var(--line);
+  background: var(--preset-texture), color-mix(in srgb, var(--panel) var(--app-panel-alpha), transparent);
+  box-shadow: none;
+  border-radius: var(--preset-radius);
+}
+body[data-interface-preset][data-interface-preset] .app-header::before,
+body[data-interface-preset][data-interface-preset] .app-header::after { display: none; }
+body[data-interface-preset][data-interface-preset] :is(.list-panel, .detail-panel, .filter-shell, .filters-panel, .team-panel, .tool-card, .info-hub-resource, .dex-detail-dialog, .info-hub-dialog, .main-settings-dialog, .world-event-header-panel, .roaming-panel, .altering-cave-card),
+.supply-shell[data-interface-preset][data-interface-preset] :is(.overlay-panel, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel) {
+  border-color: var(--line);
+  border-top-width: var(--preset-edge);
+  border-radius: var(--preset-radius);
+  background: var(--preset-texture), color-mix(in srgb, var(--panel) 94%, transparent);
+  box-shadow: var(--preset-shadow);
+}
+body[data-interface-preset][data-interface-preset] .main-settings-dialog > .app-settings-menu { background: transparent !important; }
+body[data-interface-preset][data-interface-preset] :is(.main-settings-dialog-toolbar, .app-settings-category, .app-settings-category > summary) {
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--text);
+}
+body[data-interface-preset][data-interface-preset] :is(.settings-workspace, .app-customization-bar, .page-tabs, .info-hub, .tools-page) button:not(.interface-preset-option),
+.supply-shell[data-interface-preset][data-interface-preset] :is(.supply-titlebar, .supply-controls, .supply-summary) button:not(.interface-preset-option),
+body[data-interface-preset][data-interface-preset] .app-overlay-shortcut,
+body[data-interface-preset][data-interface-preset] .page-tabs a,
+body[data-interface-preset][data-interface-preset] :is(.filter-shell, .detail-panel, .pokemon-catalog-toolbar) button {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--preset-button-radius);
+  color: var(--text);
+  background: var(--preset-texture), var(--panel-strong);
+  box-shadow: var(--preset-button-shadow);
+  letter-spacing: 0;
+  transition: background-color 120ms, border-color 120ms;
+}
+body[data-interface-preset][data-interface-preset] .page-tabs a:hover,
+body[data-interface-preset][data-interface-preset] :is(.settings-workspace, .app-customization-bar, .page-tabs, .info-hub, .tools-page) button:not(.interface-preset-option):hover,
+.supply-shell[data-interface-preset][data-interface-preset] :is(.supply-titlebar, .supply-controls, .supply-summary) button:not(.interface-preset-option):hover {
+  border-color: var(--accent-2);
+  background-color: color-mix(in srgb, var(--accent-2) 15%, var(--panel-strong));
+}
+body[data-interface-preset][data-interface-preset] .page-tabs a.is-active,
+body[data-interface-preset][data-interface-preset] :is(.page-tabs, .settings-workspace, .info-hub) button:is(.is-active, [aria-pressed="true"], [aria-current="page"]):not(.interface-preset-option),
+.supply-shell[data-interface-preset][data-interface-preset] :is(.panel-tabs, .appearance-subtabs) button.is-active {
+  color: var(--preset-on-accent);
+  background: var(--preset-accent);
+  border-color: var(--preset-accent);
+  box-shadow: none;
+  outline: none;
+}
+[data-interface-preset][data-interface-preset] :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--preset-secondary);
+  outline-offset: 3px;
+}
+[data-interface-preset][data-interface-preset] button:disabled { opacity: .45; cursor: not-allowed; }
+body[data-interface-preset][data-interface-preset] :is(.settings-workspace, .info-hub) :is(input:not([type="checkbox"]):not([type="color"]):not([type="range"]), select, textarea),
+.supply-shell[data-interface-preset][data-interface-preset] .supply-controls :is(input:not([type="checkbox"]):not([type="color"]):not([type="range"]), select, textarea) {
+  background: var(--preset-bg);
+  color: var(--text);
+  border-color: var(--line-strong);
+  border-radius: var(--preset-button-radius);
+}
+.supply-shell[data-interface-preset][data-interface-preset] {
+  border-radius: var(--preset-radius);
+  background: var(--preset-texture), var(--preset-bg);
+  font-size: calc(14px * var(--overlay-text-scale));
+}
+.supply-shell[data-interface-preset][data-interface-preset] .supply-titlebar {
+  background: var(--preset-texture), var(--panel);
+  border-color: var(--line-strong);
+  flex-wrap: wrap;
+  height: auto;
+}
+.supply-shell[data-interface-preset][data-interface-preset]:not(.is-manager-window) .drag-handle { flex: 1 1 150px; min-width: 0; }
+.supply-shell[data-interface-preset][data-interface-preset]:not(.is-manager-window) .titlebar-actions { flex-wrap: wrap; max-width: 100%; }
+.supply-shell[data-interface-preset][data-interface-preset]:not(.is-manager-window) .drag-handle :is(strong, .titlebar-game-clock) {
+  display: block;
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  text-overflow: clip;
+}
+.supply-shell[data-interface-preset][data-interface-preset] .appearance-settings { border: 0; box-shadow: none; }
+.supply-shell[data-interface-preset][data-interface-preset] :is(.appearance-section, .overlay-pokemon-override-settings) {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0;
+}
+.supply-shell[data-interface-preset][data-interface-preset] .manager-sticky-nav { background: var(--preset-bg); border-color: var(--line); border-radius: 0; }
+.supply-shell[data-interface-preset][data-interface-preset].is-hud-dashboard-view:not(.is-manager-window) .overlay-hud-dashboard > :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel) {
+  background: var(--preset-texture), var(--panel) !important;
+  border-color: var(--line-strong) !important;
+  border-radius: var(--preset-radius);
+  box-shadow: var(--preset-shadow);
+}
+.supply-shell[data-interface-preset][data-interface-preset].has-custom-panel-color.is-hud-dashboard-view:not(.is-manager-window) .overlay-hud-dashboard > :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel) {
+  background: var(--overlay-panel-custom) !important;
+}
+/* Content surfaces share the palette; type and status colors remain semantic. */
+body[data-interface-preset][data-interface-preset][data-interface-preset] :is(.pokemon-row, .sprite-card, .sprite-showcase-card, .move-card, .type-chart-card, .evolution-link, .team-member-card, .item-card, .world-slot-card, .world-pheno-card, .info-card, .breed-parent-row, .breed-step, .encounter-row, .roaming-card, .world-alpha-compact, .world-swarm-mini-card) {
+  color: var(--preset-text);
+  background: var(--preset-panel);
+  border-color: var(--line);
+  border-radius: var(--preset-radius);
+  box-shadow: var(--preset-shadow);
+}
+body[data-interface-preset][data-interface-preset][data-interface-preset] :is(.pokemon-row, .evolution-link):is(:hover, .is-selected) {
+  background: var(--theme-card-hover-bg);
+  border-color: var(--preset-accent);
+  box-shadow: inset 0 0 0 1px var(--preset-accent);
+}
+body[data-interface-preset][data-interface-preset][data-interface-preset] :is(.mini-sprite, .pokemon-view-toggle, .sprite-mode-toggle, .pokemon-catalog-toolbar, .search-field, .detail-quick-facts, .level-stat-card, .catch-rate-table, .dex-stat-catch-panel) {
+  background: var(--preset-panel);
+  border-color: var(--line);
+  border-radius: var(--preset-button-radius);
+  box-shadow: none;
+}
+body[data-interface-preset][data-interface-preset][data-interface-preset] .mini-sprite { background: var(--preset-bg); }
+body[data-interface-preset][data-interface-preset][data-interface-preset] .search-field { background: var(--preset-bg); }
+body[data-interface-preset][data-interface-preset][data-interface-preset] :is(.region-pills, .egg-pills, .gender-pills, .ability-pills, .ev-pills) > :is(span, button) {
+  background: var(--preset-raised);
+  border-color: var(--line);
+  color: var(--preset-text);
+}
+body[data-interface-preset][data-interface-preset][data-interface-preset] :is(.pokemon-view-toggle, .sprite-mode-toggle) button[aria-pressed="true"] {
+  color: var(--preset-on-accent);
+  background: var(--preset-accent);
+  border-color: var(--preset-accent);
+}
+body[data-interface-preset][data-interface-preset][data-interface-preset] :is(.filter-shell, .detail-panel, .team-builder-panel, .utility-page) :is(input:not([type="checkbox"]):not([type="color"]):not([type="range"]), select, textarea) {
+  color: var(--preset-text);
+  background: var(--preset-bg);
+  border-color: var(--line-strong);
+  border-radius: var(--preset-button-radius);
+}
+body[data-interface-preset][data-interface-preset][data-interface-preset] .detail-section h3 { color: var(--preset-text); text-shadow: none; }
+body[data-interface-preset][data-interface-preset][data-interface-preset] .pokemon-row-title span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+/* Preview tiles are the same component in both settings surfaces. */
+.main-interface-presets { grid-column: 1 / -1; min-width: 0; }
+.main-interface-presets h3 { margin: 8px 0 12px; font-size: 14px; }
+.interface-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+}
+[data-interface-preset][data-interface-preset] button.interface-preset-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 158px;
+  height: auto;
+  margin: 0;
+  padding: 10px;
+  gap: 10px;
+  text-align: left;
+  white-space: normal;
+  color: var(--preset-text);
+  background: var(--preset-bg);
+  border: 1px solid color-mix(in srgb, var(--preset-accent) 30%, transparent);
+  border-radius: 8px;
+  box-shadow: none;
+  cursor: pointer;
+  overflow: visible;
+}
+[data-interface-preset][data-interface-preset] button.interface-preset-option:is(:hover, [aria-pressed="true"]) { border-color: var(--preset-accent); outline: 1px solid var(--preset-accent); outline-offset: 0; }
+.interface-preset-preview { display: grid; gap: 8px; padding: 10px; height: 78px; width: 100%; border-radius: var(--preset-radius); background: var(--preset-texture), var(--preset-panel); border: 1px solid color-mix(in srgb, var(--preset-accent) 30%, transparent); border-top-width: var(--preset-edge); box-shadow: var(--preset-shadow); }
+.preset-mini-nav { display: flex; gap: 5px; }
+.preset-mini-nav i { width: 26px; height: 5px; border-radius: 2px; background: var(--preset-muted); opacity: .35; }
+.preset-mini-nav i:first-child { background: var(--preset-accent); opacity: 1; }
+.preset-mini-panel { display: flex; gap: 10px; align-items: center; color: var(--preset-secondary); }
+.preset-mini-panel > span { display: grid; flex: 1; gap: 5px; }
+.preset-mini-panel i { width: 75%; height: 4px; background: var(--preset-muted); opacity: .45; }
+.preset-mini-panel i:last-child { width: 50%; }
+.preset-mini-panel b { width: 32px; height: 22px; background: var(--preset-raised); border: 1px solid var(--preset-accent); border-radius: var(--preset-button-radius); box-shadow: var(--preset-button-shadow); }
+.interface-preset-caption { display: grid; gap: 4px; min-width: 0; padding-right: 20px; }
+.interface-preset-caption strong { font-size: 13px; line-height: 1.4; color: var(--preset-text); }
+.interface-preset-caption small { font-size: 11px; line-height: 1.5; color: var(--preset-muted); }
+.preset-selected { position: absolute; right: 10px; bottom: 13px; color: var(--preset-accent); }
+/* Let labels wrap inside their track instead of expanding or clipping panels. */
+[data-interface-preset][data-interface-preset] :is(.settings-workspace, .appearance-settings, .interface-preset-grid) :is(label, span, strong, small, button, header, section, nav) { min-width: 0; overflow-wrap: anywhere; letter-spacing: 0; }
+[data-interface-preset][data-interface-preset] :is(.settings-workspace, .appearance-settings) :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+[data-interface-preset][data-interface-preset] :is(.settings-workspace, .appearance-settings) button { white-space: normal; line-height: 1.4; }
+[data-interface-preset][data-interface-preset] .settings-workspace-layout > nav button { height: auto; min-height: 64px; }
+[data-interface-preset][data-interface-preset] .settings-workspace-layout > nav { display: grid; grid-auto-rows: 1fr; }
+[data-interface-preset][data-interface-preset] .appearance-subtabs { grid-auto-rows: 1fr; }
+[data-interface-preset][data-interface-preset] :is(.overlay-profile-actions, .appearance-section > header) { flex-wrap: wrap; }
+[data-interface-preset][data-interface-preset] :is(.info-hub-resource-content, .info-hub-resource-content h2, .info-hub-resource-content p) { min-width: 0; overflow-wrap: anywhere; }
+body[data-interface-preset][data-interface-preset] :is(.encounter-time-legend, .encounter-time-rates) { grid-template-columns: repeat(3, 64px); letter-spacing: 0; }
+body[data-interface-preset][data-interface-preset] .encounter-time-legend span { white-space: normal; overflow-wrap: anywhere; }
+body[data-interface-preset][data-interface-preset] :is(.filter-shell, .detail-panel) :is(button, label, h2, h3) { min-width: 0; overflow-wrap: anywhere; }
+body[data-interface-preset][data-interface-preset] .pokemon-row { border-radius: var(--preset-radius); }
+[data-interface-preset][data-interface-preset] .info-hub-resource-content footer { flex-wrap: wrap; }
+[data-interface-preset][data-interface-preset] :is(.settings-workspace, .appearance-settings) svg { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .supply-shell[data-interface-preset][data-interface-preset].is-manager-window .manager-sticky-nav { position: static; }
+  [data-interface-preset][data-interface-preset] .interface-preset-grid { grid-template-columns: minmax(0, 1fr); }
+  [data-interface-preset][data-interface-preset] .appearance-section { grid-template-columns: minmax(0, 1fr); }
+  [data-interface-preset][data-interface-preset] .overlay-wallpaper-settings { grid-template-columns: minmax(0, 1fr); }
+  [data-interface-preset][data-interface-preset] .overlay-profile-actions > button { flex: 1 1 160px; min-height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-interface-preset][data-interface-preset] button { transition: none !important; }
+}
+
+/* Feature workspaces use the same palette; keep type/status colors semantic. */
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.shiny-tracker-heading, .shiny-list-manager, .shiny-entry-form, .shiny-log-panel, .shiny-profile-directory, .shiny-profile-summary, .shiny-entry-card, .shiny-ocr-panel, .shiny-draft-preview, .shiny-transfer-panel, .team-builder-heading, .team-search-panel, .team-weakness-panel, .breeding-heading, .breeding-dex-rail, .breed-result-card, .breeding-incense-panel, .breed-needed-panel, .profit-timer-panel, .profit-card, .timer-progress-card, .encounter-rate-panel, .encounter-rate-chart-card, .counter-maker-heading, .counter-maker-panel, .shiny-wars-hub-hero, .shiny-wars-guide-toolbar, .shiny-wars-night-watch, .shiny-wars-guide-card, .shiny-wars-night-pick) {
+  background: var(--frame-fill, var(--preset-panel));
+  color: var(--preset-text);
+  border-color: var(--frame-edge, var(--line-strong));
+  border-radius: var(--preset-radius);
+  box-shadow: var(--preset-shadow);
+}
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.shiny-tracker-page, .team-builder-page, .breeding-calculator, .utility-page, .mod-lab-shell, .shiny-wars-hub) :is(input:not([type="checkbox"]):not([type="range"]):not([type="color"]), select, textarea) {
+  color: var(--preset-text);
+  background: var(--preset-bg);
+  border-color: var(--line-strong);
+}
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.shiny-tracker-page, .team-builder-page, .breeding-calculator, .utility-page, .mod-lab-shell, .shiny-wars-hub) button:not(.type-badge) {
+  color: var(--preset-text);
+  background: var(--frame-button-fill, var(--preset-raised));
+  border-color: var(--frame-button-border, var(--line-strong));
+  border-radius: var(--preset-button-radius);
+}
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.shiny-tracker-page, .team-builder-page, .breeding-calculator, .utility-page, .mod-lab-shell, .shiny-wars-hub) button:is(.is-active, [aria-pressed="true"]) {
+  color: var(--preset-on-accent);
+  background: var(--preset-accent);
+}

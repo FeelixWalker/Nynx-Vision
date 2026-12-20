@@ -1,0 +1,178 @@
+/* The overlay's themed frame rules also apply to embedded controls. Keep the
+   desktop console independent of HUD transparency, scale and frame geometry. */
+.optic-wallpaper,.wallpaper-sample img {position:absolute;inset:0;pointer-events:none}
+.optic-wallpaper img,.wallpaper-sample img {width:100%;height:100%;display:block}
+.optic-wallpaper {overflow:hidden}
+[data-optic]:has(.optic-wallpaper) .tracker-hud-layout {text-shadow:0 1px 3px #000,0 0 5px #000}
+[data-optic]:has(.optic-wallpaper) .tracker-hud-layout img {filter:drop-shadow(0 1px 3px #000)}
+.wallpaper-page .wallpaper-sample {position:relative;grid-column:1/-1;display:grid;place-items:center;overflow:hidden;border-radius:16px;background:#070911;aspect-ratio:2.35;width:min(100%,620px);margin:auto}
+.wallpaper-sample strong {position:relative;color:white;letter-spacing:4px;text-shadow:0 1px 4px black}
+.wallpaper-page .overlay-wallpaper-settings {grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));align-items:center}
+
+@layer vision-console {
+  [data-console] {
+    --vs-hue:var(--console-accent);
+    --vs-lit:color-mix(in srgb,var(--vs-hue) 74%,white);
+    --vs-edge:color-mix(in srgb,var(--vs-hue) 19%,#333948);
+    --vs-wash:color-mix(in srgb,var(--vs-hue) 10%,transparent);
+    --vs-sheet:color-mix(in srgb,var(--console-base) 72%,#161b25);
+    --vs-metal:linear-gradient(160deg,#262c37,#161b24 55%,#1e2430);
+    --text:#eef3fc!important;--muted:#afbbcf!important;--overlay-text-scale:1!important;
+    --preset-text:#eef3fc!important;--preset-muted:#afbbcf!important;
+    background:#090c12!important;opacity:1!important;filter:none!important;
+    font-family:"Segoe UI",sans-serif!important;letter-spacing:normal!important;
+    border:1px solid var(--vs-edge)!important;box-shadow:none!important;color:#eef3fc!important;
+    color-scheme:dark;
+  }
+  [data-console]::after,[data-console]::before,[data-console] .settings-scope-label,
+  [data-console] .panel-grid-heading {display:none!important}
+  [data-console] .supply-titlebar {
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    background:linear-gradient(105deg,var(--vs-wash),transparent 49%),linear-gradient(#232731,#10131b)!important;
+    border:0!important;border-bottom:1px solid var(--vs-edge)!important;box-shadow:inset 0 1px #ffffff18!important;padding:0 13px!important;
+  }
+  [data-console] .console-mark {position:relative;display:block;width:65px;height:34px}
+  [data-console] .vision-brand-name {font:700 14px "Segoe UI",sans-serif!important;letter-spacing:2.8px!important;color:#eff3ff!important}
+  [data-console] .vision-brand-name b {color:var(--vs-lit)!important}
+  [data-console] .supply-controls.is-manager-controls {grid-template-columns:202px minmax(0,1fr)!important;background:transparent!important}
+  [data-console] .manager-sticky-nav {
+    background:linear-gradient(165deg,var(--vs-wash),transparent 32%),#10141d!important;
+    height:100%!important;max-height:none!important;padding:17px 12px 12px!important;gap:12px!important;border-right:1px solid #ffffff16!important;
+  }
+  [data-console] .manager-settings-content {
+    background:radial-gradient(ellipse at 65% -50%,var(--vs-wash),transparent 78%),#0b0e15!important;
+    padding:0 clamp(14px,2vw,34px) 24px!important;scrollbar-color:var(--vs-edge) transparent;scrollbar-width:thin;
+    scroll-padding-top:76px;
+  }
+  [data-console] .manager-settings-content > .overlay-panel {
+    height:auto!important;max-height:none!important;min-height:0!important;align-content:start!important;
+    border:0!important;box-shadow:none!important;background:none!important;padding:0!important;gap:14px!important;
+  }
+  [data-console] .console-heading {
+    display:flex;align-items:center;gap:12px;padding:14px 0;margin-bottom:14px;border-bottom:1px solid #ffffff16;
+  }
+  [data-console] .console-heading h2 {font:600 23px "Segoe UI",sans-serif!important;letter-spacing:-.5px!important;margin:0;color:#f4f7ff!important}
+  [data-console] .console-heading [role=status] {margin-left:auto;font-size:12px;color:#aebbcf}
+  [data-console] .settings-history-actions {display:flex!important;flex-flow:row nowrap!important;gap:6px!important;margin:0!important;width:auto!important}
+  [data-console] .manager-sticky-nav .panel-tabs {display:flex!important;flex-direction:column!important;gap:12px!important;overflow:visible!important}
+  [data-console] .panel-tabs>div,[data-console] .vision-matches {display:grid;gap:5px}
+  [data-console] :is(.panel-tabs>div,.vision-matches)>small {
+    color:#9babc2!important;font-size:10px!important;letter-spacing:2px!important;font-weight:650;text-transform:uppercase;margin:4px 8px 3px;
+  }
+  [data-console] .vision-find {display:flex;align-items:center;gap:7px;background:#090d15;border-radius:9px;color:var(--vs-lit);padding:0 9px;border:1px solid #ffffff23;min-height:36px}
+  [data-console] .vision-find:focus-within {border-color:var(--vs-lit)}
+  [data-console] .vision-find input {width:0!important;flex:1;outline:none!important;box-shadow:none!important;border:0!important;background:none!important;padding:0!important;font-size:13px!important;color:white!important}
+  [data-console] .vision-find button {background:none!important;padding:0!important;border:none!important;min-width:16px!important}
+  [data-console] .vision-nav-foot {margin-top:auto;display:flex;gap:6px;justify-content:center;border-top:1px solid #ffffff19;padding-top:10px}
+  [data-console] .vision-nav-foot>button {flex:auto;padding:5px!important;font-size:11px!important}
+  [data-console] .is-manager-controls button:not(.iris-library button,.color-input-trigger,.swatch,.vision-find button,[style*="background-color"]) {
+    background:var(--vs-metal)!important;border:1px solid #ffffff20!important;clip-path:none!important;
+    color:#dce4f2!important;border-radius:8px!important;box-shadow:inset 0 1px #ffffff09,0 2px 3px #0003!important;
+    font-family:inherit!important;font-weight:600!important;text-shadow:none!important;transition:background-color .16s,border-color .16s,box-shadow .16s;
+  }
+  [data-console] .is-manager-controls button:not(:disabled):hover,
+  [data-console] .is-manager-controls button:is(.is-active,[aria-pressed=true],[aria-current=page]):not(.iris-library button){
+    border-color:color-mix(in srgb,var(--vs-hue) 68%,#fff4)!important;color:#fff!important;
+    background:linear-gradient(110deg,color-mix(in srgb,var(--vs-hue) 21%,#171b24),#161923)!important;
+    box-shadow:inset 0 0 14px var(--vs-wash),0 0 9px var(--vs-wash)!important;
+  }
+  [data-console] .is-manager-controls :focus-visible {outline:2px solid var(--vs-lit)!important;outline-offset:2px}
+  [data-console] .manager-sticky-nav .panel-tabs button {
+    display:flex!important;justify-content:start!important;gap:10px!important;align-items:center!important;
+    min-height:42px!important;height:auto!important;padding:6px 10px!important;font-size:13px!important;position:relative;
+  }
+  [data-console] .panel-tabs button:not(.is-active) .vision-control-icon {filter:grayscale(1) brightness(1.65)!important;opacity:.94}
+  [data-console] .panel-tabs .is-active::after {content:""!important;position:absolute!important;inset:auto 9px auto auto!important;width:5px!important;height:5px!important;background:var(--vs-lit)!important;border-radius:50%!important;box-shadow:0 0 8px var(--vs-hue)!important}
+  [data-console] .vision-matches button {display:grid;text-align:left;height:auto!important;white-space:normal!important;gap:2px;padding:9px}
+  [data-console] .vision-matches small {color:var(--vs-lit)}
+  [data-console] .manager-settings-content :is(input:not([type=checkbox],[type=color],[type=range],[type=radio],[type=file]),select,textarea) {
+    background:#090d15!important;color:#eaf1fb!important;border:1px solid #ffffff2b!important;box-shadow:inset 0 1px 4px #0004!important;
+    border-radius:7px!important;min-height:32px!important;font:500 13px "Segoe UI",sans-serif!important;
+  }
+  [data-console] input {accent-color:var(--vs-hue)!important}
+  [data-console] .manager-settings-content :is(.appearance-section,.tracker-row,.overlay-event-settings>article,.overlay-settings-section,.event-sound-card,.preset-settings,.hotkey-settings) {
+    background:linear-gradient(147deg,#ffffff04,transparent 55%),var(--vs-sheet)!important;border:1px solid #ffffff18!important;border-radius:13px!important;
+    padding:15px!important;box-shadow:inset 0 1px #ffffff06,0 6px 22px #0002!important;clip-path:none!important;
+  }
+  [data-console] .appearance-section>header strong,[data-console] .overlay-settings-section-heading strong {color:var(--vs-lit)!important;font:600 15px "Segoe UI",sans-serif!important}
+  [data-console] .appearance-subtabs {
+    top:0!important;padding:9px 0!important;margin:0!important;background:#10131c!important;z-index:5!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  }
+  [data-console] .appearance-subtabs button {min-height:32px!important;height:auto!important;font-size:12px!important}
+  [data-console] .interface-preset-picker {display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;align-items:center}
+  [data-console] .interface-preset-picker>* {margin:0!important;min-width:0}
+  [data-console] .interface-preset-picker :is(.iris-label,.iris-library,.preset-live-preview) {grid-column:1/-1!important}
+  [data-console] .iris-library {display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important}
+  [data-console] .iris-library button {padding:6px 8px!important;min-height:45px!important;border-radius:9px!important}
+  [data-console] .preset-live-preview {aspect-ratio:2!important;width:min(100%,560px)!important;justify-self:center!important;border:0!important;background:transparent!important}
+  [data-console] .preset-live-preview iframe {width:680px!important;height:340px!important;transform:scale(calc(100cqw / 680px))!important}
+  [data-console] .manager-settings-content .tracker-row {
+    grid-template-columns:32px 1.5fr 65px 1.3fr 1fr 64px 38px!important;gap:10px!important;
+    grid-template-areas:"order name icon category mode start actions" "order image image image image count actions" "order hotkeys hotkeys hotkeys hotkeys hotkeys actions"!important;
+  }
+  [data-console] .tracker-hotkey-fields {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  [data-console] .tracker-hotkey-fields>* {min-width:0!important}
+  [data-console] .manager-settings-content .preset-settings {display:grid!important;grid-template-columns:1fr auto auto!important}
+  [data-console] .preset-settings label:first-child {grid-column:span 2}
+  [data-console] .hotkey-settings {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  @media(min-width:601px) and (max-width:990px) {
+    [data-console] .supply-controls.is-manager-controls {grid-template-columns:181px minmax(0,1fr)!important}
+  }
+  @media(max-width:600px) {
+    [data-console] .supply-controls.is-manager-controls {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,min(28vh,190px)) minmax(0,1fr)!important}
+    [data-console] .manager-sticky-nav {overflow-y:auto!important}
+    [data-console] .manager-settings-content .appearance-subtabs {position:static!important;grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important}
+    [data-console] .manager-sticky-nav nav.panel-tabs {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:5px!important}
+    [data-console] .panel-tabs>div {display:contents}
+    [data-console] .panel-tabs>div>small {display:none}
+  }
+  @media(max-width:990px) {
+    [data-console] .manager-sticky-nav {padding:10px 7px!important;gap:7px!important}
+    [data-console] .manager-sticky-nav .panel-tabs button {min-height:36px!important}
+    [data-console] .iris-library {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+    [data-console] .tracker-editor .tracker-row {grid-template-columns:29px 1fr 1fr 65px 33px!important;grid-template-areas:"order name name icon actions" "order category mode start actions" "order image image count actions" "order hotkeys hotkeys hotkeys actions"!important}
+  }
+}
+@layer vision-console {
+ [data-console] .manager-settings-content .appearance-style-section {padding:12px!important}
+ [data-console] .manager-settings-content .appearance-style-section>header {display:none!important}
+ [data-console] .event-sound-grid {grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))!important}
+ [data-console] .is-manager-controls .panel-tabs button:not(.is-active):not(:hover) {background:linear-gradient(130deg,#1e2330,#131821)!important}
+ [data-console] .manager-settings-content .overlay-wallpaper-settings {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;padding:14px!important}
+ [data-console] .overlay-wallpaper-settings input[type=file]::file-selector-button,[data-console] .event-sound-card input[type=file]::file-selector-button {background:#282e39;border:1px solid #ffffff24;border-radius:6px;padding:6px 10px;color:white;cursor:pointer}
+ [data-console] .manager-settings-content .overlay-wallpaper-settings small {font-size:12px!important}
+ [data-console] .appearance-settings .overlay-profile-actions {display:flex!important;flex-wrap:wrap!important;gap:8px}
+ [data-console] .manager-sticky-nav {align-self:stretch!important}
+ [data-console] .interface-preset-picker .iris-label {display:none!important}
+ [data-console] .manager-settings-content .iris-library button:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--ink) 22%,#10141e)!important;border-color:var(--ink)!important}
+ [data-console] .appearance-section.wallpaper-page .wallpaper-sample {width:min(100%,480px);aspect-ratio:2.3}
+ @media(min-width:1100px) {
+  [data-console] .interface-preset-picker {grid-template-columns: minmax(0,1fr) minmax(0,1.08fr)!important}
+  [data-console] .interface-preset-picker .iris-library {grid-column:1!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  [data-console] .interface-preset-picker .preset-live-preview {grid-column:2!important;grid-row:2!important}
+ }
+}
+@layer vision-console {
+ [data-console] .tracker-image-controls {display:flex!important;align-items:end!important;flex-wrap:wrap!important}
+ [data-console] .tracker-image-controls>* {grid-column:auto!important;flex:0 1 auto}
+ [data-console] .tracker-image-controls .tracker-image-preset {flex:1 1 160px;max-width:310px}
+ [data-console] .tracker-image-controls .tracker-image-upload {min-width:92px!important;overflow:hidden!important}
+ [data-console] .tracker-image-controls .tracker-image-upload input {width:100%!important;min-width:0!important}
+ [data-console] .tracker-image-controls .tracker-image-range {max-width:130px}
+ [data-console] .manager-settings-content>.overlay-panel {overflow:visible!important}
+ [data-console] .appearance-subtabs {position:sticky!important;top:0!important}
+ [data-console] .manager-settings-content .appearance-section>header small {font-size:12px!important;line-height:1.4!important}
+ [data-console] .manager-settings-content .appearance-section>header strong {color:var(--vs-lit)!important}
+ [data-console] .manager-settings-content .appearance-section>header {align-items:center!important}
+ [data-console] .console-heading .settings-history-actions button {min-width:0!important;width:auto!important;padding:7px 12px!important}
+ [data-console] .manager-settings-content .overlay-event-settings-intro {display:none!important}
+ [data-console] .manager-settings-content :is(.appearance-style-section,.appearance-settings,.tracker-editor,.preset-settings) {min-width:0!important}
+ [data-console] .manager-settings-content .event-sound-card {min-width:0!important}
+ [data-console] .console-heading h2 {font-size:clamp(18px,2vw,23px)!important}
+ [data-console] .console-heading {flex-wrap:wrap}
+ [data-console] .manager-settings-content .preset-live-preview iframe {opacity:1!important}
+ [data-optic]:has(.optic-wallpaper) .tracker-hud-layout :is(strong,small,b,span) {text-shadow:0 1px 3px black,0 0 5px black!important}
+ [data-optic]:has(.optic-wallpaper) .tracker-hud-layout img {filter:drop-shadow(0 1px 3px black)!important}
+}
+

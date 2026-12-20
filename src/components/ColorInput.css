@@ -1,0 +1,8 @@
+.is-color-picking :is(.event-tier-particles, .theme-atmosphere),
+.is-color-picking :is(.event-tier-particles, .theme-atmosphere) *,
+.is-color-picking :is(.event-tier-particles, .theme-atmosphere)::before,
+.is-color-picking :is(.event-tier-particles, .theme-atmosphere)::after,
+.is-color-picking :is(.event-tier-particles, .theme-atmosphere) *::before,
+.is-color-picking :is(.event-tier-particles, .theme-atmosphere) *::after {
+  animation-play-state: paused !important;
+}

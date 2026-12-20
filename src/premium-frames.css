@@ -1,0 +1,384 @@
+/* Frames own geometry; palette tokens remain independently editable. */
+:where([data-interface-frame], .interface-preset-option) {
+  --frame-cut: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  --frame-button-cut: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  --frame-radius: 6px;
+  --frame-button-radius: 4px;
+  --frame-trim: linear-gradient(transparent, transparent);
+  --frame-fill: linear-gradient(145deg, color-mix(in srgb, var(--preset-panel) 90%, var(--preset-secondary)), var(--preset-panel));
+  --frame-edge: var(--preset-secondary);
+  --frame-shadow: inset 0 1px #ffffff14;
+  --frame-button-fill: linear-gradient(180deg, var(--preset-raised), var(--preset-panel));
+  --frame-button-shadow: inset 0 1px #ffffff20, inset 0 -2px #00000030;
+  --frame-button-border: color-mix(in srgb, var(--preset-accent) 60%, transparent);
+  --frame-pad: 14px;
+}
+[data-interface-frame="workspace"], .interface-preset-option[data-frame="workspace"] {
+  --frame-radius: 8px;
+  --frame-button-radius: 6px;
+  --frame-fill: linear-gradient(var(--preset-panel), var(--preset-panel));
+  --frame-edge: color-mix(in srgb, var(--preset-accent) 24%, var(--preset-panel));
+  --frame-shadow: inset 0 1px #ffffff08;
+  --frame-button-fill: linear-gradient(var(--preset-raised), var(--preset-raised));
+  --frame-button-border: color-mix(in srgb, var(--preset-accent) 20%, var(--preset-panel));
+  --frame-button-shadow: inset 0 1px #ffffff0a;
+  --frame-pad: 16px;
+}
+[data-interface-frame="orbit"], .interface-preset-option[data-frame="orbit"] {
+  --frame-radius: 32px 32px 8px 8px;
+  --frame-button-radius: 18px 18px 4px 4px;
+  --frame-trim: radial-gradient(ellipse at 50% -105px, transparent 0 145px, color-mix(in srgb, var(--preset-secondary) 70%, transparent) 146px 147px, transparent 148px 155px, color-mix(in srgb, var(--preset-accent) 35%, transparent) 156px 157px, transparent 158px), linear-gradient(90deg, transparent, var(--preset-secondary), transparent) center top / 52% 2px no-repeat;
+  --frame-fill: linear-gradient(180deg, color-mix(in srgb, var(--preset-secondary) 9%, var(--preset-panel)), var(--preset-panel) 45%);
+  --frame-shadow: inset 0 0 0 5px color-mix(in srgb, var(--preset-secondary) 12%, transparent), inset 0 -3px color-mix(in srgb, var(--preset-accent) 15%, transparent);
+  --frame-button-shadow: inset 0 0 0 3px color-mix(in srgb, var(--preset-secondary) 12%, transparent), inset 0 -3px var(--preset-secondary);
+  --frame-pad: 18px;
+}
+[data-interface-frame="vector"], .interface-preset-option[data-frame="vector"] {
+  --frame-cut: polygon(18px 0, calc(100% - 44px) 0, calc(100% - 32px) 10px, 100% 10px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 44px 100%, 32px calc(100% - 8px), 0 calc(100% - 8px), 0 18px);
+  --frame-button-cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --frame-radius: 0px;
+  --frame-button-radius: 0px;
+  --frame-trim: linear-gradient(var(--preset-accent), var(--preset-accent)) 24px 8px / 60px 3px no-repeat, repeating-linear-gradient(135deg, var(--preset-secondary) 0 3px, transparent 3px 7px) right 18px bottom 8px / 34px 5px no-repeat;
+  --frame-fill: repeating-linear-gradient(0deg, #ffffff03 0 1px, transparent 1px 5px), linear-gradient(120deg, color-mix(in srgb, var(--preset-accent) 8%, var(--preset-panel)), var(--preset-panel));
+  --frame-shadow: inset 3px 0 var(--preset-accent), inset -1px 0 var(--preset-secondary);
+  --frame-button-fill: linear-gradient(115deg, color-mix(in srgb, var(--preset-accent) 18%, var(--preset-panel)), var(--preset-panel) 70%);
+  --frame-button-shadow: inset 3px 0 var(--preset-accent), inset 0 -2px var(--preset-secondary);
+  --frame-pad: 20px;
+}
+[data-interface-frame="deco"], .interface-preset-option[data-frame="deco"] {
+  --frame-cut: polygon(0 18px, 9px 18px, 9px 9px, 18px 9px, 18px 0, calc(100% - 18px) 0, calc(100% - 18px) 9px, calc(100% - 9px) 9px, calc(100% - 9px) 18px, 100% 18px, 100% calc(100% - 18px), calc(100% - 9px) calc(100% - 18px), calc(100% - 9px) calc(100% - 9px), calc(100% - 18px) calc(100% - 9px), calc(100% - 18px) 100%, 18px 100%, 18px calc(100% - 9px), 9px calc(100% - 9px), 9px calc(100% - 18px), 0 calc(100% - 18px));
+  --frame-button-cut: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 5px, 100% 5px, 100% calc(100% - 5px), calc(100% - 8px) calc(100% - 5px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 5px), 0 calc(100% - 5px), 0 5px, 8px 5px);
+  --frame-radius: 0px;
+  --frame-button-radius: 0px;
+  --frame-trim: linear-gradient(var(--preset-secondary), var(--preset-secondary)) center 7px / 45% 1px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) center 11px / 30% 1px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) 7px center / 1px 55% no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right 7px center / 1px 55% no-repeat;
+  --frame-shadow: inset 0 0 0 4px var(--preset-panel), inset 0 0 0 5px color-mix(in srgb, var(--preset-secondary) 32%, transparent);
+  --frame-button-shadow: inset 0 0 0 3px var(--preset-panel), inset 0 0 0 4px var(--preset-secondary);
+  --frame-pad: 22px;
+}
+[data-interface-frame="armor"], .interface-preset-option[data-frame="armor"] {
+  --frame-cut: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  --frame-button-cut: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  --frame-radius: 0px;
+  --frame-button-radius: 0px;
+  --frame-trim: radial-gradient(circle at 13px 13px, var(--preset-secondary) 0 2px, #0009 2px 4px, transparent 4px), radial-gradient(circle at calc(100% - 13px) 13px, var(--preset-secondary) 0 2px, #0009 2px 4px, transparent 4px), radial-gradient(circle at 13px calc(100% - 13px), var(--preset-secondary) 0 2px, #0009 2px 4px, transparent 4px), radial-gradient(circle at calc(100% - 13px) calc(100% - 13px), var(--preset-secondary) 0 2px, #0009 2px 4px, transparent 4px), repeating-linear-gradient(135deg, color-mix(in srgb, var(--preset-secondary) 55%, transparent) 0 3px, transparent 3px 7px) center bottom 3px / 35% 4px no-repeat;
+  --frame-fill: linear-gradient(180deg, var(--preset-raised) 0 4px, var(--preset-panel) 5px calc(100% - 5px), color-mix(in srgb, var(--preset-panel) 70%, black) calc(100% - 4px));
+  --frame-shadow: inset 0 0 0 5px #00000030, inset 0 2px #ffffff30, inset 0 -5px #00000050;
+  --frame-button-fill: linear-gradient(180deg, color-mix(in srgb, var(--preset-raised) 75%, white), var(--preset-raised) 15%, var(--preset-panel) 85%, #00000055);
+  --frame-button-shadow: inset 0 2px #ffffff35, inset 0 -5px #00000055, inset 2px 0 #ffffff12;
+  --frame-pad: 22px;
+}
+[data-interface-frame="glass"], .interface-preset-option[data-frame="glass"] {
+  --frame-radius: 20px 5px 20px 5px;
+  --frame-button-radius: 12px 3px 12px 3px;
+  --frame-trim: linear-gradient(90deg, #ffffff60, transparent 75%) left top / 80% 1px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right 5px top 22px / 3px 38px no-repeat, linear-gradient(var(--preset-accent), var(--preset-accent)) left 5px bottom 22px / 3px 38px no-repeat;
+  --frame-fill: linear-gradient(135deg, color-mix(in srgb, var(--preset-accent) 14%, var(--preset-panel)), color-mix(in srgb, var(--preset-panel) 94%, transparent) 55%);
+  --frame-edge: color-mix(in srgb, var(--preset-accent) 44%, white);
+  --frame-shadow: inset 0 0 0 4px #ffffff06, inset 0 1px #ffffff44, inset -1px 0 #ffffff18;
+  --frame-button-fill: linear-gradient(145deg, #ffffff20, transparent 45%), var(--preset-raised);
+  --frame-button-shadow: inset 0 1px #ffffff55, inset 0 -1px var(--preset-secondary), inset 3px 0 #ffffff0a;
+  --frame-pad: 18px;
+}
+[data-interface-frame="rail"], .interface-preset-option[data-frame="rail"] {
+  --frame-radius: 2px;
+  --frame-button-radius: 0px;
+  --frame-trim: repeating-linear-gradient(0deg, var(--preset-secondary) 0 1px, transparent 1px 10px) 6px center / 4px calc(100% - 26px) no-repeat, linear-gradient(var(--preset-accent), var(--preset-accent)) left center / 3px 72% no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right top / 36px 3px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right bottom / 36px 3px no-repeat;
+  --frame-shadow: inset 12px 0 color-mix(in srgb, var(--preset-accent) 9%, transparent), inset -1px 0 #ffffff14;
+  --frame-button-fill: linear-gradient(90deg, color-mix(in srgb, var(--preset-accent) 18%, var(--preset-panel)) 0 5px, var(--preset-panel) 5px);
+  --frame-button-shadow: inset 4px 0 var(--preset-accent), inset -2px 0 var(--preset-secondary);
+  --frame-pad: 18px;
+}
+[data-interface-frame="ribbon"], .interface-preset-option[data-frame="ribbon"] {
+  --frame-cut: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  --frame-button-cut: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  --frame-radius: 0px;
+  --frame-button-radius: 0px;
+  --frame-trim: linear-gradient(90deg, var(--preset-secondary), var(--preset-accent)) left 10px top 8px / 62px 5px no-repeat, linear-gradient(135deg, var(--preset-secondary) 50%, transparent 50%) left 10px top 13px / 8px 8px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right 8px bottom 8px / 40% 2px no-repeat;
+  --frame-shadow: inset 0 0 0 5px var(--preset-panel), inset 0 0 0 6px color-mix(in srgb, var(--preset-secondary) 40%, transparent);
+  --frame-button-fill: linear-gradient(100deg, color-mix(in srgb, var(--preset-secondary) 20%, var(--preset-panel)), var(--preset-panel));
+  --frame-button-shadow: inset 0 -3px var(--preset-secondary), inset 0 1px #ffffff28;
+  --frame-pad: 22px;
+}
+[data-interface-frame="hex"], .interface-preset-option[data-frame="hex"] {
+  --frame-cut: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px);
+  --frame-button-cut: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+  --frame-radius: 0px;
+  --frame-button-radius: 0px;
+  --frame-trim: repeating-linear-gradient(60deg, transparent 0 7px, var(--preset-secondary) 7px 8px, transparent 8px 15px) right 25px top 6px / 48px 6px no-repeat, repeating-linear-gradient(-60deg, transparent 0 7px, var(--preset-secondary) 7px 8px, transparent 8px 15px) right 25px top 6px / 48px 6px no-repeat;
+  --frame-fill: linear-gradient(160deg, color-mix(in srgb, var(--preset-secondary) 8%, var(--preset-panel)), var(--preset-panel) 65%);
+  --frame-shadow: inset 0 0 0 4px #00000022, inset 0 0 0 5px color-mix(in srgb, var(--preset-accent) 22%, transparent);
+  --frame-button-fill: linear-gradient(90deg, color-mix(in srgb, var(--preset-secondary) 18%, var(--preset-panel)), var(--preset-raised) 50%, var(--preset-panel));
+  --frame-button-shadow: inset 0 2px var(--preset-accent), inset 0 -2px var(--preset-secondary);
+  --frame-pad: 22px;
+}
+[data-interface-frame="arch"], .interface-preset-option[data-frame="arch"] {
+  --frame-radius: 36px 6px 36px 6px;
+  --frame-button-radius: 22px 2px 22px 2px;
+  --frame-trim: linear-gradient(var(--preset-secondary), var(--preset-secondary)) left 8px center / 1px calc(100% - 60px) no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right 8px center / 1px calc(100% - 60px) no-repeat, linear-gradient(90deg, transparent, var(--preset-accent), transparent) center bottom 7px / 70% 1px no-repeat;
+  --frame-fill: linear-gradient(115deg, color-mix(in srgb, var(--preset-secondary) 10%, var(--preset-panel)), var(--preset-panel) 55%);
+  --frame-shadow: inset 0 0 0 4px #ffffff05, inset 1px 0 var(--preset-secondary), inset 0 -1px var(--preset-secondary);
+  --frame-button-shadow: inset 0 0 0 3px var(--preset-panel), inset 0 0 0 4px color-mix(in srgb, var(--preset-secondary) 50%, transparent);
+  --frame-pad: 22px;
+}
+[data-interface-frame="blueprint"], .interface-preset-option[data-frame="blueprint"] {
+  --frame-radius: 0px;
+  --frame-button-radius: 0px;
+  --frame-edge: color-mix(in srgb, var(--preset-secondary) 35%, transparent);
+  --frame-trim: linear-gradient(var(--preset-secondary), var(--preset-secondary)) left top / 22px 2px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) left top / 2px 22px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right bottom / 22px 2px no-repeat, linear-gradient(var(--preset-secondary), var(--preset-secondary)) right bottom / 2px 22px no-repeat;
+  --frame-fill: linear-gradient(color-mix(in srgb, var(--preset-accent) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(90deg, color-mix(in srgb, var(--preset-accent) 6%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, var(--preset-panel);
+  --frame-shadow: inset 0 0 0 5px var(--preset-panel), inset 0 0 0 6px color-mix(in srgb, var(--preset-secondary) 18%, transparent);
+  --frame-button-fill: linear-gradient(90deg, transparent 0 calc(100% - 5px), color-mix(in srgb, var(--preset-secondary) 20%, transparent) calc(100% - 5px)), var(--preset-panel);
+  --frame-button-shadow: inset 0 0 0 2px var(--preset-panel), inset 0 0 0 3px color-mix(in srgb, var(--preset-accent) 40%, transparent);
+  --frame-pad: 18px;
+}
+[data-interface-frame="aureate"] {
+  --frame-edge: var(--preset-secondary);
+  --frame-trim: linear-gradient(90deg,transparent,var(--preset-secondary),transparent) center 5px / 65% 1px no-repeat;
+  --frame-fill: linear-gradient(155deg,var(--preset-panel),var(--preset-raised));
+  --frame-shadow: inset 0 0 0 3px var(--preset-panel),inset 0 0 0 4px color-mix(in srgb,var(--preset-secondary) 28%,transparent);
+  --frame-button-shadow: inset 0 1px #ffffff,inset 0 -2px color-mix(in srgb,var(--preset-accent) 35%,transparent);
+}
+[data-interface-frame="obsidian-gilt"] {
+  --frame-edge: var(--preset-accent);
+  --frame-trim: linear-gradient(90deg,var(--preset-accent),transparent) left top / 25% 2px no-repeat,linear-gradient(270deg,var(--preset-secondary),transparent) right bottom / 25% 2px no-repeat;
+  --frame-fill: linear-gradient(150deg,var(--preset-raised),var(--preset-panel) 45%);
+  --frame-shadow: inset 0 0 0 3px var(--preset-panel),inset 0 0 0 4px color-mix(in srgb,var(--preset-secondary) 30%,transparent);
+  --frame-button-shadow: inset 0 1px color-mix(in srgb,var(--preset-accent) 45%,transparent),inset 0 -2px #0008;
+}
+[data-interface-frame="jade-inlay"] {
+  --frame-edge: color-mix(in srgb,var(--preset-accent) 65%,var(--preset-panel));
+  --frame-trim: linear-gradient(var(--preset-secondary),var(--preset-secondary)) left 5px top 14px / 1px 24px no-repeat,linear-gradient(var(--preset-accent),var(--preset-accent)) right 5px bottom 14px / 1px 24px no-repeat;
+  --frame-fill: linear-gradient(120deg,var(--preset-raised),var(--preset-panel) 60%);
+  --frame-shadow: inset 0 1px #ffffff16,inset 0 0 0 3px color-mix(in srgb,var(--preset-secondary) 6%,transparent);
+  --frame-button-shadow: inset 0 -2px color-mix(in srgb,var(--preset-accent) 45%,transparent),inset 0 1px #fff2;
+}
+[data-interface-frame="glacier-rail"] {
+  --frame-edge: var(--preset-secondary);
+  --frame-trim: linear-gradient(var(--preset-accent),var(--preset-accent)) left top / 40px 2px no-repeat,linear-gradient(var(--preset-secondary),var(--preset-secondary)) right bottom / 40px 2px no-repeat;
+  --frame-fill: linear-gradient(180deg,var(--preset-panel),var(--preset-raised));
+  --frame-shadow: inset 0 1px #fff,inset 0 0 0 4px #ffffff30;
+  --frame-button-shadow: inset 0 1px #fff,inset 0 -2px color-mix(in srgb,var(--preset-accent) 30%,transparent);
+}
+[data-interface-frame="ruby-chrome"] {
+  --frame-edge: var(--preset-secondary);
+  --frame-trim: linear-gradient(90deg,transparent,var(--preset-accent),transparent) center top / 48% 2px no-repeat,linear-gradient(90deg,transparent,var(--preset-secondary),transparent) center bottom / 75% 1px no-repeat;
+  --frame-fill: linear-gradient(145deg,var(--preset-raised),var(--preset-panel) 55%);
+  --frame-shadow: inset 0 1px #ffffff20,inset 0 0 0 4px color-mix(in srgb,var(--preset-secondary) 8%,transparent);
+  --frame-button-shadow: inset 0 1px var(--preset-secondary),inset 0 -2px color-mix(in srgb,var(--preset-accent) 55%,transparent);
+}
+/* Negative decorative layers leave content, menus, and focus rings unclipped. */
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.app-header, .roaming-panel, .world-event-header-panel, .altering-cave-card, .filter-shell, .detail-panel, .main-settings-dialog, .info-hub-resource, .tool-card, .team-card, .item-card, .world-event-card, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: var(--frame-radius);
+  background: transparent !important;
+  box-shadow: none;
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.app-header, .roaming-panel, .world-event-header-panel, .altering-cave-card, .filter-shell, .detail-panel, .main-settings-dialog, .info-hub-resource, .tool-card, .team-card, .item-card, .world-event-card, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel)::before,
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.app-header, .roaming-panel, .world-event-header-panel, .altering-cave-card, .filter-shell, .detail-panel, .main-settings-dialog, .info-hub-resource, .tool-card, .team-card, .item-card, .world-event-card, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: var(--frame-cut);
+  pointer-events: none;
+  opacity: 1;
+  transform: none;
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.app-header, .roaming-panel, .world-event-header-panel, .altering-cave-card, .filter-shell, .detail-panel, .main-settings-dialog, .info-hub-resource, .tool-card, .team-card, .item-card, .world-event-card, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel)::before {
+  z-index: -2;
+  background: var(--frame-edge);
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.app-header, .roaming-panel, .world-event-header-panel, .altering-cave-card, .filter-shell, .detail-panel, .main-settings-dialog, .info-hub-resource, .tool-card, .team-card, .item-card, .world-event-card, .supply-tile, .overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel)::after {
+  z-index: -1;
+  inset: 1px;
+  background: var(--frame-trim), var(--frame-fill);
+  box-shadow: var(--frame-shadow);
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.page-tabs a, .app-overlay-shortcut, .icon-text-button, .source-link, .filter-favorite-button, .detail-panel button, .filter-shell button, .tools-page button, .settings-workspace button, .info-hub button, .supply-controls button, .supply-titlebar button, .supply-summary button, .overlay-roamer-reset):not(.interface-preset-option) {
+  border: 1px solid var(--frame-button-border);
+  border-radius: var(--frame-button-radius);
+  position: relative;
+  isolation: isolate;
+  clip-path: none;
+  color: var(--text);
+  background: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+  min-width: 0;
+  white-space: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.page-tabs a, .app-overlay-shortcut, .icon-text-button, .source-link, .filter-favorite-button, .detail-panel button, .filter-shell button, .tools-page button, .settings-workspace button, .info-hub button, .supply-controls button, .supply-titlebar button, .supply-summary button, .overlay-roamer-reset):not(.interface-preset-option)::before,
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.page-tabs a, .app-overlay-shortcut, .icon-text-button, .source-link, .filter-favorite-button, .detail-panel button, .filter-shell button, .tools-page button, .settings-workspace button, .info-hub button, .supply-controls button, .supply-titlebar button, .supply-summary button, .overlay-roamer-reset):not(.interface-preset-option)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  clip-path: var(--safe-button-cut, var(--frame-button-cut)); background: var(--frame-button-border); z-index: -2;
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.page-tabs a, .app-overlay-shortcut, .icon-text-button, .source-link, .filter-favorite-button, .detail-panel button, .filter-shell button, .tools-page button, .settings-workspace button, .info-hub button, .supply-controls button, .supply-titlebar button, .supply-summary button, .overlay-roamer-reset):not(.interface-preset-option)::after {
+  inset: 1px; background: var(--safe-button-fill, var(--frame-button-fill)); box-shadow: var(--frame-button-shadow); z-index: -1;
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.supply-titlebar button, .main-settings-dialog-toolbar button, .interface-colors header button, .info-hub-resource footer button) { clip-path: none; border-radius: 5px; }
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.page-tabs a, .settings-workspace button, .supply-controls button, .info-hub button):is(.is-active, [aria-pressed="true"], [aria-current="page"]):not(.interface-preset-option) {
+  color: var(--preset-on-accent);
+  background: var(--preset-accent);
+  --safe-button-fill: var(--preset-accent);
+  box-shadow: inset 0 -3px var(--preset-secondary);
+}
+:is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(button, a):focus-visible { outline-offset: -4px; }
+.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) {
+  border-radius: var(--frame-radius);
+  border: 2px solid var(--frame-edge);
+  box-shadow: var(--frame-shadow);
+  background: var(--frame-fill);
+}
+.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .supply-titlebar { background: var(--frame-trim), var(--frame-fill); }
+.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not(.is-manager-window):not([data-interface-frame="flat"]) .overlay-hud-dashboard :is(.overlay-events-panel, .overlay-cave-panel, .overlay-roamers-panel, .overlay-item-panel) { background: transparent !important; }
+.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .supply-titlebar button { clip-path: none; box-shadow: inset 0 1px #ffffff20; }
+.supply-shell[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.overlay-events-heading, .overlay-cave-heading, .overlay-roamers-heading) { min-width: 0; flex-wrap: wrap; }
+body[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .pokemon-row { border-radius: var(--frame-button-radius); border-left: 3px solid color-mix(in srgb, var(--preset-secondary) 55%, transparent); }
+body[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .pokemon-row.is-selected { border-left-color: var(--preset-accent); background: color-mix(in srgb, var(--preset-accent) 12%, var(--preset-panel)); }
+body[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .detail-heading h2 { text-shadow: none; }
+body[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"])::before { background: none; box-shadow: none; border: 0; }
+/* Repeated content cards use the same frame recipe without changing their grids. */
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.pokemon-row, .sprite-card, .sprite-showcase-card, .move-card, .type-chart-card, .evolution-link, .team-member-card, .world-slot-card, .world-pheno-card, .info-card, .breed-parent-row, .breed-step) {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border: 1px solid transparent;
+  border-radius: var(--frame-radius);
+  box-shadow: none;
+}
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.pokemon-row, .sprite-card, .sprite-showcase-card, .move-card, .type-chart-card, .evolution-link, .team-member-card, .world-slot-card, .world-pheno-card, .info-card, .breed-parent-row, .breed-step)::before,
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.pokemon-row, .sprite-card, .sprite-showcase-card, .move-card, .type-chart-card, .evolution-link, .team-member-card, .world-slot-card, .world-pheno-card, .info-card, .breed-parent-row, .breed-step)::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: var(--frame-cut);
+  pointer-events: none;
+  opacity: 1;
+  transform: none;
+  animation: none;
+  background: var(--frame-edge);
+  z-index: -2;
+}
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) :is(.pokemon-row, .sprite-card, .sprite-showcase-card, .move-card, .type-chart-card, .evolution-link, .team-member-card, .world-slot-card, .world-pheno-card, .info-card, .breed-parent-row, .breed-step)::after {
+  inset: 1px;
+  background: var(--frame-fill);
+  box-shadow: var(--frame-shadow);
+  z-index: -1;
+}
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .pokemon-row:is(:hover, .is-selected)::before { background: var(--preset-accent); }
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .pokemon-row.is-selected::after {
+  background: linear-gradient(color-mix(in srgb, var(--preset-accent) 12%, transparent), color-mix(in srgb, var(--preset-accent) 12%, transparent)), var(--frame-fill);
+  box-shadow: inset 0 0 0 1px var(--preset-accent);
+}
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .pokemon-row .mini-sprite {
+  border-radius: var(--frame-button-radius);
+  border-color: var(--frame-button-border);
+  box-shadow: none;
+}
+/* Nyx shares the browser's restrained chrome without changing app workflows. */
+/* Compact HUD controls cannot safely use full-size clipped button silhouettes. */
+.supply-shell.supply-shell[data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] :is(.titlebar-actions, .supply-summary, .supply-tile-actions, .tracker-row-actions, .tracker-order-actions, .overlay-panel-order-list, .overlay-events-heading, .overlay-cave-heading, .overlay-roamers-heading) button,
+.supply-shell.supply-shell[data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] button:has(> svg:only-child),
+.supply-shell.supply-shell[data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] :is(.sprite-mode-toggle, .titlebar-sprite-toggle) button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  clip-path: none;
+  border-radius: 5px;
+  padding: 4px;
+  box-sizing: border-box;
+  line-height: 1;
+  --safe-button-cut: inset(0 round 5px);
+}
+.supply-shell.supply-shell :is(.titlebar-actions, .supply-tile-actions, .tracker-row-actions, .tracker-order-actions, .overlay-panel-order-list) button > svg {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+.supply-shell.supply-shell .titlebar-alpha-button img { width: min(24px, calc(var(--hud-button) - 8px)); height: min(24px, calc(var(--hud-button) - 8px)); }
+.supply-shell.supply-shell .titlebar-actions { flex-wrap: wrap; }
+.supply-shell.supply-shell .titlebar-actions button { width: max(26px, var(--hud-button)); height: max(26px, var(--hud-button)); min-height: 26px; }
+.supply-shell.supply-shell :is(.supply-toolbar, .overlay-profile-actions, .appearance-action-stack) { flex-wrap: wrap; }
+.supply-shell.supply-shell .supply-controls button > svg { flex-shrink: 0; }
+.supply-shell.supply-shell[data-interface-preset][data-interface-preset][data-interface-preset][data-interface-preset] .settings-history-actions button { clip-path: none; padding: 6px 10px; }
+:is(body, .supply-shell)[data-interface-frame="workspace"][data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame] :is(.page-tabs a, .app-overlay-shortcut, .settings-workspace button, .supply-controls button, .info-hub button):not(.interface-preset-option) {
+  font-weight: 560;
+  text-shadow: none;
+  box-shadow: none;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+:is(body, .supply-shell)[data-interface-frame="workspace"][data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame] :is(.page-tabs a, .settings-workspace button, .supply-controls button, .info-hub button):is(.is-active, [aria-pressed="true"], [aria-current="page"]):not(.interface-preset-option) {
+  background: var(--preset-raised);
+  --safe-button-fill: var(--preset-raised);
+  color: var(--preset-text);
+  border-color: color-mix(in srgb, var(--preset-accent) 55%, var(--preset-panel));
+  box-shadow: inset 0 -2px var(--preset-accent);
+}
+:is(body, .supply-shell)[data-interface-frame="workspace"][data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame] :is(.page-tabs a, .app-overlay-shortcut, .settings-workspace button, .supply-controls button, .info-hub button):not(.interface-preset-option):hover {
+  background: color-mix(in srgb, var(--preset-raised) 88%, var(--preset-accent));
+  color: var(--preset-text);
+  border-color: var(--preset-accent);
+}
+body[data-interface-frame="workspace"][data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame] .page-tabs {
+  gap: 4px;
+  border-bottom: 1px solid var(--frame-edge);
+}
+body[data-interface-frame="workspace"][data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame] .page-tabs a { border-radius: 6px 6px 0 0; }
+:is(body, .supply-shell)[data-interface-frame="workspace"] :is(.detail-heading h2, .world-event-title, .roaming-title, .altering-cave-card strong, .overlay-events-heading, .overlay-cave-heading, .overlay-roamers-heading) { text-shadow: none; font-weight: 600; }
+body[data-interface-frame="workspace"] .brand-center-stack img { filter: none; }
+.interface-preset-option[data-frame="workspace"] .preset-mini-nav { border-bottom: 1px solid var(--frame-edge); padding-bottom: 6px; }
+.interface-preset-option[data-frame="workspace"] .preset-mini-panel { border-left: 28px solid var(--preset-raised); padding-left: 8px; }
+/* Previews use the same geometry recipes as the live panels and controls. */
+.interface-preset-picker { grid-column: 1 / -1; min-width: 0; width: 100%; }
+.interface-preset-picker h4, .interface-colors h4 { margin: 14px 0 10px; font-size: 13px; color: var(--text); }
+.interface-preset-library { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.interface-preset-library label { display: grid; min-width: 0; gap: 6px; font-size: 12px; color: var(--muted); }
+.interface-preset-library select { width: 100%; min-width: 0; min-height: 36px; }
+.interface-preset-picker .interface-preset-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.interface-preset-picker button.interface-preset-option { display: flex; flex-direction: column; position: relative; min-width: 0; width: 100%; min-height: 224px; height: auto; padding: 12px; gap: 12px; border: 1px solid #ffffff22; border-radius: 6px; background: var(--preset-bg); color: var(--preset-text); text-align: left; white-space: normal; overflow: visible; cursor: pointer; }
+.interface-preset-picker button.interface-preset-option:is(:hover, [aria-pressed="true"]) { border-color: var(--preset-accent); outline: 1px solid var(--preset-accent); outline-offset: 0; }
+.interface-preset-picker .interface-preset-preview { display: grid; position: relative; isolation: isolate; flex: 0 0 122px; min-height: 122px; height: 122px; padding: 24px 16px 16px; border: 0; border-radius: var(--frame-radius); background: transparent; box-shadow: none; }
+.interface-preset-picker .interface-preset-preview::before, .interface-preset-picker .interface-preset-preview::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; clip-path: var(--frame-cut); background: var(--frame-edge); }
+.interface-preset-picker .interface-preset-preview::after { inset: 1px; z-index: -1; background: var(--frame-trim), var(--frame-fill); box-shadow: var(--frame-shadow); }
+.interface-preset-picker .preset-mini-nav { align-items: center; gap: 6px; }
+.interface-preset-picker .preset-mini-nav i { width: 30px; height: 15px; border-radius: var(--frame-button-radius); clip-path: var(--frame-button-cut); background: var(--frame-button-fill); border: 1px solid var(--preset-accent); box-shadow: var(--frame-button-shadow); opacity: 1; }
+.interface-preset-picker .preset-mini-nav i:first-child { background: var(--preset-accent); }
+.interface-preset-picker .preset-mini-panel b { width: 48px; height: 32px; border-radius: var(--frame-button-radius); clip-path: var(--frame-button-cut); background: var(--frame-button-fill); box-shadow: var(--frame-button-shadow); }
+.interface-preset-picker .interface-preset-caption { padding-right: 18px; gap: 6px; }
+.interface-preset-picker .interface-preset-caption strong { font-size: 13px; line-height: 1.5; }
+.interface-preset-picker .interface-preset-caption small { font-size: 11px; line-height: 1.6; }
+.interface-preset-picker :is(strong, small) { min-width: 0; overflow-wrap: anywhere; letter-spacing: 0; }
+.interface-colors { grid-column: 1 / -1; width: 100%; min-width: 0; padding-top: 12px; border-top: 1px solid var(--line); margin-top: 16px; }
+.interface-colors > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.interface-colors > header h4 { margin: 0; }
+.interface-colors > header button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; }
+.interface-colors > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.interface-colors label { display: grid; gap: 7px; font-size: 12px; color: var(--muted); min-width: 0; }
+.interface-color-field { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; min-width: 0; }
+.interface-color-field input[type="color"] { flex: 0 0 38px; width: 38px; min-width: 38px; height: 32px; padding: 2px; cursor: pointer; }
+.interface-color-field code { font-size: 11px; color: var(--text); overflow-wrap: anywhere; }
+body[data-interface-preset][data-interface-preset] :is(.roaming-reset small, .roaming-cycle-preview strong, .roaming-card strong) { white-space: normal; overflow-wrap: anywhere; overflow: visible; text-overflow: clip; }
+body[data-interface-preset][data-interface-preset] .roaming-reset { flex-wrap: wrap; }
+body[data-interface-preset][data-interface-preset] .detail-heading { flex-wrap: wrap; gap: 12px; }
+body[data-interface-preset][data-interface-preset] .detail-heading > div:first-child { flex: 1 1 220px; }
+body[data-interface-preset][data-interface-preset] .detail-heading h2 { font-size: calc(28px * var(--app-text-scale, 1)); line-height: 1.2; }
+body[data-interface-preset][data-interface-preset] .detail-action-stack { max-width: 100%; }
+body[data-interface-frame][data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) .main-settings-dialog { position: fixed; }
+@media (max-width: 640px) {
+  .supply-shell[data-interface-preset][data-interface-preset] .appearance-subtabs { position: static; }
+  body[data-interface-preset][data-interface-preset] .display-settings-menu label { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .interface-preset-picker .interface-preset-library { grid-template-columns: minmax(0, 1fr); }
+  .interface-preset-picker .interface-preset-grid { grid-template-columns: minmax(0, 1fr); }
+  .interface-colors > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(body, .supply-shell)[data-interface-frame][data-interface-frame][data-interface-frame]:not([data-interface-frame="flat"]) { --frame-pad: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-interface-frame] * { scroll-behavior: auto; }
+}

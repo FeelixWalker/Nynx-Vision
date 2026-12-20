@@ -1,0 +1,33 @@
+/* Manager navigation and settings scroll independently; HUD geometry is untouched. */
+.supply-shell.is-manager-window.is-manager-window {
+  display: grid; grid-template-rows: 44px minmax(0, 1fr); width: 100%; height: 100dvh;
+  overflow: hidden; transform: none; clip-path: none; border-radius: 0; padding: 0;
+}
+.supply-shell.is-manager-window .supply-titlebar { position: static; min-height: 0; height: 44px; border-radius: 0; }
+.supply-shell.is-manager-window.is-manager-window .supply-controls.is-manager-controls {
+  display: grid; grid-template-columns: 184px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  min-height: 0; max-height: none; height: 100%; gap: 0; padding: 0; overflow: hidden;
+}
+.supply-shell.is-manager-window.is-manager-window .manager-sticky-nav {
+  position: static; grid-column: 1; grid-row: 1; width: auto; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; gap: 10px; padding: 14px 10px; overflow-y: auto;
+  border: 0; border-right: 1px solid var(--line); border-radius: 0; background: var(--preset-panel, var(--panel));
+}
+.supply-shell.is-manager-window .manager-sticky-nav h2 { margin: 0; font-size: 15px; }
+.supply-shell.is-manager-window .manager-sticky-nav .panel-tabs { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 6px; }
+.supply-shell.is-manager-window .manager-sticky-nav .panel-tabs button { width: 100%; min-width: 0; min-height: 38px; padding: 8px; white-space: normal; overflow-wrap: anywhere; clip-path: none; border-radius: 5px; text-align: left; }
+.supply-shell.is-manager-window .manager-settings-content { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; padding: 14px; overflow: auto; scrollbar-gutter: stable; }
+.supply-shell.is-manager-window .manager-settings-content > .overlay-panel { min-width: 0; width: 100%; max-height: none; overflow: visible; margin: 0; }
+.supply-shell.is-manager-window .appearance-subtabs { position: sticky; top: -14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; border-radius: 5px; background: var(--preset-panel, var(--panel)); }
+.supply-shell.is-manager-window .appearance-subtabs button { display: flex; align-items: center; justify-content: center; height: 38px; min-width: 0; padding: 5px 8px; white-space: normal; overflow-wrap: anywhere; clip-path: none; border-radius: 5px; }
+.supply-shell.is-manager-window .manager-settings-content :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+.supply-shell.is-manager-window .manager-settings-content .interface-preset-grid { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.supply-shell.is-manager-window .manager-sticky-nav .panel-tabs button, .supply-shell.is-manager-window .appearance-subtabs button { clip-path: none !important; border-radius: 5px !important; }
+.supply-shell.is-manager-window .manager-settings-content > .overlay-panel { clip-path: none !important; }
+.supply-shell.is-manager-window .tracker-row { grid-template-columns: 32px minmax(0, 1fr) 54px auto; grid-template-areas: "order name icon actions" "order image image actions" "order category category actions" "order mode start actions" "order count hotkeys actions"; }
+@media (max-width: 600px) {
+  .supply-shell.is-manager-window.is-manager-window .supply-controls.is-manager-controls { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .supply-shell.is-manager-window.is-manager-window .manager-sticky-nav { grid-row: 1; flex-direction: row; flex-wrap: wrap; max-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .supply-shell.is-manager-window .manager-sticky-nav .panel-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .supply-shell.is-manager-window .manager-settings-content { grid-column: 1; grid-row: 2; }
+}

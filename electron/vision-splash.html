@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>Starting NYNX Vision</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#08080d;min-height:100vh;display:grid;place-items:center;padding:24px}#optic{width:min(850px,100%);--pink:#ff176d;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 43%,#25101e,#0b0a10 55%,#050508);color:#eee;font-family:Arial,sans-serif;min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:65px 10px 75px}
+#optic .grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ff448808 1px,transparent 1px),linear-gradient(90deg,#ff448808 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse,black,transparent 85%)}
+#optic .top,#optic .bottom{position:absolute;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;font:9px monospace;letter-spacing:1.5px;color:#8d7d8c;padding:12px 0}
+#optic .top{top:8px;border-bottom:1px solid #ffffff12}#optic .bottom{bottom:8px;border-top:1px solid #ffffff12}
+#optic .light{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a34970;box-shadow:0 0 9px #ff176d;margin-right:7px}
+#optic .eyeButton{width:min(620px,100%);border:0;background:none;cursor:pointer;padding:0;position:relative;transition:transform .3s,filter .4s;outline-offset:5px;border-radius:18px}
+#optic .eyeButton:hover{transform:scale(1.025);filter:brightness(1.25) drop-shadow(0 0 15px #ff176d44)}#optic .eyeButton:active{transform:scale(.97)}#optic svg{width:100%;display:block;overflow:visible}
+#optic .rotor,#optic .counter,#optic .blades,#optic .scanner{transform-origin:350px 200px}#optic .rotor{animation:optSpin 27s linear infinite}#optic .counter{animation:optSpin 17s linear infinite reverse}#optic .blades{animation:optSpin 60s linear infinite}#optic .flow{stroke-dasharray:15 180;animation:optFlow 3.5s linear infinite;opacity:.6}#optic .pulse{animation:optPulse 3s ease-in-out infinite}#optic .scanner{opacity:0}#optic .pupil{transform-origin:350px 200px;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#optic .name{font-size:25px;letter-spacing:7px;font-weight:800;margin-top:8px;text-indent:7px}#optic .name span{font-weight:300;color:#ff5794}#optic .state{font:10px monospace;letter-spacing:3px;color:#a58b9c;margin-top:10px}#optic .meter{width:190px;height:3px;background:#28212b;margin-top:17px;overflow:hidden}#optic .meter i{display:block;width:12%;height:100%;background:linear-gradient(90deg,#731137,#ff8eb7);box-shadow:0 0 10px #ff176d;transition:width 1.3s}#optic .hint{font:9px monospace;letter-spacing:2px;color:#d684a5;margin-top:13px}
+#optic.online{background:radial-gradient(ellipse at 50% 43%,#4b0929,#140910 55%,#050508)}#optic.online .rotor{animation-duration:5s}#optic.online .counter{animation-duration:8s}#optic.online .blades{animation-duration:12s}#optic.online .flow{animation-duration:.8s;opacity:1}#optic.online .scanner{opacity:1;animation:optSpin 2.7s linear infinite}#optic.online .pupil{transform:scale(1.08)}#optic.online .meter i{width:100%}#optic.online .light{background:#ffc0d8;box-shadow:0 0 15px #ff176d}#optic.online .state{color:#ffa5c6}#optic.online .eyeButton{filter:drop-shadow(0 0 15px #ff176d44)}
+@keyframes optSpin{to{transform:rotate(360deg)}}@keyframes optFlow{to{stroke-dashoffset:-195}}@keyframes optPulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){#optic *{animation:none!important;transition:none!important}}
+
+body{min-height:100vh;padding:12px;background:transparent}
+#optic.online{width:100%;height:calc(100vh - 24px);min-height:0;padding:12px 20px 24px;border:1px solid #ff659e42;background:radial-gradient(ellipse at 50% 43%,#421028e8,#160b18ec 61%,#08060de4);box-shadow:inset 0 1px #ffffff13}
+#optic .eyeButton{width:min(450px,92%);cursor:default}
+#optic .name{margin:0;font-size:20px}
+#optic .state{margin-top:6px}
+#optic .meter{margin-top:12px}
+#optic.online .meter i{animation:vision-loading 1.9s ease-out both}
+@keyframes vision-loading{from{width:10%}to{width:100%}}
+</style>
+<body><main id="optic" class="online"><div class="grid"></div>
+<div class="eyeButton" aria-hidden="true"><svg viewBox="0 0 700 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="optSteel" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#101019"/><stop offset=".24" stop-color="#66616e"/><stop offset=".38" stop-color="#22202b"/><stop offset=".58" stop-color="#08080e"/><stop offset=".82" stop-color="#3f3542"/><stop offset="1" stop-color="#15111a"/></linearGradient>
+<linearGradient id="optEdge"><stop stop-color="#79143c"/><stop offset=".25" stop-color="#ff176d"/><stop offset=".5" stop-color="#ffbdde"/><stop offset=".75" stop-color="#ff176d"/><stop offset="1" stop-color="#79143c"/></linearGradient>
+<linearGradient id="optN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0ed"/><stop offset=".23" stop-color="#ff478c"/><stop offset=".42" stop-color="#a30e4c"/><stop offset=".5" stop-color="#270b20"/><stop offset=".76" stop-color="#ff176d"/><stop offset="1" stop-color="#ffbbd5"/></linearGradient>
+<radialGradient id="optSclera"><stop stop-color="#49112b"/><stop offset=".45" stop-color="#1c0b19"/><stop offset="1" stop-color="#08090e"/></radialGradient><radialGradient id="optLens"><stop stop-color="#08070d"/><stop offset=".65" stop-color="#180b19"/><stop offset="1" stop-color="#610e33"/></radialGradient>
+<filter id="optGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="optClip"><path d="M19 200C118 110 210 52 350 52S582 110 681 200C582 290 490 348 350 348S118 290 19 200Z"/></clipPath><pattern id="optMesh" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#fa6499" opacity=".22"/></pattern></defs>
+<path d="M9 200C125 86 225 33 350 33S575 86 691 200C575 314 475 367 350 367S125 314 9 200Z" fill="#09080e" stroke="#3c2335" stroke-width="1.4"/><path d="M19 200C118 110 210 52 350 52S582 110 681 200C582 290 490 348 350 348S118 290 19 200Z" fill="url(#optSclera)" stroke="url(#optEdge)" stroke-width="2"/>
+<g clip-path="url(#optClip)"><rect width="700" height="400" fill="url(#optMesh)"/><g id="optVeins"></g><circle cx="350" cy="200" r="146" fill="url(#optLens)" stroke="#ab2c60" stroke-width="2"/>
+<g class="rotor" fill="none"><circle cx="350" cy="200" r="141" stroke="#ff2677" stroke-width="3" stroke-dasharray="35 14 7 14" opacity=".8"/><circle cx="350" cy="200" r="133" stroke="#ff96bd" stroke-width="2.5" stroke-dasharray="1 6"/><circle cx="350" cy="200" r="127" stroke="#9a3e68" stroke-width="1"/></g><g class="blades" id="optBlades"></g><g class="counter"><circle cx="350" cy="200" r="104" fill="none" stroke="#ff448b" stroke-width="5" stroke-dasharray="46 10 8 10"/><circle cx="350" cy="200" r="96" fill="none" stroke="#ffbdd8" stroke-width="1.7" stroke-dasharray="1 5"/></g>
+<g class="scanner" fill="none"><path d="M350 60A140 140 0 0 1 490 200" stroke="#ff94bd" stroke-width="3" filter="url(#optGlow)"/><path d="M350 60V115" stroke="#ffdbeb" stroke-width="2" filter="url(#optGlow)"/></g>
+<g class="pupil"><circle cx="350" cy="200" r="86" fill="#07060b" stroke="#ff337e" stroke-width="1.5" filter="url(#optGlow)"/><circle cx="350" cy="200" r="80" fill="none" stroke="#4e1934" stroke-width=".8"/><path d="M286 132L313 151L382 213V163L415 132L402 173V269L374 247L316 193V238L284 268L298 229V162Z" fill="url(#optN)" stroke="#ffc1db" stroke-width="1.2" filter="url(#optGlow)"/><path d="M298 162L310 173L391 248L382 213L313 151L286 132Z M382 163L393 173V244L402 269V173L415 132Z M298 229L310 234L316 238L284 268Z" fill="#ffb8d5" opacity=".4"/><path d="M310 173V234M393 173V244" fill="none" stroke="#ffe9f1" stroke-width="1"/></g></g>
+<!-- Sculpted eyelids -->
+<g id="optLid"><path d="M9 200C121 83 224 31 350 33S579 83 691 200C579 119 469 65 350 65S121 119 9 200Z" fill="url(#optSteel)" stroke="#aa5479" stroke-width="1.2"/><path d="M9 200C121 317 224 369 350 367S579 317 691 200C579 281 469 335 350 335S121 281 9 200Z" fill="url(#optSteel)" stroke="#aa5479" stroke-width="1.2"/><path d="M9 200C121 119 231 65 350 65S579 119 691 200M9 200C121 281 231 335 350 335S579 281 691 200" fill="none" stroke="url(#optEdge)" stroke-width="2.5" filter="url(#optGlow)"/><path d="M95 129Q223 42 350 43T605 129M95 271Q223 358 350 357T605 271" stroke="#ff4c8b" stroke-width=".9" fill="none" opacity=".8"/><g id="optLidDetails"></g></g>
+<g class="pulse" fill="#ffc2d9" filter="url(#optGlow)"><path d="M350 45l3 13-3 13-3-13Z M350 329l3 13-3 13-3-13Z"/><path d="M14 200l15-3 12 3-12 3Z M686 200l-15-3-12 3 12 3Z"/></g></svg></div>
+<h1 class="name">NYNX <span>VISION</span></h1><p class="state">INITIALIZING OPTICAL SYSTEM</p>
+<div class="meter" role="progressbar" aria-label="Starting NYNX Vision"><i></i></div>
+</main><script src="vision-splash-art.js"></script></body></html>

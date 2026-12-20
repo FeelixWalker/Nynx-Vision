@@ -1,0 +1,163 @@
+.supply-shell .titlebar-actions > button,.supply-shell .panel-tabs > button {
+ --instrument-accent:var(--vision-button-accent,var(--preset-accent));
+ position:relative;isolation:isolate;overflow:hidden;border-radius:9px!important;
+ border:1px solid color-mix(in srgb,var(--instrument-accent) 24%,var(--preset-border,#69717b))!important;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--preset-raised,var(--preset-panel)) 96%,var(--instrument-accent)),var(--preset-panel))!important;
+ color:var(--preset-text)!important;box-shadow:inset 0 1px #ffffff12,0 1px 2px #0002!important;
+ transition:border-color 160ms ease,background-color 160ms ease,box-shadow 160ms ease,scale 100ms ease!important;
+}
+.supply-shell .titlebar-actions > button::before,.supply-shell .panel-tabs > button::before { content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 28%,color-mix(in srgb,var(--instrument-accent) 15%,transparent) 49%,transparent 68%);transform:translateX(-120%);opacity:0;z-index:-1; }
+.supply-shell .titlebar-actions > button::after,.supply-shell .panel-tabs > button::after { content:"";position:absolute;bottom:2px;left:calc(50% - 3px);width:6px;height:1px;background:var(--instrument-accent);opacity:.25;pointer-events:none; }
+.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is(:hover,:focus-visible,.is-active,[aria-pressed=true]) { border-color:var(--instrument-accent)!important;background:color-mix(in srgb,var(--instrument-accent) 10%,var(--preset-panel))!important;box-shadow:inset 0 1px #ffffff18,0 0 7px color-mix(in srgb,var(--instrument-accent) 14%,transparent)!important; }
+.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is(:hover,:focus-visible)::before { animation:vision-instrument-sweep 650ms ease-out; }
+.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is(.is-active,[aria-pressed=true])::after { opacity:.9; }
+.supply-shell :is(.titlebar-actions,.panel-tabs)>button:focus-visible { outline:2px solid var(--instrument-accent)!important;outline-offset:-3px; }
+.supply-shell :is(.titlebar-actions,.panel-tabs)>button:active:not(:disabled) { scale:.97; }
+.supply-shell .vision-control-icon { display:grid!important;place-items:center;flex-shrink:0; }
+.supply-shell .vision-control-icon>svg { display:block;width:100%!important;height:100%!important;filter:none!important;overflow:visible; }
+.supply-shell .vision-emblem .nynx-hud-emblem { filter:none; }
+.supply-shell .vision-control-icon svg g,.supply-shell .vision-control-icon svg circle { transform-origin:16px 16px; }
+.vision-glyph-orbit { animation:vision-orbit 6s linear infinite; }
+.vision-glyph-gear { animation:vision-orbit 8s linear infinite; }
+.vision-glyph-pulse { animation:vision-signal 1.8s ease-in-out infinite; }
+.vision-glyph-cluster { animation:vision-cluster 2.6s ease-in-out infinite; }
+.vision-glyph-focus { animation:vision-focus 1.8s ease-in-out infinite; }
+.vision-glyph-flow { animation:vision-flow 2s ease-in-out infinite; }
+.vision-glyph-latch { animation:vision-latch 2s ease-in-out infinite; }
+.vision-glyph-close { animation:vision-close 2s ease-in-out infinite; }
+.supply-shell .vision-control-icon :is(g,path,circle) { animation-play-state:paused; }
+.supply-shell button:is(:hover,:focus-visible,.is-active,[aria-pressed=true]) .vision-control-icon :is(g,path,circle) { animation-play-state:running; }
+@keyframes vision-instrument-sweep { 0% {transform:translateX(-120%);opacity:0} 35% {opacity:1} 100% {transform:translateX(120%);opacity:0} }
+@keyframes vision-orbit { to {transform:rotate(360deg)} }
+@keyframes vision-signal { 50% {opacity:.35} }
+@keyframes vision-cluster { 50% {transform:translateY(-1.2px)} }
+@keyframes vision-focus { 50% {transform:scale(.88)} }
+@keyframes vision-flow { 50% {transform:translateY(-1.5px);opacity:.4} }
+@keyframes vision-latch { 50% {transform:translateY(-.8px)} }
+@keyframes vision-close { 50% {transform:rotate(8deg)} }
+@media(prefers-reduced-motion:reduce) { .supply-shell .vision-control-icon *,.supply-shell :is(.titlebar-actions,.panel-tabs)>button::before { animation:none!important; } .supply-shell :is(.titlebar-actions,.panel-tabs)>button { transition:none!important;scale:1!important; } }
+/* Keep the instrument's selected surface subtle; older presets filled the
+   entire key with its accent, hiding a matching SVG drawn on top. */
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is(.is-active,[aria-pressed=true]) {
+ --safe-button-fill:color-mix(in srgb,var(--instrument-accent) 12%,var(--preset-panel));
+ color:var(--preset-text)!important;background:var(--safe-button-fill)!important;
+ border-color:var(--instrument-accent)!important;outline:none;
+ box-shadow:inset 0 -2px var(--instrument-accent),inset 0 1px #ffffff12!important;
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button:focus-visible { outline:2px solid var(--instrument-accent);outline-offset:-3px; }
+/* Top HUD controls pair etched symbols with a distinct active indicator. */
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions {
+  gap:5px!important;
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button {
+  --vision-control-metal: color-mix(in srgb,var(--preset-panel,#141722) 83%,#080b11);
+  border-radius:6px!important;
+  border:1px solid color-mix(in srgb,var(--instrument-accent) 32%,var(--vision-control-metal))!important;
+  background:linear-gradient(142deg,color-mix(in srgb,var(--instrument-accent) 13%,var(--vision-control-metal)),var(--vision-control-metal) 67%)!important;
+  box-shadow:inset 0 1px #ffffff10,inset 0 -1px #0007!important;
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is(:hover,:focus-visible){
+  border-color:color-mix(in srgb,var(--instrument-accent) 74%,#a9aab9)!important;
+  box-shadow:inset 0 0 9px color-mix(in srgb,var(--instrument-accent) 18%,transparent),0 0 6px color-mix(in srgb,var(--instrument-accent) 28%,transparent)!important;
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is(.is-active,[aria-pressed=true],[aria-selected=true]){
+  background:linear-gradient(140deg,color-mix(in srgb,var(--instrument-accent) 30%,var(--vision-control-metal)),var(--vision-control-metal) 82%)!important;
+  border-color:var(--instrument-accent)!important;
+  box-shadow:0 0 7px color-mix(in srgb,var(--instrument-accent) 35%,transparent),inset 0 1px #ffffff26!important;
+}
+/* Automatic themed backdrop for a fresh HUD or after clearing a custom wallpaper. */
+.supply-shell.supply-shell:not(.is-manager-window):not(.has-wallpaper) {
+  background-image:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--preset-accent) 17%,transparent),transparent 62%),
+    linear-gradient(155deg,color-mix(in srgb,var(--preset-panel) 94%,#090c14),color-mix(in srgb,var(--preset-panel) 77%,#05070c))!important;
+}
+/* Preserve the click target without allowing a preset to paint over the eye. */
+@layer nynx-control-geometry {
+  .supply-titlebar .drag-handle .vision-emblem-button {
+    display: grid !important;
+    place-items: center;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    width: 58px !important;
+    min-width: 58px !important;
+    height: 38px !important;
+    min-height: 0 !important;
+    -webkit-app-region: no-drag !important;
+  }
+  .vision-emblem-button::before, .vision-emblem-button::after { content: none !important; }
+  .vision-emblem-button:focus-visible { outline: 2px solid var(--vision-emblem-accent) !important; outline-offset: -2px; }
+  .supply-titlebar .vision-hud-mark {
+    width: 56px !important;
+    height: 28px !important;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px color-mix(in srgb, var(--vision-emblem-accent) 42%, transparent));
+  }
+  .vision-emblem-button:hover .vision-hud-mark { filter: brightness(1.2) drop-shadow(0 0 3px var(--vision-emblem-accent)); }
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button::after {
+  content:none!important;display:none!important;
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell :is(.titlebar-actions,.panel-tabs)>button:is([aria-pressed=true],[aria-selected=true],.is-active) {
+  border-color:var(--instrument-accent)!important;
+  box-shadow:0 0 7px color-mix(in srgb,var(--instrument-accent) 52%,transparent),
+    inset 0 0 11px color-mix(in srgb,var(--instrument-accent) 23%,transparent)!important;
+}
+.supply-shell :is(.titlebar-actions,.panel-tabs) > button:is([aria-pressed=true],[aria-selected=true],.is-active) .vision-control-icon {
+  filter:drop-shadow(0 0 3px var(--instrument-accent));
+}
+.supply-shell .titlebar-actions [data-hud-view=alpha][aria-pressed=false] .vision-glyph-alpha-art {
+  opacity:.65;
+}
+.supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions > button {
+  display:grid!important;place-items:center;
+}
+.supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions > button .vision-control-icon {
+  width:calc(29px * var(--vision-button-scale,1))!important;
+  height:calc(29px * var(--vision-button-scale,1))!important;
+  flex:0 0 auto;
+}
+.vision-medallion-light,.vision-medallion-detail{opacity:.55}
+.supply-shell button:is(:hover,:focus-visible,[aria-pressed=true],[aria-selected=true],.is-active) .vision-medallion-light {
+  animation:vision-medallion-shine 2.8s ease-in-out infinite;
+}
+.supply-shell button:is(:hover,:focus-visible) .vision-medallion-detail {opacity:1}
+.supply-shell .titlebar-actions button:not([aria-pressed=true]):not(:hover):not(:focus-visible) .vision-control-icon {filter:saturate(.72)}
+@keyframes vision-medallion-shine{0%,100%{opacity:.45}45%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){
+ .supply-shell .vision-medallion-light{animation:none!important}
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions{gap:4px!important}
+.supply-shell:not(.is-manager-window) .titlebar-sprite-toggle{gap:2px!important;padding:0!important}
+.supply-shell:not(.is-manager-window) .overlay-events-panel{--vision-panel-accent:var(--vision-alpha-accent)}
+.supply-shell:not(.is-manager-window) .overlay-events-panel.is-swarm-only{--vision-panel-accent:var(--vision-swarms-accent)}
+.supply-shell:not(.is-manager-window) .overlay-roamers-panel{--vision-panel-accent:var(--vision-roamers-accent)}
+.supply-shell:not(.is-manager-window) :is(.overlay-events-panel,.overlay-roamers-panel){
+  border-color:color-mix(in srgb,var(--vision-panel-accent) 38%,var(--preset-panel))!important;
+}
+.supply-shell:not(.is-manager-window) :is(.overlay-events-panel,.overlay-roamers-panel) :is(.overlay-events-heading,.overlay-roamers-heading) {
+  color:var(--vision-panel-accent);
+}
+@media(max-width:300px){
+ @layer nynx-control-geometry{
+  .supply-shell.supply-shell:not(.is-manager-window) .supply-titlebar{height:auto!important;flex-basis:auto;align-items:flex-start!important}
+  .supply-shell.supply-shell:not(.is-manager-window) .titlebar-actions{flex-wrap:wrap!important;overflow:visible}
+ }
+}
+.supply-shell .titlebar-actions .vision-control-icon .vision-glyph-alpha-art{
+  display:block;
+  width:100%;height:100%;object-fit:contain;
+}
+.supply-shell.supply-shell.supply-shell.supply-shell.supply-shell .titlebar-actions button:not([aria-pressed=true]):not(.is-active):not(:disabled){
+  border-color:color-mix(in srgb,var(--vision-button-accent,var(--preset-accent)) 53%,var(--preset-panel))!important;
+  box-shadow:inset 0 0 5px color-mix(in srgb,var(--vision-button-accent,var(--preset-accent)) 26%,transparent),
+    0 0 5px color-mix(in srgb,var(--vision-button-accent,var(--preset-accent)) 41%,transparent)!important;
+}
+.supply-shell .overlay-events-panel a:not([href]){cursor:default}
+.supply-shell .personal-ntfy-settings{display:grid;gap:8px;padding:12px;border:1px solid var(--preset-border);border-radius:8px}
+.supply-shell .personal-ntfy-settings :is(h3,p){margin:0}
+.supply-shell .personal-ntfy-settings label{display:grid;gap:4px;margin:6px 0}
+.supply-shell .personal-ntfy-settings :is(input,textarea,select){width:100%;padding:6px;border-radius:5px}
+.supply-shell .personal-ntfy-settings label:has(input[type=checkbox]){display:flex;align-items:center;gap:8px}
+.supply-shell .personal-ntfy-settings input[type=checkbox]{width:16px;height:16px;flex:none;padding:0}
+.supply-shell .personal-ntfy-settings summary{cursor:pointer;color:var(--preset-accent)}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://play.pokemonshowdown.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>NYNX Vision arrival</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:transparent;pointer-events:none}
+#flight{position:absolute;width:0;height:0;--tint:#51bdff;color:white;font-family:Bahnschrift,"Segoe UI",sans-serif}
+#flight.alpha{--tint:#ff4766}
+#flare{position:absolute;inset:-122px -221px -148px;display:grid;place-items:center;
+ background:radial-gradient(ellipse closest-side,#070a12f7 15%,#080e1ac7 52%,transparent)}
+#flare:before,#flare:after{content:"";position:absolute;top:51px;width:228px;height:104px;border-radius:100%;box-shadow:0 0 13px color-mix(in srgb,var(--tint) 35%,transparent);border-top:2px solid var(--tint);mask:linear-gradient(90deg,transparent,#000 27% 73%,transparent)}
+#flare:after{transform:rotate(180deg)}
+#sprite{position:absolute;left:-54px;top:-54px;width:108px;height:108px;object-fit:contain;filter:drop-shadow(0 3px 5px #000) drop-shadow(0 0 8px var(--tint))}
+#badge{position:absolute;inset:-34px;display:grid;place-items:center;font-size:52px;color:var(--tint);font-weight:700;text-shadow:0 0 20px currentColor}
+#text{position:absolute;top:57px;left:-213px;width:426px;text-align:center;filter:drop-shadow(0 1px 4px black)}
+b{position:absolute;top:-157px;left:0;width:100%;text-transform:uppercase;color:var(--tint);letter-spacing:3px;font-size:14px;text-shadow:0 0 6px #000}
+strong,small{display:block;width:fit-content;max-width:100%;margin:auto;padding:1px 16px;background:linear-gradient(90deg,transparent,#060914e6 12% 88%,transparent);text-shadow:0 1px 4px black;overflow-wrap:anywhere}
+strong{font-size:24px;line-height:1.1}
+small{font-size:15px;color:#edf3ff}
+</style></head>
+<body><div id="flight"><div id="flare"></div><div id="badge"></div><img id="sprite" alt="" hidden><div id="text"><b></b><strong></strong><small></small></div></div>
+<script>
+const get=id=>document.getElementById(id);
+const flight=get("flight"),sprite=get("sprite");
+let start;
+async function prepare(info){
+  start=info;
+  flight.className=info.kind;
+  flight.style.left=info.x+"px";
+  flight.style.top=info.y+"px";
+  document.querySelector("b").textContent=info.kind==="alpha"?"Alpha detected":"Swarm detected";
+  document.querySelector("strong").textContent=info.name;
+  document.querySelector("small").textContent=info.location;
+  if(info.sprite){
+    sprite.src=info.sprite;
+    await Promise.race([sprite.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,450))]);
+    sprite.hidden=!sprite.naturalWidth;
+  }
+  if(sprite.hidden)get("badge").textContent=info.kind==="alpha"?"α":"S";
+}
+async function present(){
+  flight.animate([{opacity:0,transform:"scale(.52)"},{opacity:1,transform:"scale(1.06)",offset:.68},{transform:"scale(1)"}],{duration:330,easing:"ease-out"});
+  await get("flare").animate([{opacity:.75},{opacity:1},{opacity:.85}],{duration:1450}).finished;
+  return true;
+}
+async function dock(target){
+  const dx=target.x-start.x,dy=target.y-start.y;
+  const end=target.size/108;
+  const transform=(x,y,k)=>"translate("+x+"px,"+y+"px) scale("+k+")";
+  for(const id of ["text","flare"])get(id).animate([{opacity:1},{opacity:0}],{duration:210,fill:"forwards"});
+  await flight.animate([
+    {transform:transform(0,0,1),opacity:1},
+    {transform:transform(dx*.48,dy*.48-Math.min(50,Math.hypot(dx,dy)*.09),.55+end*.45),offset:.48},
+    {transform:transform(dx,dy,end),opacity:1,offset:.91},
+    {transform:transform(dx,dy,end),opacity:0}
+  ],{duration:680,easing:"cubic-bezier(.42,.01,.2,1)",fill:"forwards"}).finished;
+  return true;
+}
+</script></body></html>

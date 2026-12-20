@@ -1,0 +1,44 @@
+/* Each bay owns its size; the image frame fills it instead of overflowing a fixed 128px frame. */
+:is(body, .supply-shell) :is(.mini-sprite, .live-pokemon-sprite, .overlay-swarm-sprite, .roamer-sprite, .world-alpha-sprite, .world-swarm-sprite, .overlay-cave-sprite, .overlay-roamer-sprite) {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+:is(body, .supply-shell) :is(.mini-sprite, .live-pokemon-sprite, .overlay-swarm-sprite, .roamer-sprite, .world-alpha-sprite, .world-swarm-sprite, .overlay-cave-sprite, .overlay-roamer-sprite) > :is(.sprite-image-frame, .sprite-fallback) {
+  width: 100%; height: 100%; min-width: 0; min-height: 0;
+  max-width: 100%; max-height: 100%; margin: 0;
+  align-self: center; justify-self: center;
+  display: grid; place-items: center;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+}
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] .mini-sprite > :is(.sprite-image-frame, .sprite-fallback) { width: 100%; height: 100%; }
+:is(body, .supply-shell) :is(.mini-sprite, .live-pokemon-sprite, .overlay-swarm-sprite, .roamer-sprite, .world-alpha-sprite, .world-swarm-sprite, .overlay-cave-sprite, .overlay-roamer-sprite) .pokemon-sprite {
+  grid-area: 1 / 1; align-self: center; justify-self: center;
+  min-width: 0; min-height: 0;
+  width: auto; height: auto; max-width: 100%; max-height: 100%; margin: 0;
+  object-fit: contain; object-position: center;
+}
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.sprite-card, .sprite-showcase-card) { justify-items: center; }
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.sprite-card, .sprite-showcase-card) > :is(.sprite-image-frame, .sprite-fallback) {
+  display: grid; place-items: center; align-self: center; justify-self: center;
+  width: min(128px, 100%); height: 128px; min-height: 0; max-width: 100%; margin: 0;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+}
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.sprite-card, .sprite-showcase-card) .pokemon-sprite { grid-area: 1 / 1; place-self: center; object-position: center; margin: 0; }
+/* A failed download still fits the sprite bay. Its full description remains
+   available through the image's accessible name. */
+:is(body, .supply-shell) :is(.mini-sprite, .live-pokemon-sprite, .overlay-swarm-sprite, .roamer-sprite, .world-alpha-sprite, .world-swarm-sprite, .overlay-cave-sprite, .overlay-roamer-sprite) > .sprite-fallback > small { display: none; }
+:is(body, .supply-shell) :is(.mini-sprite, .live-pokemon-sprite, .overlay-swarm-sprite, .roamer-sprite, .world-alpha-sprite, .world-swarm-sprite, .overlay-cave-sprite, .overlay-roamer-sprite) > .sprite-fallback > span { grid-area: 1 / 1; font-size: 12px; line-height: 1; }
+body[data-app-theme][data-app-theme][data-app-theme][data-app-theme] :is(.sprite-card, .sprite-showcase-card) > .sprite-fallback { grid-template-rows: auto auto; align-content: center; }
+/* A sprite bay owns its dimensions, including loading and missing-art states. */
+body .workspace-live-feed .live-pokemon-link { display:grid;grid-template-columns:48px minmax(0,1fr);min-width:0; }
+body .workspace-live-feed .live-pokemon-sprite { display:grid;place-items:center;width:48px;height:48px;min-width:48px;max-width:48px;overflow:hidden;contain:layout paint; }
+:is(body,.supply-shell) :is(.live-pokemon-sprite,.world-swarm-sprite,.overlay-swarm-sprite) { overflow:hidden;contain:layout paint; }
+:is(body,.supply-shell) :is(.live-pokemon-sprite,.world-swarm-sprite,.overlay-swarm-sprite) .pokemon-sprite { position:static!important;inset:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain; }
+/* Countdown digits must not decide whether the reset date shares a row. */
+body .workspace-live-feed .roaming-reset { display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-items:start;gap:4px;min-width:0; }
+body .workspace-live-feed .roaming-reset > span { display:block;min-width:0;max-width:100%;min-height:1.5em;line-height:1.5;font-variant-numeric:tabular-nums;white-space:nowrap; }
+body .workspace-live-feed .roaming-reset > small { display:block;min-height:1.4em;line-height:1.4;overflow-wrap:anywhere; }
+body .workspace-live-feed .live-card-meta { display:grid;grid-template-columns:auto minmax(0,1fr);min-width:0; }
+body .workspace-live-feed .live-card-meta small { justify-self:end;max-width:100%;font-variant-numeric:tabular-nums;overflow-wrap:anywhere; }
